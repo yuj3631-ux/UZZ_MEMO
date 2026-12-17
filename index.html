@@ -568,8 +568,10 @@ function toast(msg,undoFn,label){
  $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),6000);
 }
 function later(files,undoFn,msg){settle();pend={files,t:setTimeout(settle,6500)};toast(msg,()=>{clearTimeout(pend&&pend.t);pend=null;undoFn()})}
-function removeNote(){
- const n=byId(cur);if(!n)return;const all=desc(n);
+async function removeNote(){
+ let n=byId(cur);if(!n)return;const c0=desc(n).length-1;
+ if(!await ask({title:`“${nm(n)}” 메모를 삭제할까요?`,msg:(c0?`안에 있는 하위 페이지 ${c0}개도 함께 지워집니다. `:'')+'삭제한 뒤 몇 초 동안은 되돌릴 수 있습니다.',ok:'삭제',danger:true}))return;
+ n=byId(n.id);if(!n)return;const all=desc(n);
  for(const x of all){clearTimeout(timers[x.id]);dirty.delete(x.id)}
  notes=notes.filter(x=>!all.includes(x));
  if(mode==='cloud')for(const x of all)ncol.doc(x.id).delete().catch(e=>console.error(e));else saveLocal();
