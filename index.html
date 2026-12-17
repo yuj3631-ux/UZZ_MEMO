@@ -450,6 +450,10 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .jamb small{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--faint)}
 .msheet .jamb{margin-bottom:8px}
 .jamov{z-index:40}
+.sbirth{flex-direction:column;align-items:stretch;gap:6px;font-weight:650;margin:16px 0 10px}.sbirth input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px;color:var(--ink)}
+.sgo{width:100%;height:46px}
+.jnote{margin:12px 0 0;font-size:12px;color:var(--faint);text-align:center;line-height:1.6}.jlink{border:0;background:none;color:var(--acc);font-weight:700;font-size:12px;padding:0 2px;cursor:pointer;text-decoration:underline}
+.sfk{display:inline!important;font-size:13.5px!important;margin-right:4px}
 #snack{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;background:#000;color:#fff;font-size:15px;font-weight:600;padding:13px 22px;border-radius:12px;z-index:100;pointer-events:none;transition:.2s;max-width:calc(100vw - 40px);text-align:center;box-shadow:0 8px 24px #0000004d}
 #snack.on{opacity:1;transform:translate(-50%,0)}
 .jam{width:min(560px,100%);max-height:min(860px,calc(100dvh - 32px));display:flex;flex-direction:column;border-radius:24px;background:var(--bg);box-shadow:0 30px 80px rgba(15,23,42,.35);overflow:hidden}
@@ -459,6 +463,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .jhd .ib{color:#fff;width:38px;height:38px}.jhd .ib:hover{background:#ffffff26}
 .jtabs{display:flex;gap:4px;margin:12px 14px 0;padding:4px;border-radius:13px;background:var(--hover)}
 .jtabs button{flex:1;height:36px;border:0;border-radius:10px;background:none;font-weight:700;font-size:14px;color:var(--sub)}
+@media(max-width:480px){.jtabs button{font-size:12.5px;padding:0 2px;white-space:nowrap}}
 .jtabs button[aria-selected=true]{background:var(--field);color:var(--ink);box-shadow:var(--shadow)}
 .jbody{flex:1;overflow:auto;padding:14px 14px 4px}
 .jnote{margin:0;padding:10px 14px 14px;text-align:center;font-size:11.5px;color:var(--faint)}
@@ -649,7 +654,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 <div class="ov recov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rhead"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="rlang" id="rlang" hidden></div><div class="rscroll" id="rscroll"><div class="rsegs" id="rsegs"></div><div class="rlive" id="rlive" aria-live="polite"></div><p class="rhint" id="rhint"></p></div><div class="rfoot"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div></div></div>
 <div class="ov jamov" id="jamov" hidden><div class="jam" role="dialog" aria-label="TODAY JAMCON">
  <div class="jhd"><div class="jlogo"><small>TODAY</small><b>JAMCON</b></div><span class="jdate" id="jdate"></span><button class="ib" id="jamx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리 순위</button><button role="tab" data-jt="tarot">🔮 오늘의 타로</button></div>
+ <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리 순위</button><button role="tab" data-jt="tarot">🔮 오늘의 타로</button><button role="tab" data-jt="saju">☯️ 오늘의 사주</button></div>
  <div class="jbody" id="jbody"></div>
  <p class="jnote">재미로 보는 콘텐츠예요 · 별자리 순위는 매일 아침 방송 후, 타로는 밤 12시에 바뀌어요</p>
 </div></div>
@@ -1531,13 +1536,72 @@ function starCanvas(d){return jamPaper(T=>{const {g,W,font}=T;T.head(d.date,d.re
   y=T.box(y,`${medal}  ${ZOD[x.zi][1]} ${ZOD[x.zi][0]}${mine?'  · 내 별자리':''}`,[x.msg,itemOf(x)],{fs:29,stroke:mine?'#9c7cf4':null,bg:mine?'#fff':undefined})}
  return T.foot(y,'UMLOG · 재미로 보는 오늘의 별자리 운세')})}
 async function starImage(kind){if(!jamStarLast)return;return shareCanvas(starCanvas(jamStarLast),`JAMCON_zodiac_${jamStarLast.date}.png`,kind,'오늘의 별자리 순위')}
+
+/* ── 오늘의 사주 ── */
+const SG='갑을병정무기경신임계',SGH='甲乙丙丁戊己庚辛壬癸',JJ='자축인묘진사오미신유술해',JJH='子丑寅卯辰巳午未申酉戌亥',JANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'],JEL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const OH=[['목','木','🌳','초록','3, 8','동쪽','오전 5~9시'],['화','火','🔥','빨강','2, 7','남쪽','오전 9시~오후 1시'],['토','土','⛰️','노랑','5, 10','중앙','오후 1~3시'],['금','金','🪙','흰색','4, 9','서쪽','오후 3~7시'],['수','水','💧','검정·남색','1, 6','북쪽','밤 9시~새벽 1시']];
+const ILGAN=['곧게 뻗은 큰 나무예요. 리더십과 추진력이 있고, 한번 정한 목표를 향해 꾸준히 자라나요. 자존심이 세지만 정이 많아 주변을 잘 챙겨요.','들판의 꽃과 덩굴이에요. 부드럽고 유연해서 어떤 환경에서도 잘 적응해요. 섬세한 감각과 끈기로 결국 원하는 곳에 닿는 타입이에요.','하늘의 태양이에요. 밝고 열정적이며 숨김없이 솔직해요. 어디서든 분위기를 환하게 만드는 사람이에요.','어둠을 밝히는 촛불이에요. 따뜻하고 섬세하며 한 사람 한 사람을 깊이 챙겨요. 집중력이 뛰어나고 속정이 깊어요.','듬직한 큰 산이에요. 묵직하고 믿음직해서 사람들이 기대고 싶어 해요. 쉽게 흔들리지 않는 중심이 있어요.','곡식을 키우는 비옥한 밭이에요. 포용력이 크고 실속이 있어요. 사람과 일을 차근차근 길러 내는 데 재능이 있어요.','단단한 바위와 쇠예요. 결단력과 의리가 있고 맺고 끊음이 분명해요. 정의감이 강해 불의를 그냥 넘기지 않아요.','반짝이는 보석이에요. 섬세하고 깔끔하며 미적 감각이 뛰어나요. 자기만의 기준이 높아 완성도 있는 결과를 만들어요.','넓은 바다와 큰 강이에요. 생각의 폭이 넓고 지혜로우며 자유로운 영혼이에요. 새로운 것을 거침없이 받아들여요.','촉촉한 빗물과 이슬이에요. 감수성이 풍부하고 눈치가 빨라요. 조용히 스며들어 주변을 살리는 힘이 있어요.'];
+// [이름, 한자, 키워드, 한줄, 풀이, 연애, 재물, 일·학업, 건강, 조언, 기본점수]
+const SIPSUNG=[
+ ['비견','比肩',['자신감','동료','독립'],'내 편이 되어 줄 사람이 곁에 있는 날이에요.','오늘은 나와 같은 기운이 들어오는 비견의 날이에요. 어깨를 나란히 하는 친구라는 뜻처럼 주관이 뚜렷해지고 스스로 해내고 싶은 마음이 강해져요. 혼자 끌어안기보다 같은 목표를 가진 사람과 힘을 합치면 속도가 붙어요. 다만 고집이 세지기 쉬우니 내 말만 옳다고 밀어붙이지 않도록 조심하세요.','편한 친구 같은 대화가 잘 통해요. 연인과는 대등하게 의견을 나누면 더 가까워져요.','함께 쓰는 지출이 생기기 쉬워요. 더치페이나 공동구매처럼 나눠 쓰는 돈은 미리 정해 두세요.','협업과 팀플에 강한 날이에요. 동료에게 먼저 도움을 청하면 일이 빨리 풀려요.','체력이 좋아 운동하기 좋은 날이에요. 승부욕에 무리하지만 않으면 돼요.','혼자보다 함께가 더 멀리 가는 날이에요.',72],
+ ['겁재','劫財',['경쟁','추진력','지출 주의'],'경쟁심이 불붙지만 지갑은 꼭 지켜야 하는 날이에요.','겁재는 나와 같은 오행이지만 음양이 달라 ‘재물을 빼앗는 기운’이라 불려요. 추진력과 배짱이 좋아져 미뤄 둔 일을 밀어붙이기 좋지만, 경쟁자가 나타나거나 생각지 못한 지출이 생기기 쉬워요. 욱하는 마음에 내린 결정은 한 번 더 살펴보세요.','질투나 비교하는 마음이 올라오기 쉬워요. 다른 사람과 견주지 말고 두 사람의 속도에 집중하세요.','충동구매와 돈 빌려주기는 오늘만큼은 참는 게 좋아요.','경쟁 PT나 시험처럼 승부를 거는 일에는 오히려 힘이 나요.','과격한 운동보다 스트레칭으로 몸의 열을 식혀 주세요.','이기는 것보다 지키는 것이 오늘의 승리예요.',55],
+ ['식신','食神',['여유','표현력','먹을 복'],'마음이 넉넉해지고 먹을 복이 따르는 날이에요.','식신은 내가 낳는 기운으로 재능과 표현력, 먹고사는 복을 뜻해요. 말과 글이 술술 나오고 손대는 일마다 즐거움이 묻어나요. 맛있는 걸 먹거나 좋아하는 취미를 즐기면 운이 더 살아나요. 너무 느긋해져 마감을 놓치지 않도록만 주의하세요.','다정한 말 한마디가 큰 힘이 돼요. 맛집 데이트를 추천해요!','작지만 꾸준한 수입이나 부수입 아이디어가 떠오르기 좋아요.','기획, 글쓰기, 콘텐츠 만들기에 최고의 날이에요.','소화기가 예민할 수 있으니 과식만 조심하세요.','좋아하는 일을 할 때 운이 따라와요.',86],
+ ['상관','傷官',['재치','개성','말조심'],'재치가 번뜩이지만 말 한마디는 아껴야 하는 날이에요.','상관은 틀을 깨는 창의력과 날카로운 말솜씨의 기운이에요. 아이디어가 쏟아지고 남들이 못 보는 문제를 잘 짚어내요. 하지만 윗사람이나 규칙과 부딪히기 쉬워서, 옳은 말이라도 표현을 한 번 다듬는 게 좋아요.','솔직함이 매력이지만 상처가 될 수도 있어요. 농담의 수위를 조절하세요.','아이디어로 돈을 버는 기운은 좋지만 기분 따라 쓰는 지출은 조심하세요.','새 방식을 제안하기 좋은 날이에요. 다만 상사에게는 공손하게 전하세요.','신경이 예민해져 두통이나 목 결림이 올 수 있어요.','날카로운 생각은 부드러운 말에 담으세요.',62],
+ ['편재','偏財',['기회','활동','큰돈'],'기회가 바쁘게 오가는 활동적인 날이에요.','편재는 내가 다스리는 기운 가운데 크게 움직이는 재물이에요. 사람을 만나고 밖으로 다닐수록 기회가 생기고, 계획에 없던 수입이나 정보가 들어올 수 있어요. 한 번에 크게 걸기보다 흐름을 타면서 작게 여러 번 시도하는 게 좋아요.','새로운 만남운이 활발해요. 모임이나 약속을 거절하지 마세요.','투자나 거래 이야기가 들어오기 쉬운 날이에요. 욕심은 70%만 부리세요.','영업, 협상, 외근에 강해요. 발로 뛰는 만큼 성과가 나요.','바쁘게 움직이느라 끼니를 거르지 않게 챙기세요.','움직이는 만큼 기회가 따라와요.',80],
+ ['정재','正財',['안정','성실','저축'],'차곡차곡 쌓이는 성실함이 빛나는 날이에요.','정재는 내가 다스리는 기운 가운데 안정적이고 정직한 재물이에요. 꼼꼼함과 책임감이 살아나 맡은 일을 깔끔하게 마무리할 수 있어요. 큰 한 방보다 가계부 정리, 적금, 밀린 정산 같은 작은 관리가 큰 복으로 돌아와요.','믿음직한 모습이 호감을 줘요. 약속 시간만 잘 지켜도 점수가 올라가요.','재물운이 안정적이에요. 고정지출을 점검하거나 저축을 시작하기 좋아요.','서류, 정산, 마감 업무가 술술 풀려요.','규칙적인 식사와 수면이 오늘의 보약이에요.','작은 것을 지키는 사람이 큰 것을 얻어요.',84],
+ ['편관','偏官',['압박','도전','결단'],'부담이 크지만 그만큼 성장하는 날이에요.','편관은 나를 강하게 누르는 기운으로 ‘칠살’이라고도 불려요. 갑작스러운 일정 변경이나 까다로운 요구가 생길 수 있지만, 이를 버텨 내면 실력과 평판이 한 단계 올라가요. 피하지 말고 우선순위를 정해 하나씩 처리하세요.','상대의 기대가 부담으로 느껴질 수 있어요. 오늘 컨디션을 솔직하게 말해 주세요.','급한 지출이나 연체료 같은 비용에 주의하세요. 기한이 있는 납부는 오늘 확인!','어려운 과제나 결단이 필요한 일이 몰려요. 리더십을 보여 줄 기회예요.','스트레스성 피로가 쌓여요. 무리한 일정은 줄이고 일찍 쉬세요.','버티는 힘이 곧 실력이 되는 날이에요.',52],
+ ['정관','正官',['인정','질서','신뢰'],'바르게 한 만큼 인정받는 날이에요.','정관은 나를 바르게 다스리는 기운으로 명예와 책임, 신뢰를 뜻해요. 규칙을 지키고 예의를 갖출수록 좋은 평가가 따라와요. 윗사람의 도움이나 공식적인 자리에서 좋은 소식을 기대해도 좋은 날이에요.','진지한 대화가 잘 통해요. 관계를 한 단계 발전시키기 좋아요.','월급, 보너스, 환급처럼 정해진 돈이 들어오기 좋아요.','보고, 발표, 면접에 강한 날이에요! 단정한 차림이 운을 올려 줘요.','생활 리듬이 안정적이에요. 바른 자세만 신경 쓰세요.','원칙을 지키는 것이 가장 빠른 길이에요.',82],
+ ['편인','偏印',['직감','연구','혼자만의 시간'],'직감이 예리해지는 조용한 날이에요.','편인은 나를 낳아 주는 기운 가운데 독특한 쪽으로, 영감과 직관, 특별한 공부를 뜻해요. 남들이 놓친 것을 알아채고 깊이 파고드는 힘이 생겨요. 반면 생각이 많아져 결정을 미루거나 기분이 가라앉을 수 있으니 혼자 정리하는 시간을 꼭 가지세요.','말보다 분위기로 마음이 전해지는 날이에요. 혼자 넘겨짚지는 마세요.','큰 결정은 미루고 정보 수집에 집중하세요.','리서치, 분석, 자격증 공부에 집중력이 좋아요.','잠이 부족하면 예민해져요. 일찍 자고 따뜻한 차를 마셔 보세요.','조용히 떠오른 생각을 메모해 두세요.',64],
+ ['정인','正印',['도움','배움','안정감'],'누군가의 도움과 따뜻한 응원이 함께하는 날이에요.','정인은 나를 낳아 주는 바른 기운으로 어머니의 보살핌, 학문, 문서운을 뜻해요. 마음이 안정되고 배운 것이 쏙쏙 들어와요. 윗사람이나 선배의 조언이 큰 힘이 되고, 계약서나 증명서 같은 문서 일에도 좋은 흐름이 있어요.','편하게 기댈 수 있는 사람이 곁에 있어요. 고마운 마음을 표현해 보세요.','문서와 계약 운이 좋아요. 꼼꼼히 읽고 서명하세요.','공부, 교육, 자격증에 최고의 날이에요. 멘토에게 조언을 구해 보세요.','몸과 마음이 편안해요. 따뜻한 음식이 기운을 더해 줘요.','받은 도움을 기억하면 더 큰 복이 와요.',85]];
+const JREL={chung:['충(沖)',-12,'오늘의 일지가 내 일지와 충(沖)을 이뤄요. 계획이 틀어지거나 이동과 변화가 생기기 쉬우니 일정에 여유를 두세요. 대신 묵은 것을 정리하고 새로 시작하기엔 좋은 날이에요.'],hap:['육합(六合)',8,'오늘의 일지가 내 일지와 육합(六合)을 이뤄요. 사람 사이의 인연이 부드럽게 맺어지고 협상이나 화해에 좋은 기운이 있어요.'],sam:['삼합(三合)',5,'오늘의 일지가 내 일지와 삼합(三合)의 기운으로 이어져요. 뜻이 맞는 사람들과 힘을 모으기 좋아요.'],same:['복음(伏吟)',0,'오늘의 일지가 내 일지와 같아요. 익숙한 일이 반복되기 쉬우니 차분히 돌아보고 다듬는 날로 삼으세요.'],none:['무난',0,'오늘의 일지와 내 일지 사이에 큰 충돌이 없어요. 평소 흐름대로 편안하게 지내면 돼요.']};
+let sajuEdit=false,jamSajuLast=null;
+const ganji=dt=>{const j=Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5)+2440588;return[(j+9)%10,(j+1)%12]};
+function jamSaju(){const birth=lsGet('memo.jam.birth','');
+ if(!birth||sajuEdit)return `<div class="jtar"><h4>☯️ 오늘의 사주</h4><p>태어난 날의 기운(일간)과 오늘의 일진을 견주어<br>오늘 하루의 흐름을 풀어 드려요.</p>
+  <label class="jsel sbirth">생년월일 (양력)<input type="date" id="jbirth" value="${esc(birth)}" min="1920-01-01" max="${ds(new Date())}"></label>
+  <button class="b2 pri sgo" data-sgo>사주 보기</button><p class="jnote">생일은 이 기기에만 저장돼요. 밤 11시 이후에 태어났다면 다음 날로 넣어 보세요.</p></div>`;
+ const b=pd(birth),[ms,mb]=ganji(b),today=new Date(),td=ds(today),[ts,tb]=ganji(today);
+ const me=Math.floor(ms/2),te=Math.floor(ts/2),rel=(te-me+5)%5,ss=SIPSUNG[rel*2+((ms%2)!==(ts%2)?1:0)];
+ const rk=mb===tb?'same':(mb-tb+12)%12===6?'chung':(mb+tb)%12===1?'hap':mb%4===tb%4?'sam':'none',J=JREL[rk];
+ let yy=b.getFullYear();if(b.getMonth()<1||(b.getMonth()===1&&b.getDate()<4))yy--;const ys=((yy-4)%10+10)%10,yb=((yy-4)%12+12)%12;
+ const R=jamRng('saju|'+td+'|'+birth),score=Math.max(30,Math.min(98,ss[10]+J[1]+Math.round(R()*8-4))),stars=Math.max(1,Math.round(score/20));
+ const le=(me+4)%5,L=OH[le],O=OH[me],T=OH[te];
+ const name=`${SG[ms]}${O[0]}(${SGH[ms]}${O[1]})`,tday=`${SG[ts]}${JJ[tb]}(${SGH[ts]}${JJH[tb]})일`;
+ const fields=[['💗 연애',ss[5]],['💰 재물',ss[6]],['💼 일·학업',ss[7]],['🌿 건강',ss[8]]],luck=[['행운의 색',L[3]],['행운의 숫자',L[4]],['좋은 방향',L[5]],['좋은 시간',L[6]]];
+ jamSajuLast={date:td,birth,name,tday,ss,score,stars,J,me:ILGAN[ms],O,T,fields,luck,ilju:`${SG[ms]}${JJ[mb]}일주`,tti:`${SG[ys]}${JJ[yb]}년생 · ${JANI[yb]}띠`};
+ return `<div class="jtar"><div class="jhero"><div class="jbig">${T[2]}</div><div><b>오늘은 <em>${ss[0]}</em>의 날</b><p>${tday} · ${T[0]}(${T[1]})의 기운<br>나는 ${name} · ${SG[ms]}${JJ[mb]}일주<br>${jamSajuLast.tti}</p></div></div>
+ <div class="tres"><div class="thd"><div><b>${ss[0]} <span class="ten">${ss[1]}</span></b><span class="tpos">${J[0]}</span></div><div class="tscore"><small>오늘의 사주 지수</small><strong>${score}<i>점</i></strong><span>${'★'.repeat(stars)}<u>${'★'.repeat(5-stars)}</u></span></div></div>
+  <div class="tkw">${ss[2].map(k=>`<span>#${esc(k)}</span>`).join('')}</div>
+  <p class="tlead">“${esc(ss[3])}”</p>
+  <div class="tsec"><h5>${O[2]} 나의 일간 · ${name}</h5><p>${esc(ILGAN[ms])}</p></div>
+  <div class="tsec"><h5>🔮 오늘의 흐름</h5><p>${esc(ss[4])}</p><p>${esc(J[2])}</p></div>
+  <div class="tsec"><h5>📋 분야별 운세</h5><ul>${fields.map(([k,v])=>`<li><b class="sfk">${k}</b> ${esc(v)}</li>`).join('')}</ul></div>
+  <div class="tsec"><h5>🍀 행운 포인트 · ${L[2]} ${L[0]}(${L[1]})</h5><div class="tluck">${luck.map(([k,v])=>`<span><small>${k}</small>${esc(v)}</span>`).join('')}</div></div>
+  <div class="tadv">💌 <b>오늘의 한마디</b><br>${esc(ss[9])}</div></div>
+ <div class="tshare"><button class="b2" data-simg="copy">📋 이미지 복사</button><button class="b2 pri" data-simg="share">${navigator.share?'공유 · 저장':'이미지 저장'}</button></div>
+ <p class="jnote">양력 생일의 일주(日柱)와 오늘 일진으로 보는 재미용 운세예요. <button class="jlink" data-sedit>생일 바꾸기</button></p></div>`}
+function sajuCanvas(d){return jamPaper(T=>{const {g,W,font,wrap}=T;T.head(d.date,'☯️ 오늘의 사주');
+ let y=236;g.textAlign='center';g.fillStyle='#111827';font(900,56);g.fillText(`오늘은 ${d.ss[0]}(${d.ss[1]})의 날`,W/2,y);
+ y+=56;g.fillStyle='#6b7280';font(700,30);g.fillText(`${d.tday} · ${d.T[2]} ${d.T[0]}의 기운`,W/2,y);
+ y+=46;g.fillText(`나는 ${d.name} · ${d.ilju} · ${d.tti}`,W/2,y);
+ y+=66;font(800,34);const sc=`사주 지수 ${d.score}점  `,st='★'.repeat(d.stars)+'☆'.repeat(5-d.stars),sw=g.measureText(sc).width,tw=g.measureText(st).width;
+ g.textAlign='left';g.fillStyle='#9c7cf4';g.fillText(sc,W/2-(sw+tw)/2,y);g.fillStyle='#f5a700';g.fillText(st,W/2-(sw+tw)/2+sw,y);g.textAlign='center';
+ y+=56;g.fillStyle='#8b6cf0';font(700,28);g.fillText(d.ss[2].map(k=>'#'+k).join('  ')+`  #${d.J[0]}`,W/2,y);
+ y+=70;g.fillStyle='#1f2937';font(800,38);for(const ln of wrap(`“${d.ss[3]}”`,W-200)){g.fillText(ln,W/2,y);y+=54}
+ y+=20;y=T.box(y,`${d.O[2]} 나의 일간 · ${d.name}`,[d.me]);
+ y=T.box(y,'🔮 오늘의 흐름',[d.ss[4],d.J[2]]);
+ y=T.box(y,'📋 분야별 운세',d.fields.map(([k,v])=>`${k}  ${v}`));
+ y=T.box(y,'🍀 행운 포인트',d.luck.map(([k,v])=>`${k} · ${v}`));
+ y=T.box(y,'💌 오늘의 한마디',[d.ss[9]],{bg:'#f1ecff',col:'#4b3aa8',w:600});
+ return T.foot(y,'UMLOG · 재미로 보는 오늘의 사주')})}
+async function sajuImage(kind){if(!jamSajuLast)return;return shareCanvas(sajuCanvas(jamSajuLast),`JAMCON_saju_${jamSajuLast.date}.png`,kind,'오늘의 사주')}
 function renderJam(){loadOha();const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
  for(const b of document.querySelectorAll('[data-jt]'))b.setAttribute('aria-selected',b.dataset.jt===jamTab);
- $('jbody').innerHTML=jamTab==='star'?jamStar():jamTarot()}
+ $('jbody').innerHTML=jamTab==='star'?jamStar():jamTab==='saju'?jamSaju():jamTarot()}
 function openJam(){$('bkov').hidden=true;if(!$('morem').hidden){$('morem').hidden=true;$('morb').setAttribute('aria-expanded',false)}renderJam();$('jamov').hidden=false;$('jamx').focus()}
 $('jamb').onclick=openJam;$('mjam').onclick=openJam;$('jamb2').onclick=openJam;$('jamx').onclick=()=>{$('jamov').hidden=true};
 $('jamov').addEventListener('click',e=>{if(e.target===$('jamov')){$('jamov').hidden=true;return}
- const ti=e.target.closest('[data-timg]');if(ti){tarotImage(ti.dataset.timg);return}const zi=e.target.closest('[data-zimg]');if(zi){starImage(zi.dataset.zimg);return}if(e.target.closest('[data-jja]')){jamJa=!jamJa;renderJam();return}const t=e.target.closest('[data-jt]');if(t){jamTab=t.dataset.jt;if(jamTab==='tarot')jamCat=null;renderJam();$('jbody').scrollTop=0;return}
+ const ti=e.target.closest('[data-timg]');if(ti){tarotImage(ti.dataset.timg);return}const zi=e.target.closest('[data-zimg]');if(zi){starImage(zi.dataset.zimg);return}const si=e.target.closest('[data-simg]');if(si){sajuImage(si.dataset.simg);return}if(e.target.closest('[data-sedit]')){sajuEdit=true;renderJam();return}if(e.target.closest('[data-sgo]')){const v=$('jbirth').value;if(!/^\d{4}-\d\d-\d\d$/.test(v)){snack('생년월일을 입력해 주세요');return}lsSet('memo.jam.birth',v);sajuEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-jja]')){jamJa=!jamJa;renderJam();return}const t=e.target.closest('[data-jt]');if(t){jamTab=t.dataset.jt;if(jamTab==='tarot')jamCat=null;renderJam();$('jbody').scrollTop=0;return}
  const tc=e.target.closest('[data-tcat]');if(tc){jamCat=tc.dataset.tcat;renderJam();$('jbody').scrollTop=0;return}
  if(e.target.closest('[data-tback]')){jamCat=null;renderJam();return}
  const c=e.target.closest('.tfc');if(c&&!c.disabled&&jamCat){const st=tarotState();st.r[jamCat]={ci:+c.dataset.ci,rv:c.dataset.rv==='1'};lsSet('memo.jam.tarot2',st);
@@ -1578,7 +1642,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v36';$('ver').textContent=APPV;
+const APPV='v37';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
