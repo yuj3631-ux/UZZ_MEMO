@@ -286,7 +286,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  <nav class="fold" aria-label="폴더">
   <div class="brand">메모장</div>
   <ul class="flist" id="flist"></ul>
-  <div class="tools"><button class="fb" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button></div>
+  <div class="tools"><button class="fb" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div>
  </nav>
  <aside class="rail">
   <div class="top">
@@ -350,7 +350,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 </div>
 <div class="slash" id="slash" role="listbox" aria-label="블록 추가" hidden></div>
 <div class="ov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="row"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div><small>정지 버튼을 누르면 이 메모에 녹음이 붙습니다</small></div></div>
-<div class="ov" id="bkov" hidden><div class="dlg"><h3>백업 · 다른 기기로 옮기기</h3><p>메모와 첨부 파일은 이 기기에만 저장됩니다. 백업 파일을 내려받아 두면, 다른 기기에서 ‘가져오기’로 옮길 수 있습니다.</p><div class="row" style="flex-wrap:wrap"><button class="b2" id="bkx">닫기</button><button class="b2" id="bki2">가져오기</button><button class="b2 pri" id="bke2">내려받기</button></div></div></div>
+<div class="ov" id="bkov" hidden><div class="dlg"><h3>백업 · 다른 기기로 옮기기</h3><p>메모와 첨부 파일은 이 기기에만 저장됩니다. 백업 파일을 내려받아 두면, 다른 기기에서 ‘가져오기’로 옮길 수 있습니다.</p><div class="row" style="flex-wrap:wrap"><button class="b2" id="bkx">닫기</button><button class="b2" id="bki2">가져오기</button><button class="b2" id="bkup" hidden>이 기기 메모 올리기</button><button class="b2 pri" id="bke2">내려받기</button></div></div></div>
 <div class="ov" id="loginov" hidden><form class="login" id="lform" novalidate><h3>로그인하고 동기화</h3><p>휴대폰과 컴퓨터에서 같은 계정으로 로그인하면 메모, 사진, 녹음이 똑같이 보입니다.</p>
 <button type="button" class="gbtn" id="gbtn"><svg viewBox="0 0 48 48" style="width:20px;height:20px;stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google로 계속하기</button>
 <div class="or">또는 이메일</div>
@@ -809,7 +809,8 @@ async function boot(){
 }
 /* ---------- sync (Firebase) ---------- */
 const CFG={apiKey:"AIzaSyC1DHsDbAUVlP2wdsGCwObCR2D-n8gGFvw",authDomain:"uzzmemo-da3ee.firebaseapp.com",projectId:"uzzmemo-da3ee",storageBucket:"uzzmemo-da3ee.firebasestorage.app",messagingSenderId:"174939546874",appId:"1:174939546874:web:e66efe41309aef33c2d543"};
-function footUI(){$('dot').className='dot '+(fuser?'cloud':'local');
+function footUI(){const b2=$('bkup2');if(b2){const lo=fuser?localOnly():[];b2.hidden=!lo.length;b2.lastChild.textContent=`이 기기 메모 ${lo.length}개 올리기`}
+$('dot').className='dot '+(fuser?'cloud':'local');
  $('foot').textContent=mode==='loading'?'불러오는 중…':fuser?`동기화됨 · ${fuser.email||'로그인됨'}`:'이 기기에만 저장됨';
  const a=$('acct');a.textContent=fuser?'계정':'로그인';a.classList.toggle('on',!!fuser);a.hidden=!F}
 async function initFB(){
@@ -891,7 +892,8 @@ function syncErr(e){console.error(e);toast(e&&e.code==='permission-denied'?'동�
 /* backup */
 const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]||'');fr.readAsDataURL(b)});
 $('bk').onclick=()=>exportAll();
-$('mbk').onclick=()=>{$('bkov').hidden=false};$('bkx').onclick=()=>{$('bkov').hidden=true};$('bke2').onclick=()=>{$('bkov').hidden=true;exportAll()};$('bki2').onclick=()=>{$('bkov').hidden=true;$('bkf').click()};
+$('bkup2').onclick=()=>uploadLocal();
+$('mbk').onclick=()=>{const lo=fuser?localOnly():[];$('bkup').hidden=!lo.length;$('bkup').textContent=`이 기기 메모 ${lo.length}개 올리기`;$('bkov').hidden=false};$('bkup').onclick=()=>{$('bkov').hidden=true;uploadLocal()};$('bkx').onclick=()=>{$('bkov').hidden=true};$('bke2').onclick=()=>{$('bkov').hidden=true;exportAll()};$('bki2').onclick=()=>{$('bkov').hidden=true;$('bkf').click()};
 async function exportAll(){
  try{const files=await idb.all('files');const out={app:'memo',v:1,at:Date.now(),notes:notes.map(n=>({id:n.id,...pick(n)})),folders,files:[]};
   for(const f of files)if(f.blob)out.files.push({id:f.id,name:f.name,type:f.blob.type||f.type,data:await b64(f.blob)});
@@ -903,10 +905,10 @@ async function exportAll(){
 $('bkimp').onclick=()=>$('bkf').click();
 $('bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const j=JSON.parse(await f.text());if(!j||j.app!=='memo')throw 0;let k=0;
-  for(const x of j.files||[]){if(urls[x.id])continue;const bin=Uint8Array.from(atob(x.data),c=>c.charCodeAt(0));const bl=new Blob([bin],{type:x.type||''});await idb.put('files',{id:x.id,blob:bl,name:x.name||'',type:x.type||''});urls[x.id]=URL.createObjectURL(bl)}
+  for(const x of j.files||[]){if(urls[x.id])continue;const bin=Uint8Array.from(atob(x.data),c=>c.charCodeAt(0));const bl=new Blob([bin],{type:x.type||''});await idb.put('files',{id:x.id,blob:bl,name:x.name||'',type:x.type||''});urls[x.id]=URL.createObjectURL(bl);if(fuser)cloudPutFile(x.id,bl,x.name||'',x.type||'').catch(e=>console.error(e))}
   for(const x of j.folders||[]){if(fById(x.id))continue;const fo=normF(x.id,x);folders.push(fo);save('f',fo)}
   for(const x of j.notes||[]){if(byId(x.id))continue;const n=norm(x.id,x);notes.push(n);save('n',n);k++}
-  render();toast(`메모 ${k}개를 가져왔습니다.`)}
+  render();toast(`메모 ${k}개를 가져왔습니다.`+(fuser?' 계정에도 저장했습니다.':''))}
  catch(err){console.error(err);toast('이 파일은 메모장 백업 파일이 아닙니다.')}};
 /* install */
 let deferred=null;
