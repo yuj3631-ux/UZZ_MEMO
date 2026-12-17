@@ -817,7 +817,7 @@ async function initFB(){
  try{F=await import('./fb.js');const app=F.initializeApp(CFG);
   auth=F.initializeAuth(app,{persistence:[F.indexedDBLocalPersistence,F.browserLocalPersistence],popupRedirectResolver:F.browserPopupRedirectResolver});
   fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
-  F.getRedirectResult(auth).catch(e=>{if(e&&e.code)toast(authMsg(e))});
+  
   F.onAuthStateChanged(auth,u=>{if(u&&!fuser){fuser=u;$('loginov').hidden=true;goCloud()}else if(!u&&fuser){location.reload();return}footUI()});
   footUI();
  }catch(e){console.error(e);footUI()}
@@ -837,8 +837,8 @@ $('acct').onclick=async()=>{if(!F)return;if(!fuser){lerr('');$('loginov').hidden
 $('lclose').onclick=()=>{$('loginov').hidden=true};
 $('loginov').addEventListener('click',e=>{if(e.target.id==='loginov')$('loginov').hidden=true});
 $('gbtn').onclick=async()=>{lerr('');const pv=new F.GoogleAuthProvider();
- try{await F.signInWithPopup(auth,pv)}catch(e){if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
-  if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await F.signInWithRedirect(auth,pv);return}catch(x){e=x}}
+ try{await F.signInWithPopup(auth,pv)}catch(e){if(e.code==='auth/cancelled-popup-request')return;if(e.code==='auth/popup-closed-by-user'){lerr('Google 로그인 창이 로그인 전에 닫혔습니다. 계정을 고른 뒤에도 이렇게 되면 아래 이메일로 가입해 주세요. (popup-closed)');return}
+  if(e.code==='auth/popup-blocked'){lerr('브라우저가 로그인 창(팝업)을 막았습니다. 주소창 오른쪽의 팝업 차단 아이콘에서 이 사이트를 허용한 뒤 다시 눌러 주세요.');return}
   lerr(authMsg(e)+(standalone()?' 홈 화면 앱에서 Google 로그인이 안 되면 이메일로 가입해 주세요.':''))}};
 $('lform').addEventListener('submit',async e=>{e.preventDefault();lerr('');try{await F.signInWithEmailAndPassword(auth,$('lemail').value.trim(),$('lpw').value)}catch(x){lerr(authMsg(x))}});
 $('lsignup').onclick=async()=>{lerr('');try{await F.createUserWithEmailAndPassword(auth,$('lemail').value.trim(),$('lpw').value)}catch(x){lerr(authMsg(x))}};
