@@ -16,7 +16,7 @@ else:
 
 def ko(text):
     """Japanese -> Korean via the free MyMemory API; None if unavailable."""
-    if not text or "--no-translate" in sys.argv:
+    if not text or "--translate" not in sys.argv:
         return None
     url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({"q": text, "langpair": "ja|ko"})
     try:
