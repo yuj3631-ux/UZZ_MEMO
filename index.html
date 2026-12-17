@@ -236,7 +236,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #foot{flex:1}.mbk{display:none;width:36px;height:36px}
 @media(max-width:1000px){.mbk{display:grid}}
 .inst{margin-left:auto;height:32px;padding:0 12px;border-radius:99px;border:0;background:var(--acc);color:var(--accInk);font-weight:650;font-size:13px}
-.fold .tools{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.fold .tools{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;position:relative}
+.tools .menu{position:absolute;left:0;right:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--field);box-shadow:0 12px 32px rgba(15,23,42,.16);z-index:30}
+.tools .menu[hidden]{display:none}
+#morb[aria-expanded=true]{background:var(--hover)}
+.msheet{display:flex;flex-direction:column;gap:2px}.msheet h3{margin-bottom:8px}.msheet .b2{margin-top:10px}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .foot,.selbar{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 /* account */
@@ -483,7 +487,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  <nav class="fold" aria-label="폴더">
   <div class="brand"><span class="logo"><img src="logo-96.png" alt=""></span>UMLOG</div>
   <ul class="flist" id="flist"></ul>
-  <div class="tools"><button class="fb" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div>
+  <div class="tools"><div class="menu" id="morem" role="menu" hidden><button class="fb" role="menuitem" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div><button class="fb" id="morb" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>더보기</span></button></div>
  </nav>
  <aside class="rail">
   <div class="top">
@@ -503,7 +507,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
   <div class="mcal" id="mcal" hidden></div>
   <div class="diary" id="diary" hidden><div class="dhd"><b>한 줄 일기</b><span id="ddate"></span></div><div class="moods" id="moods"></div><div class="drow"><input id="dline" maxlength="120" placeholder="오늘 하루를 한 줄로 남겨 보세요" autocomplete="off"><button class="dsave" id="dsave">저장</button></div></div>
   <ul class="list" id="list"></ul>
-  <div class="foot" id="footw"><span class="dot" id="dot"></span><span id="foot">불러오는 중…</span><span class="ver" id="ver"></span><button class="inst" id="inst" hidden>앱 설치</button><button class="acct" id="acct">로그인</button><button class="ib mbk" id="mbk" title="백업" aria-label="백업"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
+  <div class="foot" id="footw"><span class="dot" id="dot"></span><span id="foot">불러오는 중…</span><span class="ver" id="ver"></span><button class="inst" id="inst" hidden>앱 설치</button><button class="acct" id="acct">로그인</button><button class="ib mbk" id="mbk" title="더보기" aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
   <div class="selbar" id="selbar" hidden><label><input type="checkbox" id="selall">전체 선택</label><button class="b2" id="selmon" hidden>이 달 전체</button><span id="selc">0개 선택됨</span><button class="b2 dng" id="seldel" disabled>삭제</button></div>
  </aside>
  <main class="main" id="main">
@@ -553,7 +557,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 </div>
 <div class="slash" id="slash" role="listbox" aria-label="블록 추가" hidden></div>
 <div class="ov recov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rhead"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="rlang" id="rlang" hidden></div><div class="rscroll" id="rscroll"><div class="rsegs" id="rsegs"></div><div class="rlive" id="rlive" aria-live="polite"></div><p class="rhint" id="rhint"></p></div><div class="rfoot"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div></div></div>
-<div class="ov" id="bkov" hidden><div class="dlg"><h3>백업 · 다른 기기로 옮기기</h3><p>메모와 첨부 파일은 이 기기에만 저장됩니다. 백업 파일을 내려받아 두면, 다른 기기에서 ‘가져오기’로 옮길 수 있습니다.</p><div class="row" style="flex-wrap:wrap"><button class="b2" id="bkx">닫기</button><button class="b2" id="bki2">가져오기</button><button class="b2" id="bkup" hidden>이 기기 메모 올리기</button><button class="b2 pri" id="bke2">내려받기</button></div></div></div>
+<div class="ov" id="bkov" hidden><div class="dlg msheet" role="menu" aria-label="더보기"><h3>더보기</h3><button class="fb" role="menuitem" id="bke2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bki2"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button><button class="b2" id="bkx">닫기</button></div></div>
 <div class="ov" id="loginov" hidden><form class="login" id="lform" novalidate><h3>로그인하고 동기화</h3><p>휴대폰과 컴퓨터에서 같은 계정으로 로그인하면 메모, 사진, 녹음이 똑같이 보입니다.</p>
 <button type="button" class="gbtn" id="gbtn"><svg viewBox="0 0 48 48" style="width:20px;height:20px;stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google로 계속하기</button>
 <div class="or">또는 이메일</div>
@@ -1282,9 +1286,14 @@ function syncErr(e){console.error(e);toast(e&&e.code==='permission-denied'?'동�
 
 /* backup */
 const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]||'');fr.readAsDataURL(b)});
+const moreOpen=v=>{$('morem').hidden=!v;$('morb').setAttribute('aria-expanded',v)};
+$('morb').onclick=e=>{e.stopPropagation();moreOpen($('morem').hidden)};
+$('morem').addEventListener('click',()=>moreOpen(false));
+document.addEventListener('click',e=>{if(!$('morem').hidden&&!e.target.closest('.tools'))moreOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('morem').hidden){moreOpen(false);$('morb').focus()}});
 $('bk').onclick=()=>exportAll();
 $('bkup2').onclick=()=>uploadLocal();
-$('mbk').onclick=()=>{const lo=fuser?localOnly():[];$('bkup').hidden=!lo.length;$('bkup').textContent=`이 기기 메모 ${lo.length}개 올리기`;$('bkov').hidden=false};$('bkup').onclick=()=>{$('bkov').hidden=true;uploadLocal()};$('bkx').onclick=()=>{$('bkov').hidden=true};$('bke2').onclick=()=>{$('bkov').hidden=true;exportAll()};$('bki2').onclick=()=>{$('bkov').hidden=true;$('bkf').click()};
+$('mbk').onclick=()=>{const lo=fuser?localOnly():[];$('bkup').hidden=!lo.length;$('bkup').lastChild.textContent=`이 기기 메모 ${lo.length}개 올리기`;$('bkov').hidden=false};$('bkup').onclick=()=>{$('bkov').hidden=true;uploadLocal()};$('bkx').onclick=()=>{$('bkov').hidden=true};$('bke2').onclick=()=>{$('bkov').hidden=true;exportAll()};$('bki2').onclick=()=>{$('bkov').hidden=true;$('bkf').click()};
 async function exportAll(){
  try{const files=await idb.all('files');const out={app:'memo',v:1,at:Date.now(),notes:notes.map(n=>({id:n.id,...pick(n)})),folders,files:[]};
   for(const f of files)if(f.blob)out.files.push({id:f.id,name:f.name,type:f.blob.type||f.type,data:await b64(f.blob)});
@@ -1310,7 +1319,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v24';$('ver').textContent=APPV;
+const APPV='v25';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
