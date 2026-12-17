@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>메모장</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f5b301">
+<meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="메모장">
@@ -17,14 +17,14 @@
 /* VOICE: calm, quiet, modern — a native notes app, not a web page.
    IDEA: a three-pane notes app: folders, the note index, and an open page.
    PICTURE: the open note itself — big title, airy rich text, attachments as cards.
-   COLOUR and TYPE: neutral surfaces, one honey accent; Pretendard Variable throughout.
+   COLOUR and TYPE: cool neutral surfaces, one vivid blue accent; Pretendard Variable throughout.
    LAYOUT: folders 220 + list 300 + editor (max 760); folders become chips under 1000px; list/note swap under 640px. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f0f11);--rail:light-dark(#f7f7f5,#141416);--rail2:light-dark(#efefec,#18181b);--line:light-dark(#e6e5e1,#26262a);
---ink:light-dark(#18181b,#ededf0);--sub:light-dark(#6b6b70,#9a9aa2);--faint:light-dark(#a3a3a8,#5f5f66);
---hover:light-dark(#e9e9e6,#202024);--sel:light-dark(#fff1c2,#2d2512);--selInk:light-dark(#5c4300,#ffd774);
---acc:#f5b301;--accInk:#1a1400;--field:light-dark(#ffffff,#1c1c20);--card:light-dark(#f7f7f5,#18181b);
---shadow:light-dark(0 1px 2px #0000000f,0 1px 2px #00000066);--pop:light-dark(0 20px 50px #00000026,0 20px 50px #000000a0);--toast:light-dark(#18181bf2,#2c2c31f2)}
+--bg:light-dark(#ffffff,#0c0e13);--rail:light-dark(#f7f9fc,#10131a);--rail2:light-dark(#f1f4f9,#0e1117);--line:light-dark(#e5e9f0,#222833);
+--ink:light-dark(#0f172a,#e8ecf4);--sub:light-dark(#5b6476,#97a0b3);--faint:light-dark(#9aa3b5,#5a6375);
+--hover:light-dark(#eaf0f8,#1a202b);--sel:light-dark(#e6eeff,#17233f);--selInk:light-dark(#1d4ed8,#a9c3ff);
+--acc:light-dark(#2f6bff,#4d82ff);--accInk:#ffffff;--acc2:light-dark(#6a5cff,#7d70ff);--grad:linear-gradient(135deg,var(--acc),var(--acc2));--field:light-dark(#ffffff,#151922);--card:light-dark(#ffffff,#131720);
+--shadow:0 1px 3px light-dark(#0f172a14,#00000066);--pop:light-dark(0 20px 50px #00000026,0 20px 50px #000000a0);--toast:light-dark(#18181bf2,#2c2c31f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -87,6 +87,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .meta{flex:1;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .pill{font-size:12px;font-weight:650;padding:3px 9px;border-radius:99px;background:var(--hover);color:var(--sub);white-space:nowrap;margin-right:4px}
 .pill.busy{color:var(--selInk);background:var(--sel)}
+.savebtn{height:34px;padding:0 16px;border-radius:10px;border:0;font-weight:700;font-size:14px;margin-right:6px;white-space:nowrap;background:var(--acc);color:var(--accInk);cursor:pointer;flex:none}.savebtn:hover{filter:brightness(1.06)}.savebtn:disabled{background:var(--hover);color:var(--sub);cursor:default;filter:none}
+.unsv{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}
 .fsel{height:36px;max-width:160px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 28px 0 10px;font-size:14px;appearance:none;-webkit-appearance:none;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:14px}
 .back{display:none}
@@ -182,7 +184,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .ed ul.todo li{position:relative}
 .ed ul.todo li::before{content:"";position:absolute;left:-28px;top:.42em;width:17px;height:17px;border:1.6px solid var(--faint);border-radius:5px;cursor:pointer;background:var(--bg)}
 .ed ul.todo li.done{color:var(--faint);text-decoration:line-through}
-.ed ul.todo li.done::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1400' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--acc)}
+.ed ul.todo li.done::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--acc)}
 .subs{margin-top:28px}
 .subs .fh{margin:0 0 8px}
 .sp{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:start;color:var(--ink);font-weight:550}
@@ -259,7 +261,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .lnk{border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;padding:8px 0;margin-top:6px}
 /* select mode */
 .ck{width:20px;height:20px;border-radius:6px;border:1.6px solid var(--faint);flex:none;margin:0 2px 0 8px;background:var(--field);transition:background .12s,border-color .12s}
-.ck.on{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1400' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--acc)}
+.ck.on{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--acc)}
 .ck.inh{opacity:.45}
 .list.sel .addc{display:none}
 .list.sel .nb{cursor:pointer}
@@ -280,12 +282,54 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  .rail{border:0}.back{display:grid}.kbd{display:none}.bar{padding:8px;min-height:0}
  .col{padding:16px 18px 40vh}.tb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}.tb button{flex:none}.addc{opacity:.7}.tr .nb{padding-right:40px}.crumbs button{max-width:100px}.fsel{max-width:120px}.fc .x{opacity:1}
 }
+/* ---- modern blue refresh ---- */
+.fold{background:var(--rail2);border-right:0;padding:18px 12px 12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em;padding:4px 8px 18px}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
+.logo svg{width:18px;height:18px;stroke-width:2}
+.fb{border-radius:12px;min-height:40px;font-weight:550}
+.fb[aria-current=true]{background:var(--field);color:var(--acc);box-shadow:var(--shadow);font-weight:700}
+.fb[aria-current=true] svg{color:var(--acc)}
+.fb[aria-current=true] em{color:var(--acc);font-weight:700}
+.rail{background:var(--rail);border-right:1px solid var(--line);border-left:1px solid var(--line)}
+.top h1{font-size:26px;font-weight:800}
+.ib.new{background:var(--grad);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 35%,transparent);border-radius:14px}
+.ib.new:hover{filter:brightness(1.08)}
+.search{border-radius:14px}
+.search:focus,.dlg input:focus,.login input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.list{padding:0 10px 16px}
+.nb{border-radius:14px;padding:11px 12px;margin:2px 0;border:1px solid transparent;transition:background .15s,box-shadow .15s,border-color .15s}
+.nb[aria-current=true]{background:var(--field);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 12%,transparent)}
+.nb[aria-current=true] .t{color:var(--ink)}
+.grp{font-size:12px;letter-spacing:.04em;font-weight:700}
+.s .tag,.card .cm .tag{background:var(--sel);color:var(--selInk);font-weight:600}
+.chip[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.savebtn{background:var(--grad);color:#fff;border-radius:12px;height:36px;padding:0 18px;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 30%,transparent)}
+.savebtn:disabled{box-shadow:none}
+.tb{border:1px solid var(--line);border-radius:14px;margin:0 -8px 20px;padding:6px;box-shadow:var(--shadow);top:8px}
+.tb button[aria-pressed=true],.ib[aria-pressed=true]{background:var(--sel);color:var(--acc)}
+.tb .att{background:var(--sel);color:var(--acc)}
+.title{font-weight:800}
+.cta,.b2.pri,.inst{background:var(--grad);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 30%,transparent)}
+.cta{border-radius:14px;height:48px;padding:0 24px}
+.glyph{background:var(--grad);color:#fff;box-shadow:0 18px 40px color-mix(in srgb,var(--acc) 35%,transparent)}
+.hero{background:radial-gradient(600px 300px at 50% 40%,color-mix(in srgb,var(--acc) 8%,transparent),transparent 70%)}
+.dlg,.login,.rec{border-radius:24px}
+.card,.fc{border-radius:18px;box-shadow:var(--shadow)}
+.card:hover,.fc:hover{box-shadow:0 16px 40px color-mix(in srgb,var(--acc) 16%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.acct.on{background:var(--sel);color:var(--acc)}
+.dot.local{background:#f59e0b}
+.drop{color:var(--acc)}
+.wave{color:var(--acc)}
+.toast button{color:#9db8ff}
+@media(max-width:640px){.tb{margin:0 0 16px}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
  <nav class="fold" aria-label="폴더">
-  <div class="brand">메모장</div>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>메모장</div>
   <ul class="flist" id="flist"></ul>
   <div class="tools"><button class="fb" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div>
  </nav>
@@ -309,7 +353,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
   <div class="bar">
    <button class="ib back" id="back" aria-label="목록으로"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
    <nav class="crumbs" id="crumbs" aria-label="페이지 경로"></nav>
-   <span class="pill" id="pill" hidden></span>
+   <button class="savebtn" id="pill" hidden title="저장 (Ctrl+S)">저장</button>
    <select class="fsel" id="fsel" aria-label="폴더 선택" hidden></select>
    <button class="ib" id="copy" title="본문 복사" aria-label="본문 복사"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg></button>
    <button class="ib" id="del" title="메모 삭제" aria-label="메모 삭제"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
@@ -437,7 +481,10 @@ function save(kind,o){
   if(again)save(kind,(kind==='n'?byId(o.id):fById(o.id))||o);else{dirty.delete(o.id);render()}
  },e=>{console.error(e);writing[k]=false;toast('저장하지 못했습니다. 잠시 후 다시 시도합니다.');setTimeout(()=>save(kind,(kind==='n'?byId(o.id):fById(o.id))||o),5000)});
 }
-function schedule(n){dirty.add(n.id);clearTimeout(timers[n.id]);timers[n.id]=setTimeout(()=>save('n',n),700)}
+function schedule(n){dirty.add(n.id);clearTimeout(timers[n.id]);updSave()}
+function saveAll(){const ids=[...dirty];if(!ids.length)return;for(const id of ids){const n=byId(id);if(n)save('n',n);else dirty.delete(id)}if(mode==='local')toast('저장했습니다.');updSave()}
+function updSave(){const b=$('pill'),n=byId(cur);if(!b||!n)return;const saving=writing['n'+n.id]||n.files.some(f=>f.up),un=dirty.has(n.id)&&!saving,other=[...dirty].filter(id=>id!==n.id&&byId(id)).length;
+ b.disabled=!un&&!other;b.textContent=saving?'저장 중…':un?'저장':other?`저장 (${other})`:'저장됨';b.title=other?`저장하지 않은 다른 메모 ${other}개도 함께 저장 (Ctrl+S)`:'저장 (Ctrl+S)'}
 
 function renderFolders(){
  if(curF!=='all'&&!fById(curF))curF='all';
@@ -460,8 +507,8 @@ let shownIds=[];
 function row(n,d){
  const ks=kids(n.id),open=exp.has(n.id),sn=n.text.replace(/\s+/g,' ').trim(),F=d===0&&curF==='all'&&fById(n.folder);
  const tw=ks.length?`<button class="tw" data-tog="${esc(n.id)}" aria-expanded="${open}" aria-label="하위 페이지 ${open?'접기':'펼치기'}">${IC.chev}</button>`:'<span class="tw"></span>';
- const body=d===0?`<span class="t${n.title.trim()?'':' none'}">${esc(nm(n))}</span><span class="s"><b>${esc(fmt(n.updated))}</b><i>${esc(sn||'내용 없음')}</i>${ks.length?`<span class="tag">페이지 ${ks.length}</span>`:''}${n.files.length?IC.clip+n.files.length:''}${F?`<span class="tag">${esc(F.name)}</span>`:''}</span>`
-  :`<span class="t${n.title.trim()?'':' none'}">${esc(nm(n))}</span>`;
+ const U=dirty.has(n.id)?'<i class="unsv" title="저장 안 됨"></i>':'';const body=d===0?`<span class="t${n.title.trim()?'':' none'}">${U}${esc(nm(n))}</span><span class="s"><b>${esc(fmt(n.updated))}</b><i>${esc(sn||'내용 없음')}</i>${ks.length?`<span class="tag">페이지 ${ks.length}</span>`:''}${n.files.length?IC.clip+n.files.length:''}${F?`<span class="tag">${esc(F.name)}</span>`:''}</span>`
+  :`<span class="t${n.title.trim()?'':' none'}">${U}${esc(nm(n))}</span>`;
  return `<li class="tr${d?' sub':''}" style="--d:${d}">${ck(n)}${tw}<button class="nb" data-id="${esc(n.id)}" aria-current="${n.id===cur}"${pr(n)}>${body}</button><button class="addc" data-addc="${esc(n.id)}" title="하위 페이지 추가" aria-label="${esc(nm(n))}에 하위 페이지 추가">${IC.add}</button></li>`+
   (open?ks.map(k=>row(k,d+1)).join(''):'');
 }
@@ -490,7 +537,7 @@ function render(){
   syncLinks();renderSubs();
  }else cr.innerHTML='';
  const pill=$('pill');pill.hidden=!n||mode==='loading';
- if(n){const busy=dirty.has(n.id)||n.files.some(f=>f.up);pill.textContent=busy?'저장 중':'저장됨';pill.className='pill'+(busy?' busy':'')}
+ if(n)updSave();
  $('dot').className='dot '+mode;
  footUI();
 }
@@ -792,8 +839,10 @@ main.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.files.lengt
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!$('dlg').hidden)closeDlg(null);else if(!$('lb').hidden)$('lb').hidden=true;else if(selMode)setSel(false)}
  if(e.altKey&&e.code==='KeyN'){e.preventDefault();create()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveAll()}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!wide())app.classList.remove('editing');q.focus();q.select()}});
-window.addEventListener('beforeunload',()=>{for(const id of dirty){const n=byId(id);if(n)save('n',n)}settle()});
+window.addEventListener('beforeunload',e=>{settle();if([...dirty].some(id=>byId(id))){e.preventDefault();e.returnValue=''}});
+$('pill').onclick=saveAll;
 
 function openFirst(){
  const c=lsGet(K.cur,'');const f=lsGet(K.fold,'all');curF=f==='all'||fById(f)?f:'all';
