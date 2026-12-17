@@ -458,6 +458,9 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .jtabs button[aria-selected=true]{background:var(--field);color:var(--ink);box-shadow:var(--shadow)}
 .jbody{flex:1;overflow:auto;padding:14px 14px 4px}
 .jnote{margin:0;padding:10px 14px 14px;text-align:center;font-size:11.5px;color:var(--faint)}
+.jsrc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:9px 12px;border-radius:12px;background:#fff4e5;color:#9a5b00;font-size:12.5px;font-weight:650}
+.jsrc span{flex:1}.jsrc a{color:#6b4fd8;font-weight:750;text-decoration:none;white-space:nowrap}
+.jsrc.fake{background:var(--hover);color:var(--sub)}
 .jsel{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--sub)}
 .jsel select{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;font-size:14px;color:var(--ink)}
 .jhero{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,#fff3f8,#f1ecff 60%,#eaf6ff);border:1px solid #ece4ff}
@@ -616,7 +619,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  <div class="jhd"><div class="jlogo"><small>TODAY</small><b>JAMCON</b></div><span class="jdate" id="jdate"></span><button class="ib" id="jamx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리 순위</button><button role="tab" data-jt="tarot">🔮 오늘의 타로</button></div>
  <div class="jbody" id="jbody"></div>
- <p class="jnote">재미로 보는 콘텐츠예요 · 매일 밤 12시에 새로 바뀌어요</p>
+ <p class="jnote">재미로 보는 콘텐츠예요 · 별자리 순위는 매일 아침 방송 후, 타로는 밤 12시에 바뀌어요</p>
 </div></div>
 <div class="ov" id="bkov" hidden><div class="dlg msheet" role="menu" aria-label="더보기"><h3>더보기</h3><button class="jamb" id="jamb2"><span class="jsp">✦</span><span><small>TODAY</small>JAMCON</span></button><button class="fb" role="menuitem" id="bke2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bki2"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button><button class="b2" id="bkx">닫기</button></div></div>
 <div class="ov" id="loginov" hidden><form class="login" id="lform" novalidate><h3>로그인하고 동기화</h3><p>휴대폰과 컴퓨터에서 같은 계정으로 로그인하면 메모, 사진, 녹음이 똑같이 보입니다.</p>
@@ -1382,11 +1385,15 @@ const TAROT=[
  ['THE WORLD','세계','🌍',['완성','성취','여행'],'하나를 멋지게 마무리하는 날. 스스로를 칭찬해 주세요.',['미완성','지연'],'거의 다 왔어요. 마지막 한 걸음만 더!']];
 const jamRng=seed=>{let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
 let jamTab='star';
-function jamStar(){const today=ds(new Date()),R=jamRng('zodiac|'+today),order=ZOD.map((z,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let ohaData=null,ohaLoad=null;
+function loadOha(){if(ohaLoad)return ohaLoad;ohaLoad=fetch('ohaasa.json?d='+ds(new Date()),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ranks&&j.ranks.length===12){ohaData=j;if(!$('jamov').hidden&&jamTab==='star')renderJam()}}).catch(()=>{}).finally(()=>{setTimeout(()=>{ohaLoad=null},60000)});return ohaLoad}
+function jamStar(){const today=ds(new Date()),R=jamRng('zodiac|'+today),real=!!ohaData;let order=ZOD.map((z,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ if(real)order=ohaData.ranks.map(x=>x.sign);
  const my=lsGet('memo.jam.sign',-1);
- const info=(zi,rank)=>{const r2=jamRng('zd|'+today+'|'+zi),tier=rank<=3?0:rank<=6?1:rank<=9?2:3,R3=jamRng('zm|'+today+'|'+tier),pool=ZMSG[tier].map(m=>[R3(),m]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return{msg:pool[(rank-1)%3],item:ZITEM[Math.floor(r2()*ZITEM.length)],col:ZCOL[Math.floor(r2()*ZCOL.length)]}};
- let h=`<label class="jsel">내 별자리<select id="jsign"><option value="-1">선택하세요</option>${ZOD.map((z,i)=>`<option value="${i}"${i===my?' selected':''}>${z[1]} ${z[0]} (${z[2]})</option>`).join('')}</select></label>`;
- if(my>=0){const rk=order.indexOf(my)+1,f=info(my,rk);h+=`<div class="jhero"><span class="jbig">${ZOD[my][1]}</span><div><b>${ZOD[my][0]}는 오늘 <em>${rk}위</em>${rk===1?' 🎉':rk===12?' 🥲':''}</b><p>${esc(f.msg)}<br>${rk===12?'구원 아이템':'행운 아이템'}: <b style="display:inline;font-size:13.5px">${esc(f.item)}</b> · 행운 색: ${esc(f.col)}</p></div></div>`}
+ const odate=real?ohaData.date.replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'):'',od=real?pd(odate):null;
+ const info=(zi,rank)=>{if(real){const x=ohaData.ranks[rank-1];return{msg:x.msg.join(' '),item:x.item,col:''}}const r2=jamRng('zd|'+today+'|'+zi),tier=rank<=3?0:rank<=6?1:rank<=9?2:3,R3=jamRng('zm|'+today+'|'+tier),pool=ZMSG[tier].map(m=>[R3(),m]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return{msg:pool[(rank-1)%3],item:ZITEM[Math.floor(r2()*ZITEM.length)],col:ZCOL[Math.floor(r2()*ZCOL.length)]}};
+ let h=(real?`<div class="jsrc"><span>📺 오하아사 실제 순위 · ${od.getMonth()+1}월 ${od.getDate()}일 방송${odate!==today?' (가장 최근)':''}</span><a href="${papagoURL(order)}" target="_blank" rel="noopener">한국어로 번역 ↗</a></div>`:`<div class="jsrc fake">오늘 방송 순위를 아직 못 가져와서 재미용 순위를 보여 드려요</div>`)+`<label class="jsel">내 별자리<select id="jsign"><option value="-1">선택하세요</option>${ZOD.map((z,i)=>`<option value="${i}"${i===my?' selected':''}>${z[1]} ${z[0]} (${z[2]})</option>`).join('')}</select></label>`;
+ if(my>=0){const rk=order.indexOf(my)+1,f=info(my,rk);h+=`<div class="jhero"><span class="jbig">${ZOD[my][1]}</span><div><b>${ZOD[my][0]}는 오늘 <em>${rk}위</em>${rk===1?' 🎉':rk===12?' 🥲':''}</b><p>${esc(f.msg)}<br>${rk===12?'구원 아이템':'행운 아이템'}: <b style="display:inline;font-size:13.5px">${esc(f.item)}</b>${f.col?` · 행운 색: ${esc(f.col)}`:''}</p></div></div>`}
  h+='<ol class="jrank">'+order.map((zi,k)=>{const f=info(zi,k+1),z=ZOD[zi];return `<li${zi===my?' class="me"':''}><span class="rk">${k+1}</span><span class="zs">${z[1]}</span><div class="zt"><b>${z[0]}</b><i>${z[2]}</i><p>${esc(f.msg)}</p><u>${k===11?'🆘 구원':'🍀 행운'} 아이템 · ${esc(f.item)}</u></div></li>`}).join('')+'</ol>';
  return h}
 function jamTarot(){const today=ds(new Date()),st=lsGet('memo.jam.tarot',null),done=st&&st.d===today;
@@ -1396,7 +1403,8 @@ function jamTarot(){const today=ds(new Date()),st=lsGet('memo.jam.tarot',null),d
  let h=`<div class="jtar"><h4>${done?'오늘의 카드':'마음속으로 질문을 하나 떠올려 보세요'}</h4><p>${done?'내일 다시 새로운 카드를 뽑을 수 있어요.':'그리고 끌리는 카드 한 장을 골라 뒤집어 보세요.'}</p><div class="tcards${done?' pick':''}">${deck.map(card).join('')}</div>`;
  if(done){const t=TAROT[deck[pick]],rv=revs[pick];h+=`<div class="tres"><b>${t[2]} ${t[1]} <span style="font-size:12px;color:var(--faint);font-weight:700">${t[0]}</span></b><span class="tpos${rv?' rv':''}">${rv?'역방향':'정방향'}</span><div class="tkw">${(rv?t[5]:t[3]).map(k=>`<span>#${esc(k)}</span>`).join('')}</div><p>${esc(rv?t[6]:t[4])}</p><div class="tadv">💡 오늘의 한마디 · ${esc(rv?'조급해하지 말고 천천히, 내 속도대로 가도 괜찮아요.':'좋은 기운을 믿고 한 걸음 내디뎌 보세요.')}</div></div>`}
  return h+'</div>'}
-function renderJam(){const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
+function papagoURL(order){const t=ohaData.ranks.map(x=>`${x.rank}위 ${ZOD[x.sign][0]}: ${x.msg.join(' ')} (ラッキーアイテム: ${x.item})`).join('\n');return 'https://papago.naver.com/?sk=ja&tk=ko&st='+encodeURIComponent(t)}
+function renderJam(){loadOha();const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
  for(const b of document.querySelectorAll('[data-jt]'))b.setAttribute('aria-selected',b.dataset.jt===jamTab);
  $('jbody').innerHTML=jamTab==='star'?jamStar():jamTarot()}
 function openJam(){$('bkov').hidden=true;if(!$('morem').hidden){$('morem').hidden=true;$('morb').setAttribute('aria-expanded',false)}renderJam();$('jamov').hidden=false;$('jamx').focus()}
@@ -1439,7 +1447,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v26';$('ver').textContent=APPV;
+const APPV='v27';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
