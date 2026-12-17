@@ -1718,6 +1718,7 @@ const FOOD={'한식':[['김치찌개','🍲'],['된장찌개','🥘'],['제육�
  '분식':[['떡볶이','🌶️'],['김밥','🍙'],['라볶이','🍜'],['순대','🌭'],['튀김','🍤'],['쫄면','🍜'],['라면','🍜'],['어묵탕','🍢'],['돈가스 김밥','🍙']],
  '아시안':[['쌀국수','🍜'],['팟타이','🍝'],['분짜','🥢'],['커리','🍛'],['나시고렝','🍳'],['반미','🥖'],['똠얌꿍','🍤'],['훠궈','🍲']],
  '패스트푸드':[['햄버거','🍔'],['치킨','🍗'],['핫도그','🌭'],['타코','🌮'],['샌드위치','🥪'],['부리또','🌯']],
+ '비건':[['산채비빔밥','🥬'],['두부 스테이크','🧈'],['콩국수','🥛'],['채소 커리','🍛'],['팔라펠 랩','🧆'],['비건 버거','🍔'],['버섯 리조또','🍄'],['템페 볼','🥙'],['두부 포케','🥗'],['사찰음식 정식','🍱'],['가지 덮밥','🍆'],['후무스 플레이트','🫓'],['채소 월남쌈','🥬'],['콩고기 불고기','🌱'],['감자 옹심이','🥔'],['채식 김밥','🍙'],['알리오 올리오','🍝'],['들깨 버섯탕','🍲']],
  '가볍게':[['샐러드','🥗'],['포케','🥙'],['죽','🥣'],['요거트볼','🥣'],['유부초밥','🍣'],['월남쌈','🥬'],['토스트','🍞']]};
 const FCMT=['고민은 배송만 늦출 뿐! 바로 가세요 🏃','오늘 같은 날엔 딱이에요!','이건 실패할 수가 없는 메뉴예요 👍','먹고 나면 오후가 행복해져요 ☺️','든든하게 먹고 힘내요 💪','생각만 해도 군침이 돌죠? 🤤','오늘의 운명은 이 메뉴예요 ✨','누구랑 먹어도 맛있는 메뉴!'];
 const LCOL=['#ff6fa5','#9c7cf4','#3fa9f5','#20c997','#f59f00','#e8590c','#7950f2','#12b886'];
@@ -1843,7 +1844,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v40';$('ver').textContent=APPV;
+const APPV='v41';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
