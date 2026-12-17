@@ -452,6 +452,21 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .jamov{z-index:40}
 .sbirth{flex-direction:column;align-items:stretch;gap:6px;font-weight:650;margin:16px 0 10px}.sbirth input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px;color:var(--ink)}
 .sgo{width:100%;height:46px;margin-top:6px}
+.lnum,.lpre{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}.lnum span,.lpre span{font-size:13px;font-weight:700;color:var(--sub);margin-right:auto}.lnum .b2{width:40px;height:40px;padding:0;font-size:20px}.lnum b{min-width:44px;text-align:center}
+.lpre button,.fchip{height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--field);font-size:13px;font-weight:650;color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.lgrid h5{margin:0 0 6px;font-size:13px}.lin{width:100%;height:40px;margin-bottom:6px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;font-size:15px;color:var(--ink)}
+.ladder{margin:8px 0}.lrow{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.lnm{height:38px;border-radius:10px;border:2px solid var(--c);background:var(--field);color:var(--ink);font-weight:750;font-size:12.5px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lnm.on{background:var(--c);color:#fff}
+.lsvg{display:block;width:100%;height:300px;margin:4px 0}.lbase line{stroke:#c4b5fd;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}.lpath{fill:none;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.lres{min-height:38px;display:grid;place-items:center;border-radius:10px;border:2px dashed var(--c);font-size:12px;font-weight:750;padding:2px;text-align:center;word-break:keep-all;line-height:1.2;color:var(--sub)}.lres.on{border-style:solid;background:var(--c);color:#fff;animation:jin .4s ease}
+.lsum li b{display:inline!important;font-size:15px!important;margin:0!important}
+.lsum{margin-top:12px}.lsum h5{margin:0 0 6px;font-size:14px}.lsum ul{margin:0;padding-left:18px}.lsum li{line-height:1.9;font-size:14.5px}
+.fcats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.fchip.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.fslot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 12px;border-radius:22px;background:linear-gradient(135deg,#fff3f8,#f1ecff 60%,#eaf6ff);border:1px solid #ece4ff;margin:8px 0 4px}
+.fslot .fe{font-size:64px;line-height:1.1}.fslot .fn{font-size:26px;font-weight:900}.fslot .fk{font-size:13px;color:var(--sub);text-align:center}
+.fslot.spin .fe,.fslot.spin .fn{animation:fshake .12s linear infinite}.fslot.pop{animation:fpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fshake{50%{transform:translateY(-3px)}}@keyframes fpop{0%{transform:scale(.9)}100%{transform:scale(1)}}
+:root[data-theme=dark] .fslot{background:var(--field);border-color:var(--line)}
 .srow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.srow .sbirth{margin:0 0 8px}.sbirth select{height:44px;border-radius:12px;font-size:15px}
 .schk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);margin:2px 0 8px}
 .sgrp{padding:12px 14px 4px;margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--field)}.sgrp h5{margin:0;font-size:14px}.sgrp .sbirth{margin:10px 0 8px}
@@ -471,7 +486,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .jhd .ib{color:#fff;width:38px;height:38px}.jhd .ib:hover{background:#ffffff26}
 .jtabs{display:flex;gap:4px;margin:12px 14px 0;padding:4px;border-radius:13px;background:var(--hover)}
 .jtabs button{flex:1;height:36px;border:0;border-radius:10px;background:none;font-weight:700;font-size:14px;color:var(--sub)}
-@media(max-width:480px){.jtabs button{font-size:12.5px;padding:0 2px;white-space:nowrap}}
+@media(max-width:480px){.jtabs button{font-size:12px;padding:0 1px;white-space:nowrap;letter-spacing:-.3px}}
 .jtabs button[aria-selected=true]{background:var(--field);color:var(--ink);box-shadow:var(--shadow)}
 .jbody{flex:1;overflow:auto;padding:14px 14px 4px}
 .jnote{margin:0;padding:10px 14px 14px;text-align:center;font-size:11.5px;color:var(--faint)}
@@ -662,7 +677,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 <div class="ov recov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rhead"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="rlang" id="rlang" hidden></div><div class="rscroll" id="rscroll"><div class="rsegs" id="rsegs"></div><div class="rlive" id="rlive" aria-live="polite"></div><p class="rhint" id="rhint"></p></div><div class="rfoot"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div></div></div>
 <div class="ov jamov" id="jamov" hidden><div class="jam" role="dialog" aria-label="TODAY JAMCON">
  <div class="jhd"><div class="jlogo"><small>TODAY</small><b>JAMCON</b></div><span class="jdate" id="jdate"></span><button class="ib" id="jamx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리</button><button role="tab" data-jt="tarot">🔮 타로</button><button role="tab" data-jt="saju">☯️ 사주</button><button role="tab" data-jt="gung">💞 궁합</button></div>
+ <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리</button><button role="tab" data-jt="tarot">🔮 타로</button><button role="tab" data-jt="saju">☯️ 사주</button><button role="tab" data-jt="gung">💞 궁합</button><button role="tab" data-jt="pick">🎲 선택</button></div>
  <div class="jbody" id="jbody"></div>
  <p class="jnote">재미로 보는 콘텐츠예요 · 별자리 순위는 매일 아침 방송 후, 타로는 밤 12시에 바뀌어요</p>
 </div></div>
@@ -1694,12 +1709,99 @@ function gungCanvas(d){return jamPaper(T=>{const {g,W,font}=T;T.head(d.date,'�
  y=T.box(y,'💌 두 사람에게 한마디',[d.adv],{bg:'#f1ecff',col:'#4b3aa8',w:600});
  return T.foot(y,'UMLOG · 재미로 보는 궁합')})}
 async function gungImage(kind){if(!jamGungLast)return;return shareCanvas(gungCanvas(jamGungLast),`JAMCON_gunghap_${jamGungLast.date}.png`,kind,'궁합 보기')}
+
+/* ── 선택: 사다리타기 · 오늘 뭐 먹지 ── */
+const FOOD={'한식':[['김치찌개','🍲'],['된장찌개','🥘'],['제육볶음','🐖'],['비빔밥','🍚'],['불고기','🥩'],['순두부찌개','🌶️'],['부대찌개','🍲'],['갈비탕','🍖'],['삼겹살','🥓'],['닭갈비','🍗'],['냉면','🍜'],['칼국수','🍜'],['국밥','🍲'],['보쌈','🥬'],['김치볶음밥','🍳'],['육개장','🌶️'],['감자탕','🦴'],['쌈밥','🥬']],
+ '중식':[['짜장면','🍜'],['짬뽕','🌶️'],['탕수육','🍖'],['마라탕','🥵'],['볶음밥','🍳'],['마파두부','🍛'],['깐풍기','🍗'],['꿔바로우','🍖'],['마라샹궈','🌶️'],['울면','🍜']],
+ '일식':[['초밥','🍣'],['돈카츠','🍱'],['라멘','🍜'],['우동','🍜'],['규동','🍚'],['가츠동','🍱'],['소바','🥢'],['사케동','🐟'],['텐동','🍤'],['오코노미야키','🥞']],
+ '양식':[['파스타','🍝'],['피자','🍕'],['스테이크','🥩'],['리조또','🍚'],['함박스테이크','🍔'],['오므라이스','🍳'],['그라탕','🧀'],['브런치 플레이트','🍳']],
+ '분식':[['떡볶이','🌶️'],['김밥','🍙'],['라볶이','🍜'],['순대','🌭'],['튀김','🍤'],['쫄면','🍜'],['라면','🍜'],['어묵탕','🍢'],['돈가스 김밥','🍙']],
+ '아시안':[['쌀국수','🍜'],['팟타이','🍝'],['분짜','🥢'],['커리','🍛'],['나시고렝','🍳'],['반미','🥖'],['똠얌꿍','🍤'],['훠궈','🍲']],
+ '패스트푸드':[['햄버거','🍔'],['치킨','🍗'],['핫도그','🌭'],['타코','🌮'],['샌드위치','🥪'],['부리또','🌯']],
+ '가볍게':[['샐러드','🥗'],['포케','🥙'],['죽','🥣'],['요거트볼','🥣'],['유부초밥','🍣'],['월남쌈','🥬'],['토스트','🍞']]};
+const FCMT=['고민은 배송만 늦출 뿐! 바로 가세요 🏃','오늘 같은 날엔 딱이에요!','이건 실패할 수가 없는 메뉴예요 👍','먹고 나면 오후가 행복해져요 ☺️','든든하게 먹고 힘내요 💪','생각만 해도 군침이 돌죠? 🤤','오늘의 운명은 이 메뉴예요 ✨','누구랑 먹어도 맛있는 메뉴!'];
+const LCOL=['#ff6fa5','#9c7cf4','#3fa9f5','#20c997','#f59f00','#e8590c','#7950f2','#12b886'];
+let pickMode=null,lad=null,foodSpin=false,foodLast=null;
+const ladCfg=()=>lsGet('memo.jam.ladder',null)||{n:4,names:['','','',''],res:['☕ 커피 쏘기','통과','통과','통과']};
+const mealName=()=>{const h=new Date().getHours();return h<10?'아침':h<15?'점심':h<21?'저녁':'야식'};
+function jamPick(){
+ if(!pickMode)return `<div class="jtar"><h4>🎲 무엇을 정해 볼까요?</h4><p>고민될 땐 운에 맡겨 보세요!</p><div class="tcats">
+  <button class="tcat" data-pm="ladder"><span class="tci">🪜</span><span class="tcn"><b>사다리타기</b><small>커피 내기, 당번 정하기, 순서 정하기</small></span><i class="tgo">›</i></button>
+  <button class="tcat" data-pm="food"><span class="tci">🍚</span><span class="tcn"><b>오늘 뭐 먹지?</b><small>메뉴 고민 끝! 룰렛으로 골라 드려요</small></span><i class="tgo">›</i></button></div></div>`;
+ const back=`<button class="tback" data-pback>‹ 다른 선택하기</button>`;
+ return pickMode==='ladder'?back+ladderHTML():back+foodHTML()}
+/* 사다리 */
+function ladderHTML(){const c=ladCfg();
+ if(!lad)return `<div class="jtar lset"><h4>🪜 사다리타기</h4>
+  <div class="lnum"><span>참가 인원</span><button class="b2" data-ln="-1" aria-label="한 명 빼기">−</button><b>${c.n}명</b><button class="b2" data-ln="1" aria-label="한 명 더하기">+</button></div>
+  <div class="lpre"><span>빠른 설정</span><button data-lpre="coffee">☕ 커피 1명</button><button data-lpre="win">🎁 당첨 1명</button><button data-lpre="order">🔢 순서 정하기</button></div>
+  <div class="lgrid"><div><h5>참가자</h5>${Array.from({length:c.n},(_,i)=>`<input class="lin" data-lname="${i}" maxlength="8" placeholder="참가자 ${i+1}" value="${esc(c.names[i]||'')}">`).join('')}</div>
+  <div><h5>결과</h5>${Array.from({length:c.n},(_,i)=>`<input class="lin" data-lres="${i}" maxlength="10" placeholder="결과 ${i+1}" value="${esc(c.res[i]||'')}">`).join('')}</div></div>
+  <button class="b2 pri sgo" data-lgo>사다리 만들기</button></div>`;
+ const n=lad.n,W=n*100,rows=lad.rows;
+ const lines=Array.from({length:n},(_,i)=>`<line x1="${50+i*100}" y1="0" x2="${50+i*100}" y2="300"/>`).join('')+lad.rungs.map(([r,c])=>`<line x1="${50+c*100}" y1="${ladY(r)}" x2="${150+c*100}" y2="${ladY(r)}"/>`).join('');
+ const paths=[...lad.shown].map(i=>`<polyline class="lpath" data-pi="${i}" points="${ladPath(i).pts.map(p=>p.join(',')).join(' ')}" style="stroke:${LCOL[i%8]}"/>`).join('');
+ const ends=Array(n).fill(null);for(const i of lad.shown)ends[ladPath(i).end]=i;
+ return `<div class="jtar"><h4>🪜 사다리타기</h4><p>이름을 누르면 사다리를 타고 내려가요.</p>
+ <div class="ladder" style="--n:${n}"><div class="lrow">${lad.names.map((nm,i)=>`<button class="lnm${lad.shown.has(i)?' on':''}" data-lp="${i}" style="--c:${LCOL[i%8]}">${esc(nm)}</button>`).join('')}</div>
+ <svg viewBox="0 0 ${W} 300" preserveAspectRatio="none" class="lsvg"><g class="lbase">${lines}</g>${paths}</svg>
+ <div class="lrow">${lad.res.map((rs,j)=>`<div class="lres${ends[j]!=null?' on':''}" style="--c:${ends[j]!=null?LCOL[ends[j]%8]:'#cbd5e1'}">${ends[j]!=null?esc(rs):'?'}</div>`).join('')}</div></div>
+ ${lad.shown.size===n?`<div class="tres lsum"><h5>🎉 결과</h5><ul>${lad.names.map((nm,i)=>`<li><b style="color:${LCOL[i%8]}">${esc(nm)}</b> → ${esc(lad.res[ladPath(i).end])}</li>`).join('')}</ul></div>`:''}
+ <div class="tshare">${lad.shown.size<n?'<button class="b2 pri" data-lall>🎬 전체 결과 보기</button>':`<button class="b2" data-limg="copy">📋 이미지 복사</button><button class="b2 pri" data-limg="share">${navigator.share?'공유 · 저장':'이미지 저장'}</button>`}</div>
+ <div class="tshare"><button class="b2" data-lshuf>🔀 다시 섞기</button><button class="b2" data-lset>✏️ 설정 바꾸기</button></div></div>`}
+const ladY=r=>18+r*24;
+function makeLadder(c){const n=c.n,R=11,rungs=[],has=(r,g)=>rungs.some(x=>x[0]===r&&x[1]===g);
+ for(let r=0;r<R;r++)for(let g=0;g<n-1;g++)if(Math.random()<.42&&!has(r,g-1))rungs.push([r,g]);
+ for(let g=0;g<n-1;g++)if(!rungs.some(x=>x[1]===g)){for(let k=0;k<30;k++){const r=Math.floor(Math.random()*R);if(!has(r,g-1)&&!has(r,g+1)){rungs.push([r,g]);break}}}
+ const names=Array.from({length:n},(_,i)=>(c.names[i]||'').trim()||`참가자 ${i+1}`),res=Array.from({length:n},(_,i)=>(c.res[i]||'').trim()||'통과');
+ return{n,rows:R,rungs,names,res,shown:new Set()}}
+function ladPath(i){let c=i;const pts=[[50+c*100,0]];for(let r=0;r<lad.rows;r++){const y=ladY(r);if(lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([50+c*100,y],[50+(c-1)*100,y]);c--}else if(lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([50+c*100,y],[50+(c+1)*100,y]);c++}}pts.push([50+c*100,300]);return{pts,end:c}}
+function ladDraw(i){if(lad.shown.has(i))return;lad.shown.add(i);renderJam();const pl=$('jbody').querySelector(`.lpath[data-pi="${i}"]`);if(pl){const L=pl.getTotalLength?pl.getTotalLength():2000;pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 1.4s ease-in-out';pl.style.strokeDashoffset=0}}
+const saveLadCfg=()=>{const c=ladCfg(),q=s=>[...$('jbody').querySelectorAll(s)].map(x=>x.value);if($('jbody').querySelector('[data-lname]')){c.names=q('[data-lname]');c.res=q('[data-lres]')}lsSet('memo.jam.ladder',c);return c};
+function ladCanvas(){return jamPaper(T=>{const {g,W,font}=T;T.head(ds(new Date()),'🪜 사다리타기');let y=240;g.textAlign='center';g.fillStyle='#111827';font(900,54);g.fillText('사다리 결과',W/2,y);y+=50;
+ y=T.box(y,'🎉 누가 무엇을?',lad.names.map((nm,i)=>`${nm}  →  ${lad.res[ladPath(i).end]}`),{fs:34});return T.foot(y,'UMLOG · 재미로 하는 사다리타기')})}
+/* 오늘 뭐 먹지 */
+const foodCats=()=>lsGet('memo.jam.fcat',[]);
+const foodEx=()=>{const x=lsGet('memo.jam.fx',null);return x&&x.d===ds(new Date())?x.x:[]};
+const foodPool=()=>{const cs=foodCats(),ex=foodEx();return Object.entries(FOOD).filter(([k])=>!cs.length||cs.includes(k)).flatMap(([k,v])=>v.map(([n,e])=>({n,e,k}))).filter(f=>!ex.includes(f.n))};
+function foodHTML(){const cs=foodCats(),ex=foodEx(),f=foodLast;
+ return `<div class="jtar"><h4>🍚 오늘 ${mealName()} 뭐 먹지?</h4><p>먹고 싶은 종류를 고르고 버튼을 눌러 보세요.<br>아무것도 안 고르면 전체에서 골라요.</p>
+ <div class="fcats"><button class="fchip${cs.length?'':' on'}" data-fc="">🍽️ 전체</button>${Object.keys(FOOD).map(k=>`<button class="fchip${cs.includes(k)?' on':''}" data-fc="${k}">${k}</button>`).join('')}</div>
+ <div class="fslot${f?' done':''}" aria-live="polite"><span class="fe">${f?f.e:'🍽️'}</span><b class="fn">${f?esc(f.n):'두근두근…'}</b><small class="fk">${f?`${f.k} · ${f.c}`:'메뉴를 뽑아 볼까요?'}</small></div>
+ <div class="tshare"><button class="b2 pri" data-fgo>🎰 ${f?'다시 뽑기':'메뉴 뽑기'}</button>${f?'<button class="b2" data-fx>🙅 이건 패스</button>':''}</div>
+ ${f?`<div class="tshare"><button class="b2" data-fshare>📤 친구에게 보내기</button></div>`:''}
+ ${ex.length?`<p class="jnote">오늘 패스한 메뉴: ${ex.map(esc).join(', ')} <button class="jlink" data-fxr>초기화</button></p>`:''}</div>`}
+function foodSpinGo(){if(foodSpin)return;const pool=foodPool();if(!pool.length){snack('고를 메뉴가 없어요. 패스 목록을 초기화해 주세요');return}
+ foodSpin=true;const slot=$('jbody').querySelector('.fslot'),btn=$('jbody').querySelector('[data-fgo]');if(btn)btn.disabled=true;slot.classList.remove('done');slot.classList.add('spin');
+ const pick=pool[Math.floor(Math.random()*pool.length)];let k=0,steps=24;
+ const tick=()=>{const x=k<steps-1?pool[Math.floor(Math.random()*pool.length)]:pick;slot.querySelector('.fe').textContent=x.e;slot.querySelector('.fn').textContent=x.n;slot.querySelector('.fk').textContent=x.k;
+  if(++k<steps)setTimeout(tick,40+k*k*0.45);else{foodSpin=false;foodLast={...pick,c:FCMT[Math.floor(Math.random()*FCMT.length)]};renderJam();const s2=$('jbody').querySelector('.fslot');if(s2)s2.classList.add('pop')}};tick()}
+async function foodShare(){if(!foodLast)return;const t=`오늘 ${mealName()}은 ${foodLast.e} ${foodLast.n}! (UMLOG 오늘 뭐 먹지 🎰)`;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}return}try{await navigator.clipboard.writeText(t);snack('복사되었습니다')}catch(e){snack('복사할 수 없어요')}}
+function pickClick(e){const t=e.target;let x;
+ if((x=t.closest('[data-pm]'))){pickMode=x.dataset.pm;renderJam();$('jbody').scrollTop=0;return true}
+ if(t.closest('[data-pback]')){if(pickMode==='ladder'&&!lad)saveLadCfg();pickMode=null;lad=null;renderJam();return true}
+ if((x=t.closest('[data-ln]'))){const c=saveLadCfg(),n=Math.max(2,Math.min(8,c.n+ +x.dataset.ln));while(c.names.length<n)c.names.push('');while(c.res.length<n)c.res.push('통과');c.n=n;lsSet('memo.jam.ladder',c);renderJam();return true}
+ if((x=t.closest('[data-lpre]'))){const c=saveLadCfg(),k=x.dataset.lpre;c.res=Array.from({length:c.n},(_,i)=>k==='order'?`${i+1}번째`:i===0?(k==='coffee'?'☕ 커피 쏘기':'🎁 당첨'):'통과');lsSet('memo.jam.ladder',c);renderJam();return true}
+ if(t.closest('[data-lgo]')){lad=makeLadder(saveLadCfg());renderJam();return true}
+ if((x=t.closest('[data-lp]'))){ladDraw(+x.dataset.lp);return true}
+ if(t.closest('[data-lall]')){const rest=lad.names.map((_,i)=>i).filter(i=>!lad.shown.has(i));rest.forEach((i,k)=>setTimeout(()=>{if(lad&&!lad.shown.has(i))ladDraw(i)},k*450));return true}
+ if(t.closest('[data-lshuf]')){lad=makeLadder(ladCfg());renderJam();return true}
+ if(t.closest('[data-lset]')){lad=null;renderJam();return true}
+ if((x=t.closest('[data-limg]'))){shareCanvas(ladCanvas(),`JAMCON_ladder_${ds(new Date())}.png`,x.dataset.limg,'사다리 결과');return true}
+ if((x=t.closest('[data-fc]'))){if(foodSpin)return true;const k=x.dataset.fc;let cs=foodCats();cs=k?(cs.includes(k)?cs.filter(v=>v!==k):[...cs,k]):[];lsSet('memo.jam.fcat',cs);renderJam();return true}
+ if(t.closest('[data-fgo]')){foodSpinGo();return true}
+ if(t.closest('[data-fx]')){if(foodLast){const ex=foodEx();ex.push(foodLast.n);lsSet('memo.jam.fx',{d:ds(new Date()),x:ex})}foodSpinGo();return true}
+ if(t.closest('[data-fxr]')){lsSet('memo.jam.fx',{d:ds(new Date()),x:[]});renderJam();return true}
+ if(t.closest('[data-fshare]')){foodShare();return true}
+ return false}
 function renderJam(){loadOha();const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
  for(const b of document.querySelectorAll('[data-jt]'))b.setAttribute('aria-selected',b.dataset.jt===jamTab);
- $('jbody').innerHTML=jamTab==='star'?jamStar():jamTab==='saju'?jamSaju():jamTab==='gung'?jamGung():jamTarot()}
+ $('jbody').innerHTML=jamTab==='star'?jamStar():jamTab==='saju'?jamSaju():jamTab==='gung'?jamGung():jamTab==='pick'?jamPick():jamTarot()}
 function openJam(){$('bkov').hidden=true;if(!$('morem').hidden){$('morem').hidden=true;$('morb').setAttribute('aria-expanded',false)}renderJam();$('jamov').hidden=false;$('jamx').focus()}
 $('jamb').onclick=openJam;$('mjam').onclick=openJam;$('jamb2').onclick=openJam;$('jamx').onclick=()=>{$('jamov').hidden=true};
 $('jamov').addEventListener('click',e=>{if(e.target===$('jamov')){$('jamov').hidden=true;return}
+ if(pickClick(e))return;
  const ti=e.target.closest('[data-timg]');if(ti){tarotImage(ti.dataset.timg);return}const zi=e.target.closest('[data-zimg]');if(zi){starImage(zi.dataset.zimg);return}const si=e.target.closest('[data-simg]');if(si){sajuImage(si.dataset.simg);return}const gi=e.target.closest('[data-gimg]');if(gi){gungImage(gi.dataset.gimg);return}if(e.target.closest('[data-gedit]')){gungEdit=true;renderJam();return}if(e.target.closest('[data-ggo]')){const v1=readBirth('ja'),v2=readBirth('jb');if(!v1||!v2){snack('두 사람의 생년월일과 시간을 입력해 주세요');return}lsSet('memo.jam.birth',v1.b);lsSet('memo.jam.bt',v1.t);lsSet('memo.jam.bp',v1.p);lsSet('memo.jam.mate',{n:$('jgn').value.trim().slice(0,10),...v2});gungEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-sedit]')){sajuEdit=true;renderJam();return}if(e.target.closest('[data-sgo]')){const v=readBirth('js');if(!v){snack('생년월일과 태어난 시간을 입력해 주세요');return}lsSet('memo.jam.birth',v.b);lsSet('memo.jam.bt',v.t);lsSet('memo.jam.bp',v.p);sajuEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-jja]')){jamJa=!jamJa;renderJam();return}const t=e.target.closest('[data-jt]');if(t){jamTab=t.dataset.jt;if(jamTab==='tarot')jamCat=null;renderJam();$('jbody').scrollTop=0;return}
  const tc=e.target.closest('[data-tcat]');if(tc){jamCat=tc.dataset.tcat;renderJam();$('jbody').scrollTop=0;return}
  if(e.target.closest('[data-tback]')){jamCat=null;renderJam();return}
@@ -1741,7 +1843,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v38';$('ver').textContent=APPV;
+const APPV='v39';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
