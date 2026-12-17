@@ -1919,7 +1919,7 @@ function gUpdate(dt){const S=G;S.clock+=dt;
   S.gT-=dt;if(S.gT<=0){const L2=Math.random()<.5;S.ground.push({x:L2?-70:S.w+70,vx:(L2?1:-1)*(150+S.level*22)*sc*(.85+Math.random()*.3),rot:0,warn:.9});S.gT=Math.max(2.2,6.5-S.level*.5)*(.7+Math.random()*.6)}
   for(const o of S.ground){if(o.warn>0){o.warn-=dt;continue}o.x+=o.vx*dt;o.rot+=o.vx*dt/22;if(!o.dead&&Math.abs(o.x-S.x)<30&&S.jy<34){o.dead=true;if(S.shield>0){S.shield=0;gBurst(o.x,S.gy-20,'#7cc4fa',18);gText(o.x,S.gy-60,'막았다!','#1c7ed6')}else{S.lives--;S.combo=0;S.hurt=1.1;S.shake=.35;gBurst(o.x,S.gy-20,'#c99700',16);gText(o.x,S.gy-60,'서류 폭탄!','#e03131');if(navigator.vibrate)navigator.vibrate(80);if(S.lives<=0){gOver()}}}else if(!o.passed&&!o.dead&&Math.abs(o.x-S.x)<30&&S.jy>=34){o.passed=true;S.score+=20;gText(S.x,S.gy-S.jy-80,'점프! +20','#0f9f6e')}}
   S.ground=S.ground.filter(o=>!o.dead&&o.x>-90&&o.x<S.w+90);if(S.state!=='play')return;
-  const cy=S.gy-46-S.jy;
+  const cy=S.gy-40-S.jy;
   for(const it of S.items){const d=GITEM[it.k];if(S.magnet>0&&d[2]!=='bad'&&it.y>cy-260)it.x+=(S.x-it.x)*Math.min(1,dt*5);it.y+=it.vy*dt;it.rot+=it.vr*dt;
    if(!it.dead&&Math.hypot(it.x-S.x,it.y-cy)<44){it.dead=true;
     if(d[2]==='good'){S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);const m=Math.min(5,1+Math.floor(S.combo/5)),pts=d[1]*m;S.score+=pts;S.happy=.35;gBurst(it.x,it.y,'#ffc35c',10);gText(it.x,it.y-10,`+${pts}`,m>1?'#ff6fa5':'#4b3aa8')}
@@ -1953,62 +1953,41 @@ function gDraw(){const S=G,g=S.g,w=S.w,h=S.h;g.save();if(S.shake>0)g.translate((
   let py=42;g.font=`700 12px ${F}`;g.fillStyle=night?'#e9e4ff':'#3b2a8f';if(S.shield>0){g.fillText(`🛡️ ${S.shield.toFixed(1)}s`,w-52,py);py+=18}if(S.magnet>0)g.fillText(`🧲 ${S.magnet.toFixed(1)}s`,w-52,py);
   if(S.banner>0&&S.state==='play'){g.globalAlpha=Math.min(1,S.banner);g.textAlign='center';g.textBaseline='middle';g.font=`900 24px ${F}`;g.lineWidth=6;g.strokeStyle='#fff';const bt=`LEVEL ${S.level} · ${GLV[Math.min(S.level-1,GLV.length-1)]}`;g.strokeText(bt,w/2,h*.36);g.fillStyle='#7b4fe0';g.fillText(bt,w/2,h*.36);g.globalAlpha=1}}}
 const GX='xmlns="http://www.w3.org/2000/svg"';
+const GL='#4a3836';
 const GSVG={
- head:[`<svg ${GX} viewBox="0 0 140 120" width="280" height="240"><defs><radialGradient id="h" cx=".42" cy=".34" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff7fa"/><stop offset=".84" stop-color="#f4dfe8"/><stop offset="1" stop-color="#e2c1d1"/></radialGradient><radialGradient id="m" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f6e8ee"/></radialGradient><radialGradient id="n" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffb0c8"/><stop offset="1" stop-color="#ff6f9c"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="b2"><feGaussianBlur stdDeviation="2"/></filter></defs>
-  <ellipse cx="70" cy="62" rx="64" ry="54" fill="url(#h)"/><ellipse cx="50" cy="28" rx="22" ry="11" fill="#fff" opacity=".95" filter="url(#b)"/>
-  <ellipse cx="34" cy="80" rx="13" ry="8" fill="#ff9dbd" opacity=".55" filter="url(#b2)"/><ellipse cx="106" cy="80" rx="13" ry="8" fill="#ff9dbd" opacity=".55" filter="url(#b2)"/>
-  <ellipse cx="70" cy="86" rx="16" ry="11" fill="url(#m)"/><ellipse cx="70" cy="79" rx="6.5" ry="4.6" fill="url(#n)"/><ellipse cx="68" cy="77.6" rx="2" ry="1.2" fill="#fff" opacity=".85"/></svg>`,72,62],
- ear:[`<svg ${GX} viewBox="0 0 50 124" width="100" height="248"><defs><linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#e6c8d6"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#f1dce6"/></linearGradient><linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4d7"/><stop offset="1" stop-color="#ff98ba"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
-  <path d="M25 122C6 122 3 82 5 50C7 18 15 2 25 2C35 2 43 18 45 50C47 82 44 122 25 122Z" fill="url(#o)"/><path d="M25 108C15 108 13 80 14 56C15 30 20 17 25 17C30 17 35 30 36 56C37 80 35 108 25 108Z" fill="url(#i)"/><ellipse cx="19" cy="46" rx="3" ry="15" fill="#fff" opacity=".7" filter="url(#b)"/></svg>`,26,64],
- body:[`<svg ${GX} viewBox="0 0 120 110" width="240" height="220"><defs><radialGradient id="j" cx=".38" cy=".28" r=".95"><stop offset="0" stop-color="#5a70c9"/><stop offset=".55" stop-color="#36489a"/><stop offset="1" stop-color="#1f2a5e"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3e9f5"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa3bf"/><stop offset="1" stop-color="#ff5487"/></linearGradient><radialGradient id="p" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8cddb"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="3"/></filter></defs>
-  <path d="M26 32Q10 52 15 72" stroke="url(#j)" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="15" cy="74" r="9.5" fill="url(#p)"/>
-  <path d="M94 32Q108 50 104 66" stroke="url(#j)" stroke-width="17" stroke-linecap="round" fill="none"/>
-  <path d="M30 16Q60 4 90 16Q104 58 99 94Q60 108 21 94Q16 58 30 16Z" fill="url(#j)"/>
-  <ellipse cx="40" cy="44" rx="9" ry="22" fill="#fff" opacity=".16" filter="url(#b)"/>
-  <path d="M45 12L60 54L75 12Q60 7 45 12Z" fill="url(#s)"/>
-  <path d="M45 12L57 44L43 32Z" fill="#2b3a7c"/><path d="M75 12L63 44L77 32Z" fill="#2b3a7c"/>
-  <path d="M46 12L54 27L60 17Z" fill="#fff" stroke="#d9e0ee"/><path d="M74 12L66 27L60 17Z" fill="#fff" stroke="#d9e0ee"/>
-  <path d="M55.5 17h9l-1.8 7.5h-5.4Z" fill="#ff7aa3"/><path d="M57.4 24.5h5.2l4 24-6.6 8-6.6-8Z" fill="url(#t)"/><path d="M59 27l1.5 20" stroke="#fff" stroke-width="1.4" opacity=".5"/>
-  <path d="M80 38l11 0l-3.4-6.5l-2.4 3.4l-2.6-3.4Z" fill="#ffd1e0"/><circle cx="60" cy="72" r="2.7" fill="#17204a"/><circle cx="60" cy="86" r="2.7" fill="#17204a"/>
-  <rect x="68" y="50" width="16" height="20" rx="3" fill="#fff" stroke="#c9d3ea" stroke-width="1.2" transform="rotate(-6 76 60)"/><rect x="71" y="54" width="10" height="5" rx="1.5" fill="#7cc4fa" transform="rotate(-6 76 60)"/><path d="M71 62h10M71 65h7" stroke="#b5bfd8" stroke-width="1.4" transform="rotate(-6 76 60)"/>
-  </svg>`,58,53],
- foot:[`<svg ${GX} viewBox="0 0 44 26" width="88" height="52"><defs><radialGradient id="p" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4c7d5"/></radialGradient></defs><ellipse cx="22" cy="14" rx="20" ry="11" fill="url(#p)"/><path d="M17 19v-4M27 19v-4" stroke="#e2bfcf" stroke-width="1.8" stroke-linecap="round"/></svg>`,22,13],
- paw:[`<svg ${GX} viewBox="0 0 24 24" width="48" height="48"><defs><radialGradient id="p" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8cddb"/></radialGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#p)"/></svg>`,10,10],
- case:[`<svg ${GX} viewBox="0 0 64 54" width="128" height="108"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4975f"/><stop offset="1" stop-color="#8a5230"/></linearGradient></defs><path d="M23 13V7q0-4 4-4h10q4 0 4 4v6" stroke="#6b3d22" stroke-width="4.5" fill="none"/><rect x="2" y="12" width="60" height="40" rx="8" fill="url(#c)"/><path d="M2 26h60" stroke="#7a4728" stroke-width="2"/><rect x="27" y="21" width="10" height="10" rx="2.4" fill="#ffd36b" stroke="#c99700" stroke-width="1.4"/><rect x="8" y="15" width="30" height="5" rx="2.5" fill="#fff" opacity=".28"/></svg>`,30,25]};
-const GEY=`<defs><radialGradient id="e" cx=".4" cy=".25" r=".85"><stop offset="0" stop-color="#6a5888"/><stop offset=".55" stop-color="#2a1d40"/><stop offset="1" stop-color="#140d22"/></radialGradient></defs>`;
-const gEyes=(open)=>open?`<ellipse cx="48" cy="64" rx="9.6" ry="11.6" fill="url(#e)"/><ellipse cx="92" cy="64" rx="9.6" ry="11.6" fill="url(#e)"/><circle cx="51.8" cy="58.6" r="4.3" fill="#fff"/><circle cx="95.8" cy="58.6" r="4.3" fill="#fff"/><circle cx="45" cy="69.5" r="2" fill="#fff" opacity=".85"/><circle cx="89" cy="69.5" r="2" fill="#fff" opacity=".85"/>`:'';
-const GW='<path d="M62 89q4 5 8 0q4 5 8 0" stroke="#5a3346" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-const gFace=b=>[`<svg ${GX} viewBox="0 0 140 120" width="280" height="240">${GEY}${b}</svg>`,72,62];
-Object.assign(GSVG,{f_normal:gFace(gEyes(1)+GW),
- f_blink:gFace('<path d="M39 64q9 8 18 0M83 64q9 8 18 0" stroke="#2a1d3a" stroke-width="3.6" fill="none" stroke-linecap="round"/>'+GW),
- f_happy:gFace('<path d="M39 68q9-12 18 0M83 68q9-12 18 0" stroke="#2a1d3a" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M61 87h18q-1.5 13-9 13t-9-13Z" fill="#d9466f"/><ellipse cx="70" cy="96" rx="5" ry="3" fill="#ff9ab4"/>'),
- f_jump:gFace(gEyes(1)+'<ellipse cx="70" cy="92" rx="4.6" ry="5.8" fill="#d9466f"/>'),
- f_hurt:gFace('<path d="M41 57l14 14M55 57l-14 14M85 57l14 14M99 57l-14 14" stroke="#2a1d3a" stroke-width="3.6" stroke-linecap="round"/><path d="M62 94q4-4 8 0q4 4 8 0" stroke="#5a3346" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M114 34q6 9 0 13q-6-4 0-13Z" fill="#8fd3ff"/>')});
+ body:[`<svg ${GX} viewBox="0 0 120 120" width="360" height="360"><defs><radialGradient id="w" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fdf9fa"/><stop offset="1" stop-color="#efe4e7"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+  <path d="M60 15C90 15 101 38 99 60C109 78 106 111 79 113L41 113C14 111 11 78 21 60C19 38 30 15 60 15Z" fill="url(#w)" stroke="${GL}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M28 70q32 18 64 0" stroke="#e6d9dd" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#b)"/>
+  <path d="M60 71l-5 4l3 3l-4 15l6 6l6-6l-4-15l3-3Z" fill="#3d5a9e" stroke="${GL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M57 75h6" stroke="#9db8ff" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M46 70q14 10 28 0" stroke="#5aa7e6" stroke-width="2" fill="none"/><rect x="66" y="80" width="13" height="16" rx="2.5" fill="#fff" stroke="${GL}" stroke-width="2" transform="rotate(8 72 88)"/><rect x="68.5" y="83" width="8" height="4" rx="1" fill="#ffb3c7" transform="rotate(8 72 88)"/>
+  <path d="M38 86q-6 8 2 12q8 2 10-6" fill="#fff" stroke="${GL}" stroke-width="2.6" stroke-linejoin="round"/><path d="M82 86q6 8-2 12q-8 2-10-6" fill="#fff" stroke="${GL}" stroke-width="2.6" stroke-linejoin="round"/></svg>`,72,72],
+ ear:[`<svg ${GX} viewBox="0 0 40 92" width="160" height="368"><path d="M20 90C6 90 4 62 6 38C8 13 14 3 20 3C27 3 33 13 35 38C37 62 34 90 20 90Z" fill="#fff" stroke="${GL}" stroke-width="3" stroke-linejoin="round"/><path d="M20 80C13 80 12 60 13 42C14 22 17 13 20 13C24 13 27 22 28 42C29 60 27 80 20 80Z" fill="#f9bfb7"/><path d="M20 70C16 70 16 56 16.5 44" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`,22,50],
+ foot:[`<svg ${GX} viewBox="0 0 34 20" width="136" height="80"><ellipse cx="17" cy="10" rx="15" ry="8" fill="#fff" stroke="${GL}" stroke-width="2.6"/><path d="M13 14v-3M21 14v-3" stroke="#d9c9cd" stroke-width="1.6" stroke-linecap="round"/></svg>`,19,11],
+ tail:[`<svg ${GX} viewBox="0 0 30 30" width="120" height="120"><path d="M15 3c4 0 5 3 7 3c3 1 5 4 5 8c0 3 2 5 0 8c-2 4-6 5-10 5c-5 0-9-2-11-6c-2-3-1-6 0-8c1-4 4-7 9-10Z" fill="#fff" stroke="${GL}" stroke-width="2.6" stroke-linejoin="round"/></svg>`,15,15]};
+const GBL='<defs><filter id="bb"><feGaussianBlur stdDeviation="2.4"/></filter></defs><ellipse cx="35" cy="57" rx="9" ry="5.5" fill="#ff9fb0" opacity=".55" filter="url(#bb)"/><ellipse cx="85" cy="57" rx="9" ry="5.5" fill="#ff9fb0" opacity=".55" filter="url(#bb)"/><path d="M57.5 52.5h5l-2.5 3.2Z" fill="#f59a9a" stroke="#e48888" stroke-width="1.2" stroke-linejoin="round"/>';
+const gEye=`<ellipse cx="44" cy="47" rx="4.3" ry="5.2" fill="#231816"/><ellipse cx="76" cy="47" rx="4.3" ry="5.2" fill="#231816"/><circle cx="45.4" cy="45.3" r="1.5" fill="#fff"/><circle cx="77.4" cy="45.3" r="1.5" fill="#fff"/>`;
+const gFace=b=>[`<svg ${GX} viewBox="0 0 120 120" width="360" height="360">${GBL}${b}</svg>`,72,72];
+const GM='<path d="M57 59q1.6 2 3 0q1.4 2 3 0" stroke="'+GL+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+Object.assign(GSVG,{f_normal:gFace(gEye+GM),
+ f_blink:gFace('<path d="M39.5 47q4.5 3.5 9 0M71.5 47q4.5 3.5 9 0" stroke="#231816" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+GM),
+ f_happy:gFace('<path d="M39.5 49q4.5-6 9 0M71.5 49q4.5-6 9 0" stroke="#231816" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M56.5 58.5h7q-.6 5.5-3.5 5.5t-3.5-5.5Z" fill="#e26a86" stroke="'+GL+'" stroke-width="1.4"/>'),
+ f_jump:gFace(gEye+'<ellipse cx="60" cy="61" rx="2.3" ry="2.8" fill="#e26a86" stroke="'+GL+'" stroke-width="1.3"/>'),
+ f_hurt:gFace('<path d="M40 43.5l7 4l-7 4M80 43.5l-7 4l7 4" stroke="#231816" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 62q2-2.5 4 0q2 2.5 4 0" stroke="'+GL+'" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M95 30q5 7 0 10q-5-3 0-10Z" fill="#9ed8ff" stroke="#6bb8e8" stroke-width="1.2"/>')});
 let GPART=null;
 function gParts(){if(GPART)return GPART;GPART={};for(const [k,[svg,w,h]] of Object.entries(GSVG)){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w*5;c.height=h*5;c.getContext('2d').drawImage(im,0,0,c.width,c.height);GPART[k]=c};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}return GPART}
-function gChar(g,S){const P=gParts(),x=S.x,jy=S.jy||0,y=S.gy-jy,t=S.clock,mv=Math.min(1,Math.abs(S.vx||0)/300),air=jy>0,run=mv>.1&&!air,hop=run?Math.abs(Math.sin(t*14))*4:Math.sin(t*3)*1,hurt=S.hurt>0,dead=S.state==='over';
+function gChar(g,S){const P=gParts(),x=S.x,jy=S.jy||0,y=S.gy-jy,t=S.clock,mv=Math.min(1,Math.abs(S.vx||0)/300),air=jy>0,run=mv>.1&&!air,hop=run?Math.abs(Math.sin(t*13))*5:0,breath=run||air?0:Math.sin(t*2.6)*.025,hurt=S.hurt>0,dead=S.state==='over';
  gShadow(g,x,S.gy,1/(1+jy/120));if(hurt&&Math.floor(t*14)%2===0&&!dead)return;
- if(!P.head||!P.body||!P.ear){g.fillStyle='#fff';g.beginPath();g.arc(x,y-40,26,0,7);g.fill();return}
- const sq=S.squash>0?S.squash*1.3:0,sx=1+sq*.6,sy=1-sq*.5,K=.78;
- g.save();g.translate(x,y-hop);g.scale(S.face*K*sx,K*sy);g.rotate(dead?0:Math.max(-.2,Math.min(.2,-(S.vx||0)/2600))+(air?(S.jv>0?-.06:.05):0));
- // 꼬리
- const tg=g.createRadialGradient(-27,-30,1,-25,-28,10);tg.addColorStop(0,'#fff');tg.addColorStop(1,'#e8cddb');g.fillStyle=tg;g.beginPath();g.arc(-25,-28,9.5,0,7);g.fill();
- // 귀
- const spread=dead?3.2:air?(S.jv>0?.35:1.7):1,wob=run?Math.sin(t*14)*.09:Math.sin(t*2.2)*.035;
- for(const [ex,sg] of [[-14,-1],[14,1]]){g.save();g.translate(ex,-92);g.rotate(sg*.2*spread+wob*sg+(dead?sg*.4:0));g.drawImage(P.ear,-13,-62,26,64);g.restore()}
- // 발
- const ph=t*14;for(const [fx,o] of [[-12,0],[12,Math.PI]]){const lift=run?Math.max(0,Math.sin(ph+o))*5:air?-2:0,sw=run?Math.cos(ph+o)*3:0;if(P.foot)g.drawImage(P.foot,fx-11+sw,-13-lift,22,13)}
- // 몸
- g.drawImage(P.body,-29,-57,58,53);
- // 서류가방 + 오른손
- g.save();g.translate(20,-27);g.rotate(run?Math.sin(ph+1)*.28:air?(S.jv>0?.5:-.3):Math.sin(t*2)*.05);if(P.case)g.drawImage(P.case,-15,0,30,25);g.restore();if(P.paw)g.drawImage(P.paw,15,-32,10,10);
- // 목 그림자 + 머리 + 얼굴
- g.fillStyle='rgba(60,30,80,.16)';g.beginPath();g.ellipse(0,-50,22,5,0,0,7);g.fill();
- g.drawImage(P.head,-36,-106,72,62);
- const blink=!hurt&&!dead&&(t%3.4)<.13,fk=dead||hurt?'hurt':S.happy>0?'happy':air?'jump':blink?'blink':'normal';if(P['f_'+fk])g.drawImage(P['f_'+fk],-36,-106,72,62);
+ if(!P.body||!P.ear){g.fillStyle='#fff';g.beginPath();g.arc(x,y-34,28,0,7);g.fill();return}
+ const sq=S.squash>0?S.squash*1.4:0,sx=1+sq*.55-breath*.5,sy=1-sq*.45+breath,K=.95;
+ g.save();g.translate(x,y-hop);g.scale(S.face*K*sx,K*sy);g.rotate(dead?0:Math.max(-.16,Math.min(.16,-(S.vx||0)/3000))+(air?(S.jv>0?-.05:.05):0));
+ const spread=dead?4.5:air?(S.jv>0?.3:1.9):1,wob=run?Math.sin(t*13)*.1:Math.sin(t*1.7)*.03;
+ for(const [ex,sg] of [[-10,-1],[10,1]]){g.save();g.translate(ex,-59);g.rotate(sg*.17*spread+wob*sg);g.drawImage(P.ear,-11,-48,22,50);g.restore()}
+ g.drawImage(P.body,-36,-71,72,72);
+ const ph=t*13;for(const [fx,o] of [[-13,0],[13,Math.PI]]){const lift=run?Math.max(0,Math.sin(ph+o))*5:air?-1:0;if(P.foot)g.drawImage(P.foot,fx-9.5,-9-lift,19,11)}
+ const blink=!hurt&&!dead&&(t%3.6)<.14,fk=dead||hurt?'hurt':S.happy>0?'happy':air?'jump':blink?'blink':'normal';if(P['f_'+fk])g.drawImage(P['f_'+fk],-36,-71,72,72);
  g.restore();
  if(S.shield>0){g.strokeStyle=`rgba(80,170,255,${.5+.3*Math.sin(t*10)})`;g.lineWidth=4;g.fillStyle='rgba(124,196,250,.18)';g.beginPath();g.arc(x,y-46,58,0,7);g.fill();g.stroke()}
- if(S.magnet>0){g.font='18px sans-serif';g.textAlign='center';g.fillStyle='#000';g.fillText('🧲',x,y-148+Math.sin(t*6)*3)}}
+ if(S.magnet>0){g.font='18px sans-serif';g.textAlign='center';g.fillStyle='#000';g.fillText('🧲',x,y-132+Math.sin(t*6)*3)}}
 function gShadow(g,x,y,k=1){g.fillStyle=`rgba(40,20,90,${.18*k})`;g.beginPath();g.ellipse(x,y+2,24*k,6*k,0,0,7);g.fill()}
 function gLoop(ts){if(!G||!G.cv.isConnected){G=null;return}const dt=Math.min(.033,(ts-G.last)/1000);G.last=ts;if(!G.paused)gUpdate(dt);gDraw();G.raf=requestAnimationFrame(gLoop)}
 async function gShare(){const t=`🐰 유즈의 퇴근 대작전에서 ${G.score}점! (${GLV[Math.min(G.level-1,GLV.length-1)]}까지 버팀)\n나보다 잘할 수 있어? — UMLOG 잼컨`;if(navigator.share){try{await navigator.share({text:t})}catch(e){}return}try{await navigator.clipboard.writeText(t);snack('복사되었습니다')}catch(e){snack('복사할 수 없어요')}}
@@ -2075,7 +2054,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v46';$('ver').textContent=APPV;
+const APPV='v47';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
