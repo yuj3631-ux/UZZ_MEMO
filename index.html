@@ -1961,7 +1961,7 @@ const GSVG={
   <path d="M60 71l-5 4l3 3l-4 15l6 6l6-6l-4-15l3-3Z" fill="#3d5a9e" stroke="${GL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M57 75h6" stroke="#9db8ff" stroke-width="1.6" stroke-linecap="round"/>
   <path d="M46 70q14 10 28 0" stroke="#5aa7e6" stroke-width="2" fill="none"/><rect x="66" y="80" width="13" height="16" rx="2.5" fill="#fff" stroke="${GL}" stroke-width="2" transform="rotate(8 72 88)"/><rect x="68.5" y="83" width="8" height="4" rx="1" fill="#ffb3c7" transform="rotate(8 72 88)"/>
   <path d="M38 86q-6 8 2 12q8 2 10-6" fill="#fff" stroke="${GL}" stroke-width="2.6" stroke-linejoin="round"/><path d="M82 86q6 8-2 12q-8 2-10-6" fill="#fff" stroke="${GL}" stroke-width="2.6" stroke-linejoin="round"/></svg>`,72,72],
- ear:[`<svg ${GX} viewBox="0 0 40 92" width="160" height="368"><path d="M20 90C6 90 4 62 6 38C8 13 14 3 20 3C27 3 33 13 35 38C37 62 34 90 20 90Z" fill="#fff" stroke="${GL}" stroke-width="3" stroke-linejoin="round"/><path d="M20 80C13 80 12 60 13 42C14 22 17 13 20 13C24 13 27 22 28 42C29 60 27 80 20 80Z" fill="#f9bfb7"/><path d="M20 70C16 70 16 56 16.5 44" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`,22,50],
+ ear:[`<svg ${GX} viewBox="0 0 40 72" width="160" height="288"><path d="M5 72C4 50 6 24 12 11C15 4 25 4 28 11C34 24 36 50 35 72Z" fill="#fff"/><path d="M5.1 71C4.6 50 6.5 23 12 11C15 4 25 4 28 11C33 22 35 44 34.4 60" fill="none" stroke="${GL}" stroke-width="3" stroke-linecap="round"/><path d="M20 58C13.5 58 12.5 42 14 29C15 19 18 14 20 14C23 14 25.5 19 26.5 29C28 42 26.5 58 20 58Z" fill="#f9bfb7"/><path d="M17.5 50C16 44 16 36 17 30" stroke="#fff" stroke-width="2" opacity=".6" fill="none" stroke-linecap="round"/></svg>`,20,36],
  foot:[`<svg ${GX} viewBox="0 0 34 20" width="136" height="80"><ellipse cx="17" cy="10" rx="15" ry="8" fill="#fff" stroke="${GL}" stroke-width="2.6"/><path d="M13 14v-3M21 14v-3" stroke="#d9c9cd" stroke-width="1.6" stroke-linecap="round"/></svg>`,19,11],
  tail:[`<svg ${GX} viewBox="0 0 30 30" width="120" height="120"><path d="M15 3c4 0 5 3 7 3c3 1 5 4 5 8c0 3 2 5 0 8c-2 4-6 5-10 5c-5 0-9-2-11-6c-2-3-1-6 0-8c1-4 4-7 9-10Z" fill="#fff" stroke="${GL}" stroke-width="2.6" stroke-linejoin="round"/></svg>`,15,15]};
 const GBL='<defs><filter id="bb"><feGaussianBlur stdDeviation="2.4"/></filter></defs><ellipse cx="35" cy="57" rx="9" ry="5.5" fill="#ff9fb0" opacity=".55" filter="url(#bb)"/><ellipse cx="85" cy="57" rx="9" ry="5.5" fill="#ff9fb0" opacity=".55" filter="url(#bb)"/><path d="M57.5 52.5h5l-2.5 3.2Z" fill="#f59a9a" stroke="#e48888" stroke-width="1.2" stroke-linejoin="round"/>';
@@ -1980,9 +1980,9 @@ function gChar(g,S){const P=gParts(),x=S.x,jy=S.jy||0,y=S.gy-jy,t=S.clock,mv=Mat
  if(!P.body||!P.ear){g.fillStyle='#fff';g.beginPath();g.arc(x,y-34,28,0,7);g.fill();return}
  const sq=S.squash>0?S.squash*1.4:0,sx=1+sq*.55-breath*.5,sy=1-sq*.45+breath,K=.95;
  g.save();g.translate(x,y-hop);g.scale(S.face*K*sx,K*sy);g.rotate(dead?0:Math.max(-.16,Math.min(.16,-(S.vx||0)/3000))+(air?(S.jv>0?-.05:.05):0));
- const spread=dead?4.5:air?(S.jv>0?.3:1.9):1,wob=run?Math.sin(t*13)*.1:Math.sin(t*1.7)*.03;
- for(const [ex,sg] of [[-10,-1],[10,1]]){g.save();g.translate(ex,-59);g.rotate(sg*.17*spread+wob*sg);g.drawImage(P.ear,-11,-48,22,50);g.restore()}
+ const spread=dead?2.6:air?(S.jv>0?.35:1.8):1,wob=run?Math.sin(t*13)*.08:Math.sin(t*1.7)*.03;
  g.drawImage(P.body,-36,-71,72,72);
+ for(const [ex,sg] of [[-12,-1],[12,1]]){g.save();g.translate(ex,-53);g.rotate(sg*.16*spread+wob*sg);if(sg>0)g.scale(-1,1);g.drawImage(P.ear,-10,-36,20,36);g.restore()}
  const ph=t*13;for(const [fx,o] of [[-13,0],[13,Math.PI]]){const lift=run?Math.max(0,Math.sin(ph+o))*5:air?-1:0;if(P.foot)g.drawImage(P.foot,fx-9.5,-9-lift,19,11)}
  const blink=!hurt&&!dead&&(t%3.6)<.14,fk=dead||hurt?'hurt':S.happy>0?'happy':air?'jump':blink?'blink':'normal';if(P['f_'+fk])g.drawImage(P['f_'+fk],-36,-71,72,72);
  g.restore();
@@ -2054,7 +2054,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v47';$('ver').textContent=APPV;
+const APPV='v48';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
