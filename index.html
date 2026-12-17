@@ -943,9 +943,9 @@ window.addEventListener('beforeunload',e=>{if(bulkBusy){e.preventDefault();e.ret
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
 const hm=d=>d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
 const RR={DAILY:'매일',WEEKLY:'매주',MONTHLY:'매월',YEARLY:'매년'};
-$('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let add=0,skip=0,bad=0,recol=0;const made=[];const exist={},used=new Set();for(const n of notes)if(n.date&&isRoot(n)){const k=n.date+'|'+n.title;(exist[k]=exist[k]||[]).push(n)}const changed=[];
+$('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let add=0,skip=0,bad=0,recol=0,hasCol=0;const made=[];const exist={},used=new Set();for(const n of notes)if(n.date&&isRoot(n)){const k=n.date+'|'+n.title;(exist[k]=exist[k]||[]).push(n)}const changed=[];
  try{for(const f of fs){const txt=(await f.text()).replace(/^\uFEFF/,'');const evs=/BEGIN:VCALENDAR/i.test(txt)?parseICS(txt):parseCSV(txt);if(!evs){bad++;continue}for(const ev of evs){const day=ds(ev.start.d),id='ics-'+hashStr((ev.uid||ev.title||'')+'|'+day+'|'+ev.start.d.getTime());
-   let same=byId(id);if(!same||used.has(same.id)){same=(exist[day+'|'+(ev.title||'제목 없는 일정')]||[]).find(x=>!used.has(x.id))||null}
+   if(ev.color)hasCol++;let same=byId(id);if(!same||used.has(same.id)){same=(exist[day+'|'+(ev.title||'제목 없는 일정')]||[]).find(x=>!used.has(x.id))||null}
    if(same){used.add(same.id);if(ev.color&&same.color!==ev.color){same.color=ev.color;changed.push(same);recol++}else skip++;continue}
    const parts=[];if(ev.start.allDay){let last=ev.end&&ev.end.allDay?new Date(ev.end.d.getTime()-864e5):null;if(last&&ds(last)!==day)parts.push(`종일 · ${shortDay(day)} ~ ${shortDay(ds(last))}`)}
    else{const en=ev.end&&ev.end.d;parts.push(`${hm(ev.start.d)}${en?' ~ '+(ds(en)!==day?shortDay(ds(en))+' ':'')+hm(en):''}`)}
@@ -961,6 +961,7 @@ $('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!
  if(made.length){const t=ds(new Date()),ds2=made.map(n=>n.date).sort(),up=ds2.find(d=>d>=t);goCal(up||ds2[ds2.length-1])}else render();
  if(recol&&!add){toast(`일정 ${recol}개의 색상을 맞췄습니다.${fuser?' 계정에도 저장했습니다.':''}`);return}
  if(bad&&!add&&!skip){toast('캘린더 파일이 아닙니다. .ics 또는 일정 .csv 파일을 골라 주세요.');return}
+ if(!add&&!recol&&skip&&!hasCol){toast('이미 들어 있는 일정입니다. 이 파일에는 색상 정보가 없어서 색은 바뀌지 않았습니다. 보내 주신 CSV 파일을 골라 주세요.');return}
  toast(add?`일정 ${add}개를 가져왔습니다.${fuser?' 계정에도 저장했습니다.':''}${recol?` 색상 ${recol}개 맞춤.`:''}${skip?` (이미 있는 ${skip}개는 건너뜀)`:''}`:skip?`이미 모두 가져온 일정입니다. (${skip}개)`:'가져올 일정이 없습니다.')};
 function renderBoard(term){
  setTimeout(ensureFiles,0);
@@ -1216,7 +1217,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 메모장 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v14';$('ver').textContent=APPV;
+const APPV='v15';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
