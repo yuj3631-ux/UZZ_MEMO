@@ -462,9 +462,9 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .lsum li b{display:inline!important;font-size:15px!important;margin:0!important}
 .lsum{margin-top:12px}.lsum h5{margin:0 0 6px;font-size:14px}.lsum ul{margin:0;padding-left:18px}.lsum li{line-height:1.9;font-size:14.5px}
 .fcats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.fchip.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
-.fslot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 12px;border-radius:22px;background:linear-gradient(135deg,#fff3f8,#f1ecff 60%,#eaf6ff);border:1px solid #ece4ff;margin:8px 0 4px}
-.fslot .fe{font-size:64px;line-height:1.1}.fslot .fn{font-size:26px;font-weight:900}.fslot .fk{font-size:13px;color:var(--sub);text-align:center}
-.fslot.spin .fe,.fslot.spin .fn{animation:fshake .12s linear infinite}.fslot.pop{animation:fpop .45s cubic-bezier(.2,1.6,.4,1)}
+.fslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:200px;box-sizing:border-box;padding:22px 12px;border-radius:22px;background:linear-gradient(135deg,#fff3f8,#f1ecff 60%,#eaf6ff);border:1px solid #ece4ff;margin:8px 0 4px}
+.fslot .fe{font-size:64px;line-height:1.1}.fslot .fn{font-size:26px;font-weight:900;white-space:nowrap}.fslot .fk{font-size:13px;color:var(--sub);text-align:center}
+.fslot.fspin .fe,.fslot.fspin .fn{animation:fshake .12s linear infinite}.fslot.pop{animation:fpop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes fshake{50%{transform:translateY(-3px)}}@keyframes fpop{0%{transform:scale(.9)}100%{transform:scale(1)}}
 :root[data-theme=dark] .fslot{background:var(--field);border-color:var(--line)}
 .srow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.srow .sbirth{margin:0 0 8px}.sbirth select{height:44px;border-radius:12px;font-size:15px}
@@ -1772,7 +1772,7 @@ function foodHTML(){const cs=foodCats(),ex=foodEx(),f=foodLast;
  ${f?`<div class="tshare"><button class="b2" data-fshare>📤 친구에게 보내기</button></div>`:''}
  ${ex.length?`<p class="jnote">오늘 패스한 메뉴: ${ex.map(esc).join(', ')} <button class="jlink" data-fxr>초기화</button></p>`:''}</div>`}
 function foodSpinGo(){if(foodSpin)return;const pool=foodPool();if(!pool.length){snack('고를 메뉴가 없어요. 패스 목록을 초기화해 주세요');return}
- foodSpin=true;const slot=$('jbody').querySelector('.fslot'),btn=$('jbody').querySelector('[data-fgo]');if(btn)btn.disabled=true;slot.classList.remove('done');slot.classList.add('spin');
+ foodSpin=true;const slot=$('jbody').querySelector('.fslot'),btn=$('jbody').querySelector('[data-fgo]');if(btn)btn.disabled=true;slot.classList.remove('done');slot.classList.add('fspin');
  const pick=pool[Math.floor(Math.random()*pool.length)];let k=0,steps=24;
  const tick=()=>{const x=k<steps-1?pool[Math.floor(Math.random()*pool.length)]:pick;slot.querySelector('.fe').textContent=x.e;slot.querySelector('.fn').textContent=x.n;slot.querySelector('.fk').textContent=x.k;
   if(++k<steps)setTimeout(tick,40+k*k*0.45);else{foodSpin=false;foodLast={...pick,c:FCMT[Math.floor(Math.random()*FCMT.length)]};renderJam();const s2=$('jbody').querySelector('.fslot');if(s2)s2.classList.add('pop')}};tick()}
@@ -1843,7 +1843,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v39';$('ver').textContent=APPV;
+const APPV='v40';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
