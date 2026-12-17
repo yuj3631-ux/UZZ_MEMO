@@ -677,7 +677,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 <div class="ov recov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rhead"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="rlang" id="rlang" hidden></div><div class="rscroll" id="rscroll"><div class="rsegs" id="rsegs"></div><div class="rlive" id="rlive" aria-live="polite"></div><p class="rhint" id="rhint"></p></div><div class="rfoot"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div></div></div>
 <div class="ov jamov" id="jamov" hidden><div class="jam" role="dialog" aria-label="TODAY JAMCON">
  <div class="jhd"><div class="jlogo"><small>TODAY</small><b>JAMCON</b></div><span class="jdate" id="jdate"></span><button class="ib" id="jamx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리</button><button role="tab" data-jt="tarot">🔮 타로</button><button role="tab" data-jt="saju">☯️ 사주</button><button role="tab" data-jt="gung">💞 궁합</button><button role="tab" data-jt="pick">🎲 선택</button></div>
+ <div class="jtabs" role="tablist"><button role="tab" data-jt="fortune">🔮 오늘의 운세</button><button role="tab" data-jt="pick">🎲 선택</button></div>
  <div class="jbody" id="jbody"></div>
  <p class="jnote">재미로 보는 콘텐츠예요 · 별자리 순위는 매일 아침 방송 후, 타로는 밤 12시에 바뀌어요</p>
 </div></div>
@@ -1445,9 +1445,9 @@ const TAROT=[
  ['JUDGEMENT','심판','📯',['부활','결과','소식'],'노력한 만큼 결과가 돌아와요. 반가운 소식이 있을지도!',['후회','망설임'],'지난 일은 털어 버리고 다시 시작해도 괜찮아요.'],
  ['THE WORLD','세계','🌍',['완성','성취','여행'],'하나를 멋지게 마무리하는 날. 스스로를 칭찬해 주세요.',['미완성','지연'],'거의 다 왔어요. 마지막 한 걸음만 더!']];
 const jamRng=seed=>{let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
-let jamTab='star',jamJa=false;
+let jamTab='fortune',fortSub=null,jamJa=false;
 let ohaData=null,ohaLoad=null;
-function loadOha(){if(ohaLoad)return ohaLoad;ohaLoad=fetch('ohaasa.json?d='+ds(new Date()),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ranks&&j.ranks.length===12){ohaData=j;applyKo();if(!$('jamov').hidden&&jamTab==='star')renderJam();if(!j.ranks.every(x=>x.msg_ko))translateOha()}}).catch(()=>{}).finally(()=>{setTimeout(()=>{ohaLoad=null},60000)});return ohaLoad}
+function loadOha(){if(ohaLoad)return ohaLoad;ohaLoad=fetch('ohaasa.json?d='+ds(new Date()),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ranks&&j.ranks.length===12){ohaData=j;applyKo();if(!$('jamov').hidden&&jamTab==='fortune'&&fortSub==='star')renderJam();if(!j.ranks.every(x=>x.msg_ko))translateOha()}}).catch(()=>{}).finally(()=>{setTimeout(()=>{ohaLoad=null},60000)});return ohaLoad}
 /* Korean for the horoscope comments: translated in this browser (MyMemory free API), cached per broadcast day */
 let ohaTr=false;
 function applyKo(){const c=lsGet('memo.jam.ko',null);if(!ohaData||!c||c.d!==ohaData.date)return;for(const x of ohaData.ranks){const t=c.t[x.rank];if(t){if(!x.msg_ko)x.msg_ko=t.m;if(!x.item_ko&&t.i)x.item_ko=t.i}}}
@@ -1457,8 +1457,8 @@ async function translateOha(){if(ohaTr||!ohaData)return;ohaTr=true;const d=ohaDa
    const out=(await trKo([...x.msg,x.item].join('\n'))).split(/\n+/).map(v=>v.trim()).filter(Boolean);
    const n=x.msg.length,m=out.length===n+1?out.slice(0,n):[out.join(' ')],i=out.length===n+1?out[n]:'';
    x.msg_ko=m;if(i)x.item_ko=i;c.t[x.rank]={m,i};lsSet('memo.jam.ko',c);
-   if(!$('jamov').hidden&&jamTab==='star'&&!$('jbody').contains(document.activeElement))renderJam()}}
- catch(e){console.warn('translate',e)}finally{ohaTr=false;if(!$('jamov').hidden&&jamTab==='star')renderJam()}}
+   if(!$('jamov').hidden&&jamTab==='fortune'&&fortSub==='star'&&!$('jbody').contains(document.activeElement))renderJam()}}
+ catch(e){console.warn('translate',e)}finally{ohaTr=false;if(!$('jamov').hidden&&jamTab==='fortune'&&fortSub==='star')renderJam()}}
 function jamStar(){const today=ds(new Date()),R=jamRng('zodiac|'+today),real=!!ohaData;let order=ZOD.map((z,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  if(real)order=ohaData.ranks.map(x=>x.sign);
  const my=lsGet('memo.jam.sign',-1);
@@ -1481,7 +1481,7 @@ function tarotState(){const today=ds(new Date()),st=lsGet('memo.jam.tarot2',null
 function jamTarot(){const st=tarotState();
  if(!jamCat)return `<div class="jtar"><h4>어떤 운세를 보고 싶으세요?</h4><p>보고 싶은 운세를 고르면 카드 22장이 펼쳐져요.</p><div class="tcats">${TCAT.map(([k,n,ic,sub])=>{const got=st.r[k];return `<button class="tcat" data-tcat="${k}"><span class="tci">${ic}</span><span class="tcn"><b>${n}</b><small>${got?`오늘의 카드 · ${TAROT[got.ci][2]} ${TAROT[got.ci][1]}`:sub}</small></span>${got?'<i class="tdone">✓</i>':'<i class="tgo">›</i>'}</button>`}).join('')}</div></div>`;
  const cat=TCAT.find(c=>c[0]===jamCat),got=st.r[jamCat];
- const back=`<button class="tback" data-tback>‹ 다른 운세 보기</button>`;
+ const back=`<button class="tback" data-tback>‹ 타로 주제 다시 고르기</button>`;
  if(got){const t=TAROT[got.ci],x=tarotText(jamCat,got.ci,got.rv),L=TLONG[got.ci],rv=got.rv,R2=jamRng('tlk|'+st.d+'|'+jamCat+'|'+got.ci);
   const score=Math.max(25,Math.min(99,Math.round(L[5]*16+20-(rv?18:0)+(R2()*12-6)))),stars=Math.max(1,Math.round(score/20));
   const pool=TTIPS[jamCat].map(v=>[R2(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]).slice(0,3);
@@ -1796,14 +1796,22 @@ function pickClick(e){const t=e.target;let x;
  if(t.closest('[data-fxr]')){lsSet('memo.jam.fx',{d:ds(new Date()),x:[]});renderJam();return true}
  if(t.closest('[data-fshare]')){foodShare();return true}
  return false}
+const FORT=[['star','⭐','별자리 순위','오하아사 12별자리 오늘의 순위'],['tarot','🔮','오늘의 타로','연애·직업·재물·건강운을 카드 한 장으로'],['saju','☯️','오늘의 사주','사주팔자와 오늘 일진으로 보는 하루'],['gung','💞','궁합 보기','두 사람의 사주로 보는 우리 사이']];
+function fortStatus(k){try{if(k==='star'){const my=lsGet('memo.jam.sign',-1);if(my>=0&&ohaData){const x=ohaData.ranks.find(v=>v.sign===my);if(x)return `${ZOD[my][0]} 오늘 ${x.rank}위`}return''}
+ if(k==='tarot'){const n=Object.keys(tarotState().r).length;return n?`오늘 ${n}장 뽑음`:''}
+ if(k==='saju')return myBirth()?'생일 저장됨':'';if(k==='gung'){const m=lsGet('memo.jam.mate',null);return m&&myBirth()?`나 ♥ ${m.n||'상대'}`:''}}catch(e){}return''}
+function jamFortune(){if(!fortSub)return `<div class="jtar"><h4>🔮 어떤 운세를 볼까요?</h4><p>보고 싶은 운세를 하나 골라 주세요.</p><div class="tcats">${FORT.map(([k,ic,n,sub])=>{const st=fortStatus(k);return `<button class="tcat" data-fs="${k}"><span class="tci">${ic}</span><span class="tcn"><b>${n}</b><small>${esc(st||sub)}</small></span>${st?'<i class="tdone">✓</i>':'<i class="tgo">›</i>'}</button>`}).join('')}</div></div>`;
+ const back=fortSub==='tarot'&&jamCat?'':`<button class="tback" data-fback>‹ 운세 목록</button>`;
+ return back+(fortSub==='star'?jamStar():fortSub==='saju'?jamSaju():fortSub==='gung'?jamGung():jamTarot())}
 function renderJam(){loadOha();const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
  for(const b of document.querySelectorAll('[data-jt]'))b.setAttribute('aria-selected',b.dataset.jt===jamTab);
- $('jbody').innerHTML=jamTab==='star'?jamStar():jamTab==='saju'?jamSaju():jamTab==='gung'?jamGung():jamTab==='pick'?jamPick():jamTarot()}
-function openJam(){$('bkov').hidden=true;if(!$('morem').hidden){$('morem').hidden=true;$('morb').setAttribute('aria-expanded',false)}renderJam();$('jamov').hidden=false;$('jamx').focus()}
+ $('jbody').innerHTML=jamTab==='pick'?jamPick():jamFortune()}
+function openJam(){if(jamTab==='fortune'){fortSub=null;jamCat=null}$('bkov').hidden=true;if(!$('morem').hidden){$('morem').hidden=true;$('morb').setAttribute('aria-expanded',false)}renderJam();$('jamov').hidden=false;$('jamx').focus()}
 $('jamb').onclick=openJam;$('mjam').onclick=openJam;$('jamb2').onclick=openJam;$('jamx').onclick=()=>{$('jamov').hidden=true};
 $('jamov').addEventListener('click',e=>{if(e.target===$('jamov')){$('jamov').hidden=true;return}
  if(pickClick(e))return;
- const ti=e.target.closest('[data-timg]');if(ti){tarotImage(ti.dataset.timg);return}const zi=e.target.closest('[data-zimg]');if(zi){starImage(zi.dataset.zimg);return}const si=e.target.closest('[data-simg]');if(si){sajuImage(si.dataset.simg);return}const gi=e.target.closest('[data-gimg]');if(gi){gungImage(gi.dataset.gimg);return}if(e.target.closest('[data-gedit]')){gungEdit=true;renderJam();return}if(e.target.closest('[data-ggo]')){const v1=readBirth('ja'),v2=readBirth('jb');if(!v1||!v2){snack('두 사람의 생년월일과 시간을 입력해 주세요');return}lsSet('memo.jam.birth',v1.b);lsSet('memo.jam.bt',v1.t);lsSet('memo.jam.bp',v1.p);lsSet('memo.jam.mate',{n:$('jgn').value.trim().slice(0,10),...v2});gungEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-sedit]')){sajuEdit=true;renderJam();return}if(e.target.closest('[data-sgo]')){const v=readBirth('js');if(!v){snack('생년월일과 태어난 시간을 입력해 주세요');return}lsSet('memo.jam.birth',v.b);lsSet('memo.jam.bt',v.t);lsSet('memo.jam.bp',v.p);sajuEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-jja]')){jamJa=!jamJa;renderJam();return}const t=e.target.closest('[data-jt]');if(t){jamTab=t.dataset.jt;if(jamTab==='tarot')jamCat=null;renderJam();$('jbody').scrollTop=0;return}
+ const fs=e.target.closest('[data-fs]');if(fs){fortSub=fs.dataset.fs;jamCat=null;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-fback]')){fortSub=null;jamCat=null;renderJam();$('jbody').scrollTop=0;return}
+ const ti=e.target.closest('[data-timg]');if(ti){tarotImage(ti.dataset.timg);return}const zi=e.target.closest('[data-zimg]');if(zi){starImage(zi.dataset.zimg);return}const si=e.target.closest('[data-simg]');if(si){sajuImage(si.dataset.simg);return}const gi=e.target.closest('[data-gimg]');if(gi){gungImage(gi.dataset.gimg);return}if(e.target.closest('[data-gedit]')){gungEdit=true;renderJam();return}if(e.target.closest('[data-ggo]')){const v1=readBirth('ja'),v2=readBirth('jb');if(!v1||!v2){snack('두 사람의 생년월일과 시간을 입력해 주세요');return}lsSet('memo.jam.birth',v1.b);lsSet('memo.jam.bt',v1.t);lsSet('memo.jam.bp',v1.p);lsSet('memo.jam.mate',{n:$('jgn').value.trim().slice(0,10),...v2});gungEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-sedit]')){sajuEdit=true;renderJam();return}if(e.target.closest('[data-sgo]')){const v=readBirth('js');if(!v){snack('생년월일과 태어난 시간을 입력해 주세요');return}lsSet('memo.jam.birth',v.b);lsSet('memo.jam.bt',v.t);lsSet('memo.jam.bp',v.p);sajuEdit=false;renderJam();$('jbody').scrollTop=0;return}if(e.target.closest('[data-jja]')){jamJa=!jamJa;renderJam();return}const t=e.target.closest('[data-jt]');if(t){jamTab=t.dataset.jt;if(jamTab==='fortune'){fortSub=null;jamCat=null}renderJam();$('jbody').scrollTop=0;return}
  const tc=e.target.closest('[data-tcat]');if(tc){jamCat=tc.dataset.tcat;renderJam();$('jbody').scrollTop=0;return}
  if(e.target.closest('[data-tback]')){jamCat=null;renderJam();return}
  const c=e.target.closest('.tfc');if(c&&!c.disabled&&jamCat){const st=tarotState();st.r[jamCat]={ci:+c.dataset.ci,rv:c.dataset.rv==='1'};lsSet('memo.jam.tarot2',st);
@@ -1844,7 +1852,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v41';$('ver').textContent=APPV;
+const APPV='v42';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
