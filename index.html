@@ -432,6 +432,14 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .fbar>svg{width:16px;height:16px;fill:none;stroke:var(--acc);stroke-width:2;flex:none}
 .fbar b{flex:1;min-width:0;padding-left:6px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fbar .ib{width:34px;height:34px}
+
+/* calendar bulk select */
+.ce.pk{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);position:relative;padding-left:20px}
+.ce.pk::before{content:"✓";position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:900}
+.calmode.selm .ce:not(.pk){opacity:.55}
+.mb b.pk{outline:2px solid var(--acc);outline-offset:1px}
+#selmon{height:30px;padding:0 10px;font-size:12.5px;white-space:nowrap;flex:none}#seldel{white-space:nowrap}
+@media(min-width:641px){.calmode #selc{display:none}.calmode #seldel{margin-left:auto}}
 /* personal / work calendars */
 .calk{display:flex;gap:2px;padding:3px;margin:0 12px 6px;border-radius:11px;background:var(--hover)}
 .calk button{flex:1;height:30px;border:0;border-radius:8px;background:none;font-weight:650;font-size:13.5px;color:var(--sub);transition:background .15s,color .15s}
@@ -494,7 +502,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
   <div class="diary" id="diary" hidden><div class="dhd"><b>한 줄 일기</b><span id="ddate"></span></div><div class="moods" id="moods"></div><div class="drow"><input id="dline" maxlength="120" placeholder="오늘 하루를 한 줄로 남겨 보세요" autocomplete="off"><button class="dsave" id="dsave">저장</button></div></div>
   <ul class="list" id="list"></ul>
   <div class="foot" id="footw"><span class="dot" id="dot"></span><span id="foot">불러오는 중…</span><span class="ver" id="ver"></span><button class="inst" id="inst" hidden>앱 설치</button><button class="acct" id="acct">로그인</button><button class="ib mbk" id="mbk" title="백업" aria-label="백업"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
-  <div class="selbar" id="selbar" hidden><label><input type="checkbox" id="selall">전체 선택</label><span id="selc">0개 선택됨</span><button class="b2 dng" id="seldel" disabled>삭제</button></div>
+  <div class="selbar" id="selbar" hidden><label><input type="checkbox" id="selall">전체 선택</label><button class="b2" id="selmon" hidden>이 달 전체</button><span id="selc">0개 선택됨</span><button class="b2 dng" id="seldel" disabled>삭제</button></div>
  </aside>
  <main class="main" id="main">
   <div class="bar">
@@ -708,11 +716,11 @@ function render(){
  footUI();
 }
 function renderSel(){
- list.classList.toggle('sel',selMode);$('selbar').hidden=!selMode;$('footw').hidden=selMode;
- $('selx').hidden=!selMode;$('selb').hidden=selMode||tab==='cal';$('new').hidden=selMode;if(selMode)$('fren').hidden=$('fdel').hidden=true;
+ list.classList.toggle('sel',selMode);app.classList.toggle('selm',selMode);$('selbar').hidden=!selMode;$('footw').hidden=selMode;
+ $('selx').hidden=!selMode;$('selb').hidden=selMode;$('new').hidden=selMode;$('selmon').hidden=!selMode||tab!=='cal';if(selMode)$('fren').hidden=$('fdel').hidden=true;
  for(const id of [...picked])if(!byId(id))picked.delete(id);
  const k=[...picked].filter(id=>!inh(byId(id))).length;
- $('selc').textContent=k?`${k}개 선택됨`:'메모를 눌러 선택하세요';$('seldel').disabled=!k;$('seldel').textContent=k?`${k}개 삭제`:'삭제';
+ $('selc').textContent=k?`${k}개 선택됨`:tab==='cal'?'일정을 눌러 선택하세요':'메모를 눌러 선택하세요';$('seldel').disabled=!k;$('seldel').textContent=k?`${k}개 삭제`:'삭제';
  const all=$('selall');const on=shownIds.filter(id=>picked.has(id)).length;all.checked=!!shownIds.length&&on===shownIds.length;all.indeterminate=on>0&&on<shownIds.length;
 }
 function setSel(v){selMode=v;picked.clear();render()}
@@ -727,15 +735,17 @@ function unlinkPages(all){const ids=new Set(all.map(x=>x.id)),old=[];
 async function deletePicked(){
  const roots=[...picked].map(byId).filter(n=>n&&!inh(n));if(!roots.length)return;
  const all=[...new Set(roots.flatMap(desc))];const extra=all.length-roots.length;
- if(!await ask({title:`메모 ${roots.length}개를 삭제할까요?`,msg:(extra?`안에 있는 하위 페이지 ${extra}개도 함께 지워집니다. `:'')+'삭제한 뒤 몇 초 동안은 되돌릴 수 있습니다.',ok:'삭제',danger:true}))return;
+ const W=roots.every(x=>x.date)?'일정':'메모';
+ if(!await ask({title:`${W} ${roots.length}개를 삭제할까요?`,msg:(extra?`안에 있는 하위 페이지 ${extra}개도 함께 지워집니다. `:'')+'삭제한 뒤 몇 초 동안은 되돌릴 수 있습니다.',ok:'삭제',danger:true}))return;
  for(const x of all){clearTimeout(timers[x.id]);dirty.delete(x.id)}
  notes=notes.filter(x=>!all.includes(x));const relink=unlinkPages(all);
  if(mode==='cloud')for(const x of all)ncol.doc(x.id).delete().catch(e=>console.error(e));else saveLocal();
  const wasCur=all.some(x=>x.id===cur);selMode=false;picked.clear();
- if(wasCur){cur=null;app.classList.remove('editing');const next=notes.filter(x=>isRoot(x)&&!x.date&&(curF==='all'||x.folder===curF)).sort((a,b)=>b.updated-a.updated)[0];if(next&&wide())open(next.id);else{load(null);render()}}else render();
- later(all.flatMap(x=>x.files),()=>{notes.push(...all);for(const x of all)save('n',x);relink();render()},`메모 ${roots.length}개${extra?`와 하위 페이지 ${extra}개`:''} 삭제됨`);
+ if(wasCur&&tab==='cal'){cur=null;app.classList.remove('editing');load(null);render()}else if(wasCur){cur=null;app.classList.remove('editing');const next=notes.filter(x=>isRoot(x)&&!x.date&&(curF==='all'||x.folder===curF)).sort((a,b)=>b.updated-a.updated)[0];if(next&&wide())open(next.id);else{load(null);render()}}else render();
+ later(all.flatMap(x=>x.files),()=>{notes.push(...all);for(const x of all)save('n',x);relink();render()},`${W} ${roots.length}개${extra?`와 하위 페이지 ${extra}개`:''} 삭제됨`);
 }
 $('selb').onclick=()=>setSel(true);$('selx').onclick=()=>setSel(false);$('seldel').onclick=deletePicked;
+$('selmon').onclick=()=>{const M=byDay(),mo=calM.getMonth(),y=calM.getFullYear();const ids=Object.keys(M).filter(k=>{const d=pd(k);return d.getMonth()===mo&&d.getFullYear()===y}).flatMap(k=>M[k].map(n=>n.id));if(!ids.length){toast('이 달에는 일정이 없습니다.');return}const allOn=ids.every(id=>picked.has(id));for(const id of ids)allOn?picked.delete(id):picked.add(id);render()};
 $('selall').onchange=e=>{for(const id of shownIds)e.target.checked?picked.add(id):picked.delete(id);render()};
 function renderSubs(){
  const n=byId(cur);if(!n)return;
@@ -929,7 +939,7 @@ const dayLabel=s=>{const d=pd(s);return `${d.getMonth()+1}월 ${d.getDate()}일 
 const diaryOf=k=>calKind?null:byId('diary-'+k);
 const shortDay=s=>{const d=pd(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
 function renderTabs(){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',b.dataset.tab===tab);
- const c=tab==='cal';app.classList.toggle('calmode',c);$('mcal').hidden=!c;$('boardb').hidden=c;$('selb').hidden=c||selMode;if(c){$('fren').hidden=$('fdel').hidden=true}
+ const c=tab==='cal';app.classList.toggle('calmode',c);$('mcal').hidden=!c;$('boardb').hidden=c;$('selb').hidden=selMode;if(c){$('fren').hidden=$('fdel').hidden=true}
  $('new').title=c?'이 날 일정 추가':'새 메모 (Alt+N)';$('new').setAttribute('aria-label',c?'일정 추가':'새 메모');
  $('calk').hidden=!c;if(c){renderCalK();renderMini();renderDiary()}$('diary').hidden=!c||!!calKind}
 function monthCells(){const y=calM.getFullYear(),m=calM.getMonth(),start=new Date(y,m,1-new Date(y,m,1).getDay()),out=[];
@@ -939,19 +949,19 @@ function byDay(){const m={};for(const n of notes)if(n.date&&isRoot(n)&&n.kind!==
 function calHead(){return `<div class="mh"><button class="mnav" data-cm="-1" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><b>${calM.getFullYear()}년 ${calM.getMonth()+1}월</b><button class="mnav" data-cm="1" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="mtoday" data-cm="0">오늘</button></div>`}
 function renderMini(){const M=byDay(),today=ds(new Date()),mo=calM.getMonth();
  $('mcal').innerHTML=calHead()+`<div class="mg">${WD.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}`+
-  monthCells().map(d=>{const k=ds(d),n=(M[k]||[]).length;return `<button data-day="${k}" class="md${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0||HOL[k]?' sun':d.getDay()===6?' sat':''}" aria-label="${esc(dayLabel(k))}${n?`, 일정 ${n}개`:''}"><i>${d.getDate()}</i>${diaryOf(k)&&diaryOf(k).mood?`<span class="dm">${esc(diaryOf(k).mood)}</span>`:''}${HOL[k]?`<span class="hn">${esc(HOL[k])}</span>`:''}${n?`<em>${(M[k]||[]).slice(0,3).map(x=>`<s style="background:${colOf(x)}"></s>`).join('')}</em><span class="mb">${(M[k]||[]).slice(0,3).map(x=>`<b style="background:${colOf(x)};color:${inkOf(x)}">${esc(nm(x))}</b>`).join('')}${n>3?`<u>+${n-3}</u>`:''}</span>`:''}</button>`}).join('')+'</div>'}
+  monthCells().map(d=>{const k=ds(d),n=(M[k]||[]).length;return `<button data-day="${k}" class="md${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0||HOL[k]?' sun':d.getDay()===6?' sat':''}" aria-label="${esc(dayLabel(k))}${n?`, 일정 ${n}개`:''}"><i>${d.getDate()}</i>${diaryOf(k)&&diaryOf(k).mood?`<span class="dm">${esc(diaryOf(k).mood)}</span>`:''}${HOL[k]?`<span class="hn">${esc(HOL[k])}</span>`:''}${n?`<em>${(M[k]||[]).slice(0,3).map(x=>`<s style="background:${colOf(x)}"></s>`).join('')}</em><span class="mb">${(M[k]||[]).slice(0,3).map(x=>`<b${selMode&&picked.has(x.id)?' class="pk"':''} style="background:${colOf(x)};color:${inkOf(x)}">${esc(nm(x))}</b>`).join('')}${n>3?`<u>+${n-3}</u>`:''}</span>`:''}</button>`}).join('')+'</div>'}
 function renderBig(){const M=byDay(),today=ds(new Date()),mo=calM.getMonth(),cells=monthCells();
  $('calw').innerHTML=`<div class="bigh">${calHead()}<span class="ckb${calKind?' work':''}">${calKind?'업무':'개인'} 캘린더</span></div><div class="bg" style="grid-template-rows:auto repeat(${cells.length/7},minmax(96px,1fr))">${WD.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}`+
   cells.map(d=>{const k=ds(d),L=M[k]||[];return `<div class="bc${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0||HOL[k]?' sun':d.getDay()===6?' sat':''}" data-day="${k}"><div class="bn"><i>${d.getDate()}</i>${HOL[k]?`<span class="hn">${esc(HOL[k])}</span>`:''}${diaryOf(k)&&diaryOf(k).mood?`<span class="dm">${esc(diaryOf(k).mood)}</span>`:''}<button class="badd" data-addday="${k}" aria-label="${esc(dayLabel(k))} 일정 추가" title="일정 추가">+</button></div>`+
-   L.slice(0,3).map(n=>`<button class="ce" style="--c:${colOf(n)};--ci:${inkOf(n)}" data-id="${esc(n.id)}">${dirty.has(n.id)?'<i class="unsv"></i>':''}${esc(nm(n))}</button>`).join('')+(L.length>3?`<span class="more">+${L.length-3}개 더</span>`:'')+(diaryOf(k)&&diaryOf(k).title?`<p class="dl">${esc(diaryOf(k).title)}</p>`:'')+'</div>'}).join('')+'</div>'}
+   L.slice(0,3).map(n=>`<button class="ce${selMode&&picked.has(n.id)?' pk':''}" style="--c:${colOf(n)};--ci:${inkOf(n)}" data-id="${esc(n.id)}">${dirty.has(n.id)?'<i class="unsv"></i>':''}${esc(nm(n))}</button>`).join('')+(L.length>3?`<span class="more">+${L.length-3}개 더</span>`:'')+(diaryOf(k)&&diaryOf(k).title?`<p class="dl">${esc(diaryOf(k).title)}</p>`:'')+'</div>'}).join('')+'</div>'}
 function goCal(day){setTab('cal');if(day){calDay=day;const d=pd(day);calM=new Date(d.getFullYear(),d.getMonth(),1)}cur=null;load(null);closeSlash();if(wide())app.classList.remove('editing');else app.classList.remove('editing');render()}
 function calNav(e){const c=e.target.closest('[data-cm]');if(!c)return false;const v=+c.dataset.cm;
  if(v===0){const t=new Date();calM=new Date(t.getFullYear(),t.getMonth(),1);calDay=ds(t)}else calM=new Date(calM.getFullYear(),calM.getMonth()+v,1);render();return true}
 $('mcal').addEventListener('click',e=>{if(calNav(e))return;const b=e.target.closest('[data-day]');if(!b)return;calDay=b.dataset.day;const d=pd(calDay);if(d.getMonth()!==calM.getMonth())calM=new Date(d.getFullYear(),d.getMonth(),1);if(cur&&wide()){cur=null;load(null)}render()});
-$('calw').addEventListener('click',e=>{if(calNav(e))return;const a=e.target.closest('[data-addday]');if(a){calDay=a.dataset.addday;create();return}
- const n=e.target.closest('[data-id]');if(n){open(n.dataset.id,true);return}const c=e.target.closest('[data-day]');if(c){calDay=c.dataset.day;const d=pd(calDay);if(d.getMonth()!==calM.getMonth())calM=new Date(d.getFullYear(),d.getMonth(),1);else keepBig=true;render()}});
-$('calw').addEventListener('dblclick',e=>{if(e.target.closest('[data-id],[data-cm],[data-addday]'))return;const c=e.target.closest('[data-day]');if(c){calDay=c.dataset.day;create()}});
-for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{const t=b.dataset.tab;if(t===tab&&!cur)return;if(t==='cal')goCal();else{setTab('memo');cur=null;load(null);app.classList.remove('editing');const f=notes.filter(x=>isRoot(x)&&!x.date&&(curF==='all'||x.folder===curF)).sort((a,b)=>b.updated-a.updated)[0];if(f&&wide())open(f.id);else render()}};
+$('calw').addEventListener('click',e=>{if(calNav(e))return;const a=e.target.closest('[data-addday]');if(a){if(selMode)return;calDay=a.dataset.addday;create();return}
+ const n=e.target.closest('[data-id]');if(n){if(selMode){const id=n.dataset.id;picked.has(id)?picked.delete(id):picked.add(id);render();return}open(n.dataset.id,true);return}const c=e.target.closest('[data-day]');if(c){calDay=c.dataset.day;const d=pd(calDay);if(d.getMonth()!==calM.getMonth())calM=new Date(d.getFullYear(),d.getMonth(),1);else keepBig=true;render()}});
+$('calw').addEventListener('dblclick',e=>{if(selMode)return;if(e.target.closest('[data-id],[data-cm],[data-addday]'))return;const c=e.target.closest('[data-day]');if(c){calDay=c.dataset.day;create()}});
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{const t=b.dataset.tab;if(t===tab&&!cur)return;if(selMode){selMode=false;picked.clear()}if(t==='cal')goCal();else{setTab('memo');cur=null;load(null);app.classList.remove('editing');const f=notes.filter(x=>isRoot(x)&&!x.date&&(curF==='all'||x.folder===curF)).sort((a,b)=>b.updated-a.updated)[0];if(f&&wide())open(f.id);else render()}};
 $('ndate').addEventListener('change',()=>{const n=byId(cur),v=$('ndate').value;if(!n||!v)return;n.date=v;n.updated=Date.now();schedule(n);calDay=v;const d=pd(v);calM=new Date(d.getFullYear(),d.getMonth(),1);render()});
 
 function icsText(v){return v.replace(/\\n/gi,'\n').replace(/\\([,;\\])/g,'$1')}
@@ -1035,7 +1045,7 @@ $('dline').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.
 $('dsave').onclick=saveDiary;
 
 function renderCalK(){for(const b of document.querySelectorAll('[data-calk]'))b.setAttribute('aria-selected',b.dataset.calk===calKind);app.classList.toggle('workcal',!!calKind)}
-$('calk').addEventListener('click',e=>{const b=e.target.closest('[data-calk]');if(!b||b.dataset.calk===calKind)return;setCalKind(b.dataset.calk);if(cur){const n=byId(cur);if(n&&n.date&&isRoot(n)&&!inCal(n)){cur=null;load(null);app.classList.remove('editing')}}render()});
+$('calk').addEventListener('click',e=>{const b=e.target.closest('[data-calk]');if(!b||b.dataset.calk===calKind)return;if(selMode){selMode=false;picked.clear()}setCalKind(b.dataset.calk);if(cur){const n=byId(cur);if(n&&n.date&&isRoot(n)&&!inCal(n)){cur=null;load(null);app.classList.remove('editing')}}render()});
 function renderBoard(term){
  setTimeout(ensureFiles,0);
  const ns=notes.filter(n=>(term?(n.title+' '+n.text).toLowerCase().includes(term):isRoot(n)&&!n.date)&&(curF==='all'||folderOf(n)===curF)).sort((a,b)=>b.updated-a.updated);
@@ -1290,7 +1300,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v22';$('ver').textContent=APPV;
+const APPV='v23';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
