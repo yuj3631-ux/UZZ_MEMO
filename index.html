@@ -433,6 +433,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .fbar b{flex:1;min-width:0;padding-left:6px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fbar .ib{width:34px;height:34px}
 
+
+.rsaf{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;background:var(--grad);color:#fff!important;font-weight:700;text-decoration:none}
 /* calendar bulk select */
 .ce.pk{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);position:relative;padding-left:20px}
 .ce.pk::before{content:"✓";position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:900}
@@ -1067,14 +1069,15 @@ async function startRec(){
  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/aac'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
  let mr;try{mr=new MediaRecorder(stream,mt?{mimeType:mt}:undefined)}catch(e){mr=new MediaRecorder(stream)}
  let an=null,ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(stream).connect(an)}catch(e){}
- recSt={stream,mr,chunks:[],ac,an,noteId:n.id,acc:0,t0:Date.now(),paused:false,cancel:false};
+ recSt={stream,mr,chunks:[],segs:[],ac,an,noteId:n.id,acc:0,t0:Date.now(),started:new Date(),paused:false,cancel:false};
  mr.ondataavailable=e=>{if(e.data&&e.data.size)recSt&&recSt.chunks.push(e.data)};
- mr.onstop=()=>{recTx(false);const st=recSt;recSt=null;cancelAnimationFrame(raf);st.stream.getTracks().forEach(t=>t.stop());if(st.ac)st.ac.close().catch(()=>{});$('recov').hidden=true;
+ mr.onstop=async()=>{recTx(false);const st=recSt;recSt=null;st.dur=st.acc+(st.paused?0:Date.now()-st.t0);cancelAnimationFrame(raf);st.stream.getTracks().forEach(t=>t.stop());if(st.ac)st.ac.close().catch(()=>{});$('recov').hidden=true;
   if(st.cancel||!st.chunks.length)return;
   const type=(st.mr.mimeType||st.chunks[0].type||'audio/webm').split(';')[0];const ext=/mp4|aac/.test(type)?'m4a':'webm';
   const d=new Date(),p=v=>String(v).padStart(2,'0');
   const f=new File(st.chunks,`녹음 ${d.getMonth()+1}월 ${d.getDate()}일 ${p(d.getHours())}시 ${p(d.getMinutes())}분.${ext}`,{type:type.startsWith('audio/')?type:'audio/'+ext});
-  if(byId(st.noteId)&&cur!==st.noteId)open(st.noteId);addFiles([f]);toast('녹음을 메모에 붙였습니다.')};
+  if(byId(st.noteId)&&cur!==st.noteId)open(st.noteId);writeMinutes(st);toast('회의록을 저장하는 중…');await addFiles([f]);
+  const n=byId(st.noteId);if(n){if(cur===n.id){n.title=ttl.value;n.html=ed.innerHTML;n.text=ed.innerText}save('n',n);updSave();toast(st.segs.length?`회의록(${st.segs.length}줄)과 녹음 파일을 메모에 저장했습니다.`:'녹음 파일을 메모에 저장했습니다. 받아쓰기된 내용은 없습니다.')}};
  mr.start(1000);$('rsegs').replaceChildren();$('rhint').textContent='';recTx(true);$('rstate').textContent='녹음 중';$('rtop').classList.remove('paused');$('recov').hidden=false;$('rstop').focus();tick();
 }
 function tick(){if(!recSt)return;const st=recSt;const sec=(st.acc+(st.paused?0:Date.now()-st.t0))/1000;$('rtime').textContent=fmtT(sec);
@@ -1095,12 +1098,19 @@ function recElapsed(){const st=recSt;return st?(st.acc+(st.paused?0:Date.now()-s
 function txAppend(t){t=t.trim();if(!t||!recSt)return;
  const seg=document.createElement('div');seg.className='rseg';const tm=document.createElement('time');tm.textContent=fmtT(Math.max(0,recElapsed()-2));const pp=document.createElement('p');pp.textContent=t;seg.append(tm,pp);$('rsegs').append(seg);
  const sc=$('rscroll');sc.scrollTop=sc.scrollHeight;
- const n=byId(recSt.noteId);if(!n||cur!==n.id)return;
- if(!(rtx&&rtx.started)){if(ed.textContent.trim())ed.append(document.createElement('div'));if(rtx)rtx.started=true}
- const d=document.createElement('div');d.textContent=t;ed.append(d);blankCheck();touch()}
+ recSt.segs.push({t:Math.max(0,recElapsed()-2),text:t})}
+function writeMinutes(st){const n=byId(st.noteId);if(!n||cur!==n.id)return;const d=st.started,p=v=>String(v).padStart(2,'0');
+ const when=`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]}) ${p(d.getHours())}:${p(d.getMinutes())}`,mins=Math.max(1,Math.round(st.dur/60000));
+ if(!ttl.value.trim())ttl.value=`회의록 ${d.getMonth()+1}월 ${d.getDate()}일 ${p(d.getHours())}:${p(d.getMinutes())}`;
+ const frag=document.createDocumentFragment(),el=(tag,txt)=>{const x=document.createElement(tag);if(txt!=null)x.textContent=txt;frag.append(x);return x};
+ if(ed.textContent.trim())el('hr');
+ el('h3','🎙 회의록');el('div',`일시: ${when} · 약 ${mins}분`);el('div').append(document.createElement('br'));
+ if(st.segs.length)for(const g of st.segs){const x=el('div'),b=document.createElement('b');b.textContent=fmtT(g.t);x.append(b,'  '+g.text)}
+ else el('div','(받아쓰기된 내용이 없습니다. 아래 녹음 파일로 들을 수 있어요.)');
+ ed.append(frag);blankCheck();touch()}
 function recTx(on,keepDiv){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!on){if(rtx){rtx.want=false;try{rtx.rec.abort()}catch(e){}if(!keepDiv)rtx=null}$('rlive').textContent='';return}
- if(!SR){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);$('rhint').textContent=ios&&standalone()?'아이폰 홈 화면 앱에서는 Apple이 실시간 받아쓰기 기능을 막아 두어서 녹음만 됩니다. Safari에서 이 주소를 열면 받아쓰기가 될 수 있습니다.':'이 브라우저는 실시간 받아쓰기를 지원하지 않아 녹음만 됩니다. 컴퓨터의 Chrome에서 가장 잘 됩니다.';return}
+ if(!SR){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&standalone()){$('rhint').innerHTML='아이폰 홈 화면 앱에서는 Apple이 실시간 받아쓰기를 막아 두어서 <b>녹음만</b> 됩니다.<br>회의록이 필요하면 Safari에서 UMLOG를 열고 같은 계정으로 로그인해서 녹음하세요. 회의록이 이 앱에도 그대로 나타나요.<br><a class="rsaf" href="x-safari-'+esc(location.origin+location.pathname)+'">Safari에서 열기</a>';return}$('rhint').textContent='이 브라우저는 실시간 받아쓰기를 지원하지 않아 녹음만 됩니다. 컴퓨터의 Chrome에서 가장 잘 됩니다.';return}
   const started=rtx&&rtx.started;rtx={want:true,started,rec:null,fails:0};const me=rtx;
  const go=()=>{if(!me.want||rtx!==me)return;const rec=new SR();me.rec=rec;rec.lang=srLang;rec.continuous=true;rec.interimResults=true;
   rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)txAppend(x[0].transcript);else it+=x[0].transcript}$('rlive').textContent=it;me.fails=0;if(it){const sc=$('rscroll');sc.scrollTop=sc.scrollHeight}};
@@ -1300,7 +1310,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v23';$('ver').textContent=APPV;
+const APPV='v24';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
