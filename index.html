@@ -373,6 +373,12 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .ce .unsv{width:6px;height:6px;margin-right:4px}
 .more{font-size:12px;color:var(--sub);padding:0 7px;font-weight:600}
 .ndate{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;font-size:14px;margin-right:4px;color:var(--ink)}
+
+.rlang{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--hover);margin:-4px auto 14px}
+.rlang button{height:32px;padding:0 14px;border:0;border-radius:9px;background:none;font-weight:650;font-size:14px;color:var(--sub)}
+.rlang button[aria-checked=true]{background:var(--field);color:var(--acc);box-shadow:var(--shadow)}
+.rlive{min-height:44px;max-height:96px;overflow:hidden;margin:16px 0 0;padding:10px 12px;border-radius:12px;background:var(--rail);color:var(--sub);font-size:14px;line-height:1.5;text-align:start;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.rlive:empty::before{content:"말씀하시면 여기에 들리는 내용이 보입니다";color:var(--faint)}
 </style>
 </head>
 <body>
@@ -445,7 +451,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  </main>
 </div>
 <div class="slash" id="slash" role="listbox" aria-label="블록 추가" hidden></div>
-<div class="ov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="row"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div><small>정지 버튼을 누르면 이 메모에 녹음이 붙습니다</small></div></div>
+<div class="ov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="rlang" id="rlang" role="radiogroup" aria-label="받아쓰기 언어"><button data-l="ko-KR" role="radio">한국어</button><button data-l="en-US" role="radio">English</button></div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="row"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div><div class="rlive" id="rlive" aria-live="polite"></div><small id="rhint">말하는 내용이 메모에 바로 글로 적히고, 정지하면 녹음 파일이 붙습니다</small></div></div>
 <div class="ov" id="bkov" hidden><div class="dlg"><h3>백업 · 다른 기기로 옮기기</h3><p>메모와 첨부 파일은 이 기기에만 저장됩니다. 백업 파일을 내려받아 두면, 다른 기기에서 ‘가져오기’로 옮길 수 있습니다.</p><div class="row" style="flex-wrap:wrap"><button class="b2" id="bkx">닫기</button><button class="b2" id="bki2">가져오기</button><button class="b2" id="bkup" hidden>이 기기 메모 올리기</button><button class="b2 pri" id="bke2">내려받기</button></div></div></div>
 <div class="ov" id="loginov" hidden><form class="login" id="lform" novalidate><h3>로그인하고 동기화</h3><p>휴대폰과 컴퓨터에서 같은 계정으로 로그인하면 메모, 사진, 녹음이 똑같이 보입니다.</p>
 <button type="button" class="gbtn" id="gbtn"><svg viewBox="0 0 48 48" style="width:20px;height:20px;stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google로 계속하기</button>
@@ -898,13 +904,13 @@ async function startRec(){
  let an=null,ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(stream).connect(an)}catch(e){}
  recSt={stream,mr,chunks:[],ac,an,noteId:n.id,acc:0,t0:Date.now(),paused:false,cancel:false};
  mr.ondataavailable=e=>{if(e.data&&e.data.size)recSt&&recSt.chunks.push(e.data)};
- mr.onstop=()=>{const st=recSt;recSt=null;cancelAnimationFrame(raf);st.stream.getTracks().forEach(t=>t.stop());if(st.ac)st.ac.close().catch(()=>{});$('recov').hidden=true;
+ mr.onstop=()=>{recTx(false);const st=recSt;recSt=null;cancelAnimationFrame(raf);st.stream.getTracks().forEach(t=>t.stop());if(st.ac)st.ac.close().catch(()=>{});$('recov').hidden=true;
   if(st.cancel||!st.chunks.length)return;
   const type=(st.mr.mimeType||st.chunks[0].type||'audio/webm').split(';')[0];const ext=/mp4|aac/.test(type)?'m4a':'webm';
   const d=new Date(),p=v=>String(v).padStart(2,'0');
   const f=new File(st.chunks,`녹음 ${d.getMonth()+1}월 ${d.getDate()}일 ${p(d.getHours())}시 ${p(d.getMinutes())}분.${ext}`,{type:type.startsWith('audio/')?type:'audio/'+ext});
   if(byId(st.noteId)&&cur!==st.noteId)open(st.noteId);addFiles([f]);toast('녹음을 메모에 붙였습니다.')};
- mr.start(1000);$('rstate').textContent='녹음 중';$('rtop').classList.remove('paused');$('recov').hidden=false;$('rstop').focus();tick();
+ mr.start(1000);recTx(true);$('rstate').textContent='녹음 중';$('rtop').classList.remove('paused');$('recov').hidden=false;$('rstop').focus();tick();
 }
 function tick(){if(!recSt)return;const st=recSt;const sec=(st.acc+(st.paused?0:Date.now()-st.t0))/1000;$('rtime').textContent=fmtT(sec);
  const bars=$('bars').children;if(st.an&&!st.paused){const a=new Uint8Array(st.an.frequencyBinCount);st.an.getByteFrequencyData(a);for(let i=0;i<bars.length;i++){const v=a[Math.min(a.length-1,i+1)]/255;bars[i].style.height=Math.max(6,v*56)+'px'}}
@@ -912,10 +918,32 @@ function tick(){if(!recSt)return;const st=recSt;const sec=(st.acc+(st.paused?0:D
 $('rstop').onclick=()=>{if(recSt)recSt.mr.stop()};
 $('rcancel').onclick=()=>{if(recSt){recSt.cancel=true;recSt.mr.stop()}};
 $('rpause').onclick=()=>{const st=recSt;if(!st)return;
- if(st.paused){st.mr.resume();st.t0=Date.now();st.paused=false;$('rstate').textContent='녹음 중';$('rpause').setAttribute('aria-label','일시정지');$('rpause').innerHTML='<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'}
- else{st.mr.pause();st.acc+=Date.now()-st.t0;st.paused=true;$('rstate').textContent='일시정지됨';$('rpause').setAttribute('aria-label','이어서 녹음');$('rpause').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg>'}
+ if(st.paused){st.mr.resume();st.t0=Date.now();st.paused=false;recTx(true);$('rstate').textContent='녹음 중';$('rpause').setAttribute('aria-label','일시정지');$('rpause').innerHTML='<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'}
+ else{st.mr.pause();recTx(false,true);st.acc+=Date.now()-st.t0;st.paused=true;$('rstate').textContent='일시정지됨';$('rpause').setAttribute('aria-label','이어서 녹음');$('rpause').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg>'}
  $('rtop').classList.toggle('paused',st.paused)};
 $('recf').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+
+/* live transcription while recording */
+let rtx=null;
+function langUI(){for(const b of $('rlang').children){b.setAttribute('aria-checked',b.dataset.l===srLang)}}
+function txAppend(t){t=t.trim();if(!t||!recSt)return;const n=byId(recSt.noteId);if(!n)return;
+ if(cur!==n.id)return;let d=rtx&&rtx.div;if(!d||!ed.contains(d)){d=document.createElement('div');if(ed.textContent.trim()&&!/^\s*$/.test(ed.lastChild?ed.lastChild.textContent:'x'))ed.append(document.createElement('div'));ed.append(d);if(rtx)rtx.div=d}
+ if(d.firstChild&&d.firstChild.nodeName==='BR')d.firstChild.remove();
+ d.append(document.createTextNode((d.textContent?' ':'')+t));blankCheck();touch();
+ const pg=$('page');pg.scrollTop=pg.scrollHeight}
+function recTx(on,keepDiv){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!on){if(rtx){rtx.want=false;try{rtx.rec.abort()}catch(e){}if(!keepDiv)rtx=null}$('rlive').textContent='';return}
+ if(!SR){$('rlang').hidden=true;$('rhint').textContent='이 브라우저는 받아쓰기를 지원하지 않아 녹음만 됩니다';return}
+ $('rlang').hidden=false;langUI();
+ const div=rtx&&rtx.div;rtx={want:true,div,rec:null,fails:0};const me=rtx;
+ const go=()=>{if(!me.want||rtx!==me)return;const rec=new SR();me.rec=rec;rec.lang=srLang;rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)txAppend(x[0].transcript);else it+=x[0].transcript}$('rlive').textContent=it;me.fails=0};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){me.want=false;$('rlive').textContent='';$('rhint').textContent='받아쓰기 권한이 없어 녹음만 됩니다'}else if(e.error!=='no-speech'&&e.error!=='aborted')me.fails++};
+  rec.onend=()=>{if(me.want&&rtx===me&&me.fails<5)setTimeout(go,me.fails?600:80)};
+  try{rec.start()}catch(e){me.fails++;if(me.fails<5)setTimeout(go,600)}};
+ go()}
+$('rlang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;srLang=b.dataset.l;try{localStorage.setItem('memo.lang',srLang)}catch(x){}langUI();
+ if(recSt&&!recSt.paused&&rtx){const d=rtx.div;recTx(false);recTx(true);if(rtx)rtx.div=d}});
 /* dictation */
 let dict=null,dictOn=false;
 function insertSpoken(t){const s=getSelection();if(!(s.rangeCount&&ed.contains(s.anchorNode))){ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);s.removeAllRanges();s.addRange(r)}
@@ -924,8 +952,9 @@ $('mic').addEventListener('mousedown',e=>e.preventDefault());
 $('mic').onclick=()=>{if(!dict||!byId(cur))return;
  if(dict.active()){dict.stop().catch(()=>{});return}
  dict.start().catch(e=>{const c=e&&e.code;if(c==='not_granted')toast('마이크 사용이 허용되지 않았습니다. 브라우저 설정에서 마이크를 허용해 주세요.');else if(c==='unavailable'){$('mic').hidden=true;toast('이 화면에서는 받아쓰기를 쓸 수 없습니다.')}else if(c==='rate_limited')toast('잠시 후 다시 시도해 주세요.');else if(c&&c!=='stopped'&&c!=='dismissed')toast('받아쓰기를 시작하지 못했습니다.')})};
+let srLang=(()=>{try{return localStorage.getItem('memo.lang')||'ko-KR'}catch(e){return'ko-KR'}})();
 function makeSR(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,on=false;const h={f:[],p:[],s:[]};
- return{active:()=>on,start(){return new Promise((res,rej)=>{rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+ return{active:()=>on,start(){return new Promise((res,rej)=>{rec=new SR();rec.lang=srLang;rec.continuous=true;rec.interimResults=true;
   rec.onstart=()=>{on=true;h.s.forEach(f=>f({state:'listening'}));res()};
   rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)h.f.forEach(f=>f({text:' '+r[0].transcript.trim()}));else it+=r[0].transcript}h.p.forEach(f=>f({text:it}))};
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rej({code:'not_granted'});else if(e.error!=='no-speech'&&e.error!=='aborted')toast('받아쓰기가 끊겼습니다. 다시 눌러 주세요.')};
