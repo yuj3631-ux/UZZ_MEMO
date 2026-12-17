@@ -426,6 +426,12 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .brand{letter-spacing:.04em;font-size:16px}
 
 
+.top #boardb,.top #selb{width:34px}.top{padding-left:14px}
+.fbar{display:none;align-items:center;gap:2px;margin:0 12px 6px;padding:2px 4px 2px 10px;border-radius:12px;background:var(--hover)}
+.fbar:has(#fren:not([hidden])){display:flex}
+.fbar>svg{width:16px;height:16px;fill:none;stroke:var(--acc);stroke-width:2;flex:none}
+.fbar b{flex:1;min-width:0;padding-left:6px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar .ib{width:34px;height:34px}
 /* personal / work calendars */
 .calk{display:flex;gap:2px;padding:3px;margin:0 12px 6px;border-radius:11px;background:var(--hover)}
 .calk button{flex:1;height:30px;border:0;border-radius:8px;background:none;font-weight:650;font-size:13.5px;color:var(--sub);transition:background .15s,color .15s}
@@ -472,14 +478,16 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  <aside class="rail">
   <div class="top">
    <h1 id="fname" hidden>모든 메모</h1><div class="tabs" role="tablist" aria-label="보기"><button role="tab" data-tab="cal">캘린더</button><button role="tab" data-tab="memo">메모</button></div>
-   <button class="ib" id="fren" title="폴더 이름 바꾸기" aria-label="폴더 이름 바꾸기" hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>
-   <button class="ib" id="fdel" title="폴더 삭제" aria-label="폴더 삭제" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
    <button class="ib" id="boardb" title="보드로 보기" aria-label="보드로 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
    <button class="ib" id="selb" title="선택해서 삭제" aria-label="선택해서 삭제"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></button>
    <button class="txtb" id="selx" hidden>완료</button>
    <button class="ib new" id="new" title="새 메모 (Alt+N)" aria-label="새 메모"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
   <div class="chips" id="chips"></div>
+  <div class="fbar" id="fbar"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b id="fbn"></b>
+   <button class="ib" id="fren" title="폴더 이름 바꾸기" aria-label="폴더 이름 바꾸기" hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>
+   <button class="ib" id="fdel" title="폴더 삭제" aria-label="폴더 삭제" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+  </div>
   <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="q" type="search" placeholder="검색" aria-label="메모 검색"><span class="kbd">Ctrl K</span></div>
   <div class="calk" id="calk" role="tablist" aria-label="캘린더 종류" hidden><button role="tab" data-calk="">개인</button><button role="tab" data-calk="work">업무</button></div>
   <div class="mcal" id="mcal" hidden></div>
@@ -649,7 +657,7 @@ function renderFolders(){
  $('chips').innerHTML=`<button class="chip" data-f="all" aria-current="${curF==='all'}">모든 메모 ${roots.length}</button>`+
   fs.map(f=>`<button class="chip" data-f="${esc(f.id)}" aria-current="${curF===f.id}">${esc(f.name)} ${cnt(f.id)}</button>`).join('')+
   `<button class="chip" data-act="newf">+ 새 폴더</button>`;
- const F=fById(curF);$('fname').textContent=F?F.name:'모든 메모';$('fren').hidden=$('fdel').hidden=!F;
+ const F=fById(curF);$('fname').textContent=F?F.name:'모든 메모';$('fbn').textContent=F?F.name:'';$('fren').hidden=$('fdel').hidden=!F;
  if(document.activeElement!==fsel)fsel.innerHTML='<option value="">폴더 없음</option>'+fs.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
  const n=byId(cur);if(n)fsel.value=fById(folderOf(n))?folderOf(n):'';
 }
@@ -1282,7 +1290,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v21';$('ver').textContent=APPV;
+const APPV='v22';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
