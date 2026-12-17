@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="메모장">
-<link rel="apple-touch-icon" href="app-icon-192.png">
-<link rel="icon" href="app-icon-192.png"><link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="logo-apple-180.png">
+<link rel="icon" href="logo-192.png"><link rel="shortcut icon" href="favicon.ico">
 <meta name="description" content="깔끔한 최신 스타일의 개인 메모장입니다. 폴더별로 메모를 정리하고, 메모마다 제목을 따로 쓰고, 굵게·기울임·목록 같은 서식으로 본문을 꾸미며, 이미지와 PDF 파일을 첨부할 수 있습니다. 쓰는 내용은 자동 저장되고 라이트와 다크 모드를 지원하며 Apple 메모, Bear, Notion 같은 노트 앱과 비슷합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -400,12 +400,34 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .colrow button{width:24px;height:24px;border-radius:50%;border:0;background:var(--c);padding:0;box-shadow:0 0 0 2px var(--bg),0 0 0 3px transparent;transition:box-shadow .15s,transform .15s}
 .colrow button:hover{transform:scale(1.1)}
 .colrow button[aria-checked=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.logo{background:none;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 25%,transparent);overflow:hidden}.logo img{width:32px;height:32px;display:block}
+.glyph{background:none;overflow:visible}.glyph img{width:96px;height:96px;display:block}
+
+.ce{background:var(--c,var(--acc));color:var(--ci,#fff);border-left:0;border-radius:6px;font-weight:650}
+.ce:hover{filter:brightness(1.06)}
+.mb{display:none}
+@media(max-width:640px){
+ .mcal{padding:4px 6px 6px}.mh{padding:0 8px}
+ .mg{gap:0;border-top:1px solid var(--line)}
+ .mg .wd{padding:6px 0}
+ .md{height:auto;min-height:74px;justify-content:flex-start;align-items:stretch;gap:2px;padding:4px 1px 3px;border-radius:0;border-bottom:1px solid var(--line)}
+ .md i{align-self:center;font-size:13px;width:24px;height:22px;border-radius:50%}
+ .md em{display:none}
+ .md .mb{display:flex;flex-direction:column;gap:2px;width:100%}
+ .md .mb b{display:block;font-size:10.5px;line-height:15px;font-weight:650;padding:0 3px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:clip;text-align:start}
+ .md .mb u{text-decoration:none;font-size:10px;color:var(--sub);text-align:start;padding-left:3px}
+ .md.out .mb{opacity:.6}
+ .md.sel{background:var(--sel)}
+ .md.sel i{border-radius:50%}
+ .md:hover{background:var(--sel)}
+ .calmode .rail{overflow-y:auto}.calmode .mcal{flex:none}.calmode .list{flex:none;overflow:visible;padding-bottom:20px}.calmode .foot{position:sticky;bottom:0;background:var(--rail);z-index:2}
+}
 </style>
 </head>
 <body>
 <div class="app" id="app">
  <nav class="fold" aria-label="폴더">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>메모장</div>
+  <div class="brand"><span class="logo"><img src="logo-96.png" alt=""></span>메모장</div>
   <ul class="flist" id="flist"></ul>
   <div class="tools"><button class="fb" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div>
  </nav>
@@ -438,7 +460,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
   <div class="page" id="page">
    <div class="cwrap" id="calw" hidden></div>
    <div class="bwrap" id="boardw" hidden><div class="bhead"><h2 id="bt">보드</h2><span id="bc"></span></div><div class="board" id="board"></div></div>
-   <div class="hero" id="hero"><div><div class="glyph"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h2>생각을 적어 보세요</h2><p>제목과 본문을 쓰고 저장을 누르세요.</p><button class="cta" id="cta">새 메모 만들기</button></div></div>
+   <div class="hero" id="hero"><div><div class="glyph"><img src="logo-192.png" alt=""></div><h2>생각을 적어 보세요</h2><p>제목과 본문을 쓰고 저장을 누르세요.</p><button class="cta" id="cta">새 메모 만들기</button></div></div>
    <div class="col" id="colw" hidden>
     <input class="title" id="title" placeholder="제목 없음" aria-label="제목" autocomplete="off">
     <div class="when" id="meta"></div><div class="colrow" id="colrow" hidden role="radiogroup" aria-label="일정 색상"></div>
@@ -495,6 +517,7 @@ const K={n1:'memo.notes.v1',n2:'memo.v2.notes',f2:'memo.v2.folders',cur:'memo.v2
 const IC={cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',all:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',add:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',clip:'<svg viewBox="0 0 24 24"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  chev:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',page:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'};
 const COLS=[['blue','파랑','#3b82f6'],['pink','분홍','#ec4899'],['yellow','노랑','#eab308'],['purple','보라','#8b5cf6'],['red','빨강','#ef4444'],['orange','주황','#f97316'],['teal','청록','#14b8a6'],['green','연두','#84cc16'],['slate','회파랑','#64748b']];
+const COLINK={yellow:'#3a2c00',green:'#1d2b00'};const inkOf=n=>COLINK[n.color]||'#fff';
 const COLK=Object.fromEntries(COLS.map(c=>[c[0],c]));const colOf=n=>(COLK[n.color]||COLS[0])[2];
 const colFrom=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';const c=COLS.find(c=>c[0]===v||c[1]===v);if(c)return c[0];const m={pink:'pink',hotpink:'pink',yellow:'yellow',gold:'yellow',blue:'blue',purple:'purple',violet:'purple',red:'red',orange:'orange',teal:'teal',turquoise:'teal',green:'green',lime:'green',gray:'slate',grey:'slate',slategray:'slate',slateblue:'slate','하늘':'blue','초록':'green','회색':'slate','회':'slate','남색':'purple'};return m[v]||''};
 let selMode=false,board=false,tab=(()=>{try{return localStorage.getItem('memo.tab')==='cal'?'cal':'memo'}catch(e){return'memo'}})();
@@ -862,11 +885,11 @@ function byDay(){const m={};for(const n of notes)if(n.date&&isRoot(n))(m[n.date]
 function calHead(){return `<div class="mh"><button class="mnav" data-cm="-1" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><b>${calM.getFullYear()}년 ${calM.getMonth()+1}월</b><button class="mnav" data-cm="1" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="mtoday" data-cm="0">오늘</button></div>`}
 function renderMini(){const M=byDay(),today=ds(new Date()),mo=calM.getMonth();
  $('mcal').innerHTML=calHead()+`<div class="mg">${WD.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}`+
-  monthCells().map(d=>{const k=ds(d),n=(M[k]||[]).length;return `<button data-day="${k}" class="md${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}" aria-label="${esc(dayLabel(k))}${n?`, 일정 ${n}개`:''}"><i>${d.getDate()}</i>${n?`<em>${(M[k]||[]).slice(0,3).map(x=>`<s style="background:${colOf(x)}"></s>`).join('')}</em>`:''}</button>`}).join('')+'</div>'}
+  monthCells().map(d=>{const k=ds(d),n=(M[k]||[]).length;return `<button data-day="${k}" class="md${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}" aria-label="${esc(dayLabel(k))}${n?`, 일정 ${n}개`:''}"><i>${d.getDate()}</i>${n?`<em>${(M[k]||[]).slice(0,3).map(x=>`<s style="background:${colOf(x)}"></s>`).join('')}</em><span class="mb">${(M[k]||[]).slice(0,3).map(x=>`<b style="background:${colOf(x)};color:${inkOf(x)}">${esc(nm(x))}</b>`).join('')}${n>3?`<u>+${n-3}</u>`:''}</span>`:''}</button>`}).join('')+'</div>'}
 function renderBig(){const M=byDay(),today=ds(new Date()),mo=calM.getMonth(),cells=monthCells();
  $('calw').innerHTML=`<div class="bigh">${calHead()}</div><div class="bg" style="grid-template-rows:auto repeat(${cells.length/7},minmax(96px,1fr))">${WD.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}`+
   cells.map(d=>{const k=ds(d),L=M[k]||[];return `<div class="bc${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}" data-day="${k}"><div class="bn"><i>${d.getDate()}</i><button class="badd" data-addday="${k}" aria-label="${esc(dayLabel(k))} 일정 추가" title="일정 추가">+</button></div>`+
-   L.slice(0,3).map(n=>`<button class="ce" style="--c:${colOf(n)}" data-id="${esc(n.id)}">${dirty.has(n.id)?'<i class="unsv"></i>':''}${esc(nm(n))}</button>`).join('')+(L.length>3?`<span class="more">+${L.length-3}개 더</span>`:'')+'</div>'}).join('')+'</div>'}
+   L.slice(0,3).map(n=>`<button class="ce" style="--c:${colOf(n)};--ci:${inkOf(n)}" data-id="${esc(n.id)}">${dirty.has(n.id)?'<i class="unsv"></i>':''}${esc(nm(n))}</button>`).join('')+(L.length>3?`<span class="more">+${L.length-3}개 더</span>`:'')+'</div>'}).join('')+'</div>'}
 function goCal(day){setTab('cal');if(day){calDay=day;const d=pd(day);calM=new Date(d.getFullYear(),d.getMonth(),1)}cur=null;load(null);closeSlash();if(wide())app.classList.remove('editing');else app.classList.remove('editing');render()}
 function calNav(e){const c=e.target.closest('[data-cm]');if(!c)return false;const v=+c.dataset.cm;
  if(v===0){const t=new Date();calM=new Date(t.getFullYear(),t.getMonth(),1);calDay=ds(t)}else calM=new Date(calM.getFullYear(),calM.getMonth()+v,1);render();return true}
@@ -908,6 +931,14 @@ function renderColRow(n){const row=$('colrow');if(!row)return;const show=!!(n&&n
  row.innerHTML='<span>색상</span>'+COLS.map(([k,l,c])=>`<button type="button" role="radio" aria-checked="${k===cur0}" data-col="${k}" title="${l}" aria-label="${l}" style="--c:${c}"></button>`).join('')}
 $('colrow').addEventListener('mousedown',e=>e.preventDefault());
 $('colrow').addEventListener('click',e=>{const b=e.target.closest('[data-col]');const n=byId(cur);if(!b||!n)return;n.color=b.dataset.col;n.updated=Date.now();schedule(n);renderColRow(n);render()});
+
+let bulkBusy=0;
+async function bulkUpload(list){const base='users/'+fuser.uid+'/notes/';bulkBusy++;let done=0;
+ try{for(let i=0;i<list.length;i+=400){const bt=F.writeBatch(fdb);const part=list.slice(i,i+400);for(const n of part){bt.set(F.doc(fdb,base+n.id),pick(n));dirty.delete(n.id)}
+   toast(`계정에 올리는 중… ${done}/${list.length} (창을 닫지 마세요)`);await bt.commit();done+=part.length}}
+ catch(e){console.error(e);toast('일부 일정을 계정에 올리지 못했습니다. 인터넷 연결을 확인하고 다시 가져와 주세요.');throw e}
+ finally{bulkBusy--}}
+window.addEventListener('beforeunload',e=>{if(bulkBusy){e.preventDefault();e.returnValue=''}});
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
 const hm=d=>d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
 const RR={DAILY:'매일',WEEKLY:'매주',MONTHLY:'매월',YEARLY:'매년'};
@@ -924,11 +955,12 @@ $('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!
    const n=norm(id,{title:ev.title||'제목 없는 일정',color:ev.color||'',html,text:lines.join('\n'),date:day,created:ev.start.allDay?ev.start.d.getTime():ev.start.d.getTime(),updated:Date.now()});
    notes.push(n);made.push(n);add++}}
  }catch(x){console.error(x);toast('파일을 읽지 못했습니다. .ics 캘린더 파일인지 확인해 주세요.');return}
- if(changed.length&&!made.length){if(mode==='local')saveLocal();else for(const n of changed)save('n',n);render()}
- if(made.length){if(mode==='local')saveLocal();else for(const n of [...made,...changed])save('n',n);const t=ds(new Date()),ds2=made.map(n=>n.date).sort(),up=ds2.find(d=>d>=t);goCal(up||ds2[ds2.length-1])}else render();
- if(recol&&!add){toast(`일정 ${recol}개의 색상을 맞췄습니다.`);return}
+ const all=[...made,...changed];if(all.length){if(mode==='local')saveLocal();else if(fuser&&F&&fdb){try{await bulkUpload(all)}catch(e){}}else for(const n of all)save('n',n)}
+ if(changed.length&&!made.length)render();
+ if(made.length){const t=ds(new Date()),ds2=made.map(n=>n.date).sort(),up=ds2.find(d=>d>=t);goCal(up||ds2[ds2.length-1])}else render();
+ if(recol&&!add){toast(`일정 ${recol}개의 색상을 맞췄습니다.${fuser?' 계정에도 저장했습니다.':''}`);return}
  if(bad&&!add&&!skip){toast('캘린더 파일이 아닙니다. .ics 또는 일정 .csv 파일을 골라 주세요.');return}
- toast(add?`일정 ${add}개를 가져왔습니다.${recol?` 색상 ${recol}개 맞춤.`:''}${skip?` (이미 있는 ${skip}개는 건너뜀)`:''}`:skip?`이미 모두 가져온 일정입니다. (${skip}개)`:'가져올 일정이 없습니다.')};
+ toast(add?`일정 ${add}개를 가져왔습니다.${fuser?' 계정에도 저장했습니다.':''}${recol?` 색상 ${recol}개 맞춤.`:''}${skip?` (이미 있는 ${skip}개는 건너뜀)`:''}`:skip?`이미 모두 가져온 일정입니다. (${skip}개)`:'가져올 일정이 없습니다.')};
 function renderBoard(term){
  setTimeout(ensureFiles,0);
  const ns=notes.filter(n=>(term?(n.title+' '+n.text).toLowerCase().includes(term):isRoot(n)&&!n.date)&&(curF==='all'||folderOf(n)===curF)).sort((a,b)=>b.updated-a.updated);
