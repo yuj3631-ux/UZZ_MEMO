@@ -177,7 +177,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .ed a.pg::before{content:"";flex:none;width:16px;height:19px;border:1.8px solid var(--sub);border-radius:4px;background:linear-gradient(var(--sub),var(--sub)) 3px 5px/8px 1.6px no-repeat,linear-gradient(var(--sub),var(--sub)) 3px 9px/8px 1.6px no-repeat}
 .ed a.pg:hover{background:var(--hover)}
 .ed a.pg{border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
-.ed a.pg.gone{color:var(--faint);text-decoration:line-through}
+.ed a.pg.gone{display:none}
 .ed hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .ed h3{font-size:19px;line-height:1.4;margin:14px 0 4px;font-weight:700}
 .ed ul.todo{list-style:none;padding-left:30px}
@@ -550,16 +550,24 @@ function renderSel(){
  const all=$('selall');const on=shownIds.filter(id=>picked.has(id)).length;all.checked=!!shownIds.length&&on===shownIds.length;all.indeterminate=on>0&&on<shownIds.length;
 }
 function setSel(v){selMode=v;picked.clear();render()}
+function unlinkPages(all){const ids=new Set(all.map(x=>x.id)),old=[];
+ for(const m of notes){if(ids.has(m.id)||!m.html||!m.html.includes('data-page'))continue;
+  const t=document.createElement('template');t.innerHTML=m.html;let hit=false;
+  for(const a of t.content.querySelectorAll('a.pg[data-page]')){if(!ids.has(a.dataset.page))continue;hit=true;const par=a.parentElement;a.remove();
+   if(par&&par!==t.content&&/^(DIV|P|LI)$/.test(par.tagName)&&!par.textContent.trim()&&!par.querySelector('img,a,input'))par.remove()}
+  if(!hit)continue;old.push([m.id,m.html,m.text]);m.html=t.innerHTML;const d=document.createElement('div');d.innerHTML=m.html;m.text=d.innerText||d.textContent||'';
+  if(m.id===cur)ed.innerHTML=m.html;save('n',m)}
+ return()=>{for(const [id,h,tx] of old){const m=byId(id);if(!m)continue;m.html=h;m.text=tx;if(m.id===cur)ed.innerHTML=h;save('n',m)}}}
 async function deletePicked(){
  const roots=[...picked].map(byId).filter(n=>n&&!inh(n));if(!roots.length)return;
  const all=[...new Set(roots.flatMap(desc))];const extra=all.length-roots.length;
  if(!await ask({title:`메모 ${roots.length}개를 삭제할까요?`,msg:(extra?`안에 있는 하위 페이지 ${extra}개도 함께 지워집니다. `:'')+'삭제한 뒤 몇 초 동안은 되돌릴 수 있습니다.',ok:'삭제',danger:true}))return;
  for(const x of all){clearTimeout(timers[x.id]);dirty.delete(x.id)}
- notes=notes.filter(x=>!all.includes(x));
+ notes=notes.filter(x=>!all.includes(x));const relink=unlinkPages(all);
  if(mode==='cloud')for(const x of all)ncol.doc(x.id).delete().catch(e=>console.error(e));else saveLocal();
  const wasCur=all.some(x=>x.id===cur);selMode=false;picked.clear();
  if(wasCur){cur=null;app.classList.remove('editing');const next=notes.filter(x=>isRoot(x)&&(curF==='all'||x.folder===curF)).sort((a,b)=>b.updated-a.updated)[0];if(next&&wide())open(next.id);else{load(null);render()}}else render();
- later(all.flatMap(x=>x.files),()=>{notes.push(...all);for(const x of all)save('n',x);render()},`메모 ${roots.length}개${extra?`와 하위 페이지 ${extra}개`:''} 삭제됨`);
+ later(all.flatMap(x=>x.files),()=>{notes.push(...all);for(const x of all)save('n',x);relink();render()},`메모 ${roots.length}개${extra?`와 하위 페이지 ${extra}개`:''} 삭제됨`);
 }
 $('selb').onclick=()=>setSel(true);$('selx').onclick=()=>setSel(false);$('seldel').onclick=deletePicked;
 $('selall').onchange=e=>{for(const id of shownIds)e.target.checked?picked.add(id):picked.delete(id);render()};
@@ -620,12 +628,12 @@ async function removeNote(){
  if(!await ask({title:`“${nm(n)}” 메모를 삭제할까요?`,msg:(c0?`안에 있는 하위 페이지 ${c0}개도 함께 지워집니다. `:'')+'삭제한 뒤 몇 초 동안은 되돌릴 수 있습니다.',ok:'삭제',danger:true}))return;
  n=byId(n.id);if(!n)return;const all=desc(n);
  for(const x of all){clearTimeout(timers[x.id]);dirty.delete(x.id)}
- notes=notes.filter(x=>!all.includes(x));
+ notes=notes.filter(x=>!all.includes(x));const relink=unlinkPages(all);
  if(mode==='cloud')for(const x of all)ncol.doc(x.id).delete().catch(e=>console.error(e));else saveLocal();
  const parent=byId(n.parent);
  const next=parent||notes.filter(x=>isRoot(x)&&(curF==='all'||x.folder===curF)).sort((a,b)=>b.updated-a.updated)[0];
  cur=null;app.classList.remove('editing');if(next&&(wide()||parent))open(next.id);else{load(null);render()}
- later(all.flatMap(x=>x.files),()=>{notes.push(...all);open(n.id);for(const x of all)save('n',x)},`“${nm(n)}”${all.length>1?` 외 하위 페이지 ${all.length-1}개`:''} 삭제됨`);
+ later(all.flatMap(x=>x.files),()=>{notes.push(...all);relink();open(n.id);for(const x of all)save('n',x)},`“${nm(n)}”${all.length>1?` 외 하위 페이지 ${all.length-1}개`:''} 삭제됨`);
 }
 function removeFile(fid){
  const n=byId(cur);if(!n)return;const i=n.files.findIndex(f=>f.id===fid);if(i<0)return;const f=n.files[i];
