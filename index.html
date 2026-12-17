@@ -380,7 +380,7 @@ const tx=(st,m,fn)=>new Promise((res,rej)=>{const t=DB.transaction(st,m);const o
 const idb={put:(st,v)=>tx(st,'readwrite',o=>o.put(v)),del:(st,id)=>tx(st,'readwrite',o=>o.delete(id)),all:st=>tx(st,'readonly',o=>o.getAll())};
 const coll=st=>({doc:id=>({set:d=>idb.put(st,{id,...d}),delete:()=>idb.del(st,id)})});
 let ncol=coll('notes'),fcol=coll('folders');
-let F=null,auth=null,fdb=null,fuser=null;const fetching=new Set(),lost=new Set();
+let F=null,auth=null,fdb=null,fuser=null,localSnap={n:[],f:[]};const fetching=new Set(),lost=new Set();
 const assets={async upload(file){const id=uid();await idb.put('files',{id,blob:file,name:file.name||'',type:file.type||''});urls[id]=URL.createObjectURL(file);if(fuser)cloudPutFile(id,file,file.name||'',file.type||'').catch(e=>{console.error(e);toast('첨부 파일을 동기화하지 못했습니다. 이 기기에는 저장돼 있습니다.')});return{id,contentType:file.type,sizeBytes:file.size}},
  async delete(id){if(fuser)cloudDelFile(id).catch(e=>console.error(e));await idb.del('files',id);if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}}};
 const dirty=new Set(),timers={},writing={};
@@ -562,8 +562,8 @@ function addSub(parentId,inline){
 function touch(){const n=byId(cur);if(!n)return;n.title=ttl.value;n.html=ed.innerHTML;n.text=ed.innerText;n.updated=Date.now();blankCheck();schedule(n);render()}
 
 function settle(){if(!pend)return;const p=pend;pend=null;clearTimeout(p.t);if(assets)for(const f of p.files)assets.delete(f.id).catch(e=>console.error(e))}
-function toast(msg,undoFn){
- $('tmsg').textContent=msg;$('undo').hidden=!undoFn;$('undo').onclick=undoFn?()=>{undoFn();$('toast').classList.remove('on')}:null;
+function toast(msg,undoFn,label){
+ $('tmsg').textContent=msg;$('undo').hidden=!undoFn;$('undo').textContent=label||'되돌리기';$('undo').onclick=undoFn?()=>{undoFn();$('toast').classList.remove('on')}:null;
  $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),6000);
 }
 function later(files,undoFn,msg){settle();pend={files,t:setTimeout(settle,6500)};toast(msg,()=>{clearTimeout(pend&&pend.t);pend=null;undoFn()})}
@@ -823,7 +823,15 @@ async function initFB(){
 }
 const authMsg=e=>({'auth/invalid-credential':'이메일 또는 비밀번호가 맞지 않습니다.','auth/wrong-password':'이메일 또는 비밀번호가 맞지 않습니다.','auth/user-not-found':'가입되지 않은 이메일입니다. 회원가입을 눌러 주세요.','auth/invalid-email':'이메일 형식을 확인해 주세요.','auth/email-already-in-use':'이미 가입된 이메일입니다. 로그인을 눌러 주세요.','auth/weak-password':'비밀번호는 6자 이상이어야 합니다.','auth/missing-password':'비밀번호를 입력해 주세요.','auth/too-many-requests':'시도가 너무 많습니다. 잠시 후 다시 해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.','auth/operation-not-allowed':'Firebase에서 이 로그인 방법이 아직 꺼져 있습니다.','auth/unauthorized-domain':'Firebase 승인된 도메인에 이 사이트 주소가 없습니다.','auth/popup-blocked':'팝업이 막혔습니다. 다시 눌러 주세요.'}[e&&e.code]||'로그인하지 못했습니다. ('+((e&&e.code)||'알 수 없는 오류')+')');
 const lerr=m=>{$('lerr').textContent=m||''};
+function localOnly(){return localSnap.n.filter(n=>!byId(n.id))}
+function uploadLocal(){let k=0;
+ for(const f of localSnap.f)if(!fById(f.id)){folders.push(f);save('f',f)}
+ for(const n of localOnly()){notes.push(n);save('n',n);k++;
+  for(const f of n.files)tx('files','readonly',o=>o.get(f.id)).then(r=>{if(r&&r.blob)return cloudPutFile(f.id,r.blob,f.name,f.type)}).catch(e=>console.error(e))}
+ render();toast(k?`메모 ${k}개를 계정에 올렸습니다.`:'올릴 메모가 없습니다.')}
 $('acct').onclick=async()=>{if(!F)return;if(!fuser){lerr('');$('loginov').hidden=false;setTimeout(()=>$('lemail').focus(),30);return}
+ const lo=localOnly();
+ if(lo.length&&await ask({title:'이 기기의 메모 올리기',msg:`이 기기에 로그인 전부터 있던 메모 중 ${lo.length}개가 계정에 없습니다. 지금 계정에 올릴까요? (${lo.slice(0,3).map(nm).join(', ')}${lo.length>3?' 등':''})`,ok:'올리기'})){uploadLocal();return}
  if(await ask({title:'계정',msg:`${fuser.email||''} 계정으로 동기화 중입니다. 로그아웃하면 이 기기에는 로그인 전 메모만 보입니다.`,ok:'로그아웃',danger:true}))F.signOut(auth)};
 $('lclose').onclick=()=>{$('loginov').hidden=true};
 $('loginov').addEventListener('click',e=>{if(e.target.id==='loginov')$('loginov').hidden=true});
@@ -855,14 +863,14 @@ function goCloud(){
  const base='users/'+fuser.uid;
  const wrap=path=>({doc:id=>({set:d=>F.setDoc(F.doc(fdb,path+'/'+id),d),delete:()=>F.deleteDoc(F.doc(fdb,path+'/'+id))})});
  ncol=wrap(base+'/notes');fcol=wrap(base+'/folders');
- const localN=notes.slice(),localF=folders.slice();notes=[];folders=[];cur=null;load(null);
+ localSnap={n:notes.slice(),f:folders.slice()};const localN=localSnap.n,localF=localSnap.f;notes=[];folders=[];cur=null;load(null);
  const MK='memo.migrated.'+fuser.uid;let firstN=true,migrated=false;
  const busy=id=>dirty.has(id)||writing['n'+id]||writing['f'+id];
  footUI();render();
- F.onSnapshot(F.collection(fdb,base+'/folders'),snap=>{const seen=new Set();
+ F.onSnapshot(F.collection(fdb,base+'/folders'),{includeMetadataChanges:true},snap=>{const seen=new Set();
   for(const d of snap.docs){seen.add(d.id);const v=normF(d.id,d.data()||{}),ex=fById(d.id);if(ex){if(!busy(d.id))ex.name=v.name}else folders.push(v)}
   if(!snap.metadata.fromCache)folders=folders.filter(f=>seen.has(f.id)||busy(f.id));render()},err=>syncErr(err));
- F.onSnapshot(F.collection(fdb,base+'/notes'),snap=>{const seen=new Set();
+ F.onSnapshot(F.collection(fdb,base+'/notes'),{includeMetadataChanges:true},snap=>{const seen=new Set();
   for(const d of snap.docs){seen.add(d.id);const v=norm(d.id,d.data()||{}),ex=byId(d.id);
    if(ex){if(busy(d.id))continue;if(v.updated>ex.updated){Object.assign(ex,v);const a=document.activeElement;if(d.id===cur&&a!==ed&&a!==ttl)load(ex)}}
    else notes.push(v)}
@@ -872,7 +880,8 @@ function goCloud(){
    for(const f of localF)if(!fById(f.id)){folders.push(f);save('f',f)}
    for(const n of localN)if(!byId(n.id)){notes.push(n);save('n',n);k++;
     for(const f of n.files)tx('files','readonly',o=>o.get(f.id)).then(r=>{if(r&&r.blob)return cloudPutFile(f.id,r.blob,f.name,f.type)}).catch(e=>console.error(e))}
-   if(k)toast(`이 기기에 있던 메모 ${k}개를 계정에 올렸습니다.`)}}
+   if(k)toast(`이 기기에 있던 메모 ${k}개를 계정에 올렸습니다.`)}
+   else{const lo=localOnly();if(lo.length)toast(`이 기기에만 있는 메모 ${lo.length}개가 계정에 없습니다.`,()=>uploadLocal(),'올리기')}}
   if(firstN){firstN=false;openFirst();return}
   if(cur&&!byId(cur)){cur=null;load(null)}
   render()},err=>syncErr(err));
