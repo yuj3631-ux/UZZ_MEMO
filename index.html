@@ -1894,9 +1894,11 @@ function gOverlay(kind){const o=$('gov');if(!o)return;const best=lsGet('memo.jam
   <p>${GLV[Math.min(G.level-1,GLV.length-1)]}까지 버텼어요 · 최대 콤보 ${G.maxCombo}<br>🏆 최고 기록 ${Math.max(best,G.score)}점</p>
   <button class="b2 pri gbtn" data-gstart>↻ 다시 하기</button><button class="b2 gbtn" data-gshare>📤 점수 자랑하기</button></div>`}}
 function gSetup(){const cv=$('gcv');if(!cv)return;gParts();const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
- const sky=[];for(let i=0;i<9;i++){const bw=30+Math.random()*50;sky.push([i*w/8-10+Math.random()*10,bw,60+Math.random()*110])}
+ const PF=Math.max(w*2,700),PM=Math.max(w*1.6,560),PN=Math.max(w*1.4,500),sky={far:[],mid:[],props:[],PF,PM,PN};for(let x=0;x<PF;){const bw=34+Math.random()*46;sky.far.push([x,bw,80+Math.random()*120]);x+=bw+4+Math.random()*10}
+ for(let x=0;x<PM;){const bw=46+Math.random()*50;sky.mid.push([x,bw,46+Math.random()*80,Math.floor(Math.random()*3)]);x+=bw+20+Math.random()*50}
+ const kinds=['tree','lamp','cafe','tree','bench','lamp','bus','tree','shop'];for(let x=30,k=0;x<PN-40;k++){sky.props.push([x,kinds[k%kinds.length]]);x+=70+Math.random()*60}
  const clouds=Array.from({length:4},()=>[Math.random()*w,20+Math.random()*h*.3,.6+Math.random()*.7]);
- G={cv,g,w,h,gy:h-54,state:'ready',x:w/2,tx:w/2,px:w/2,face:1,items:[],parts:[],texts:[],score:0,lives:3,combo:0,maxCombo:0,t:0,level:1,spawnT:.6,shield:0,magnet:0,hurt:0,shake:0,happy:0,banner:0,keys:{},jy:0,jv:0,jumps:0,ground:[],gT:5,sky,clouds,last:performance.now(),clock:0};
+ G={cv,g,w,h,gy:h-54,state:'ready',x:w/2,tx:w/2,px:w/2,face:1,cam:0,items:[],parts:[],texts:[],score:0,lives:3,combo:0,maxCombo:0,t:0,level:1,spawnT:.6,shield:0,magnet:0,hurt:0,shake:0,happy:0,banner:0,keys:{},jy:0,jv:0,jumps:0,ground:[],gT:5,sky,clouds,last:performance.now(),clock:0};
  const pos=e=>{const r=cv.getBoundingClientRect();G.tx=Math.max(26,Math.min(w-26,e.clientX-r.left))};
  cv.addEventListener('pointerdown',e=>{if(G.state!=='play')return;cv.setPointerCapture(e.pointerId);pos(e)});
  cv.addEventListener('pointermove',e=>{if(G.state==='play'&&(e.buttons||e.pointerType!=='mouse'))pos(e)});
@@ -1931,14 +1933,14 @@ function gUpdate(dt){const S=G;S.clock+=dt;
  const px=S.x;S.x+=(S.tx-S.x)*Math.min(1,dt*13);const vx=(S.x-px)/Math.max(dt,1e-3);if(Math.abs(vx)>20)S.face=vx>0?1:-1;S.vx=vx;
  for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.life-=dt}S.parts=S.parts.filter(p=>p.life>0);
  for(const t of S.texts){t.y-=50*dt;t.life-=dt*1.2}S.texts=S.texts.filter(t=>t.life>0);
- for(const c of S.clouds){c[0]+=dt*12*c[2];if(c[0]>S.w+60)c[0]=-60}}
+ for(const c of S.clouds){c[0]+=dt*12*c[2]-(S.x-px)*.12;if(c[0]>S.w+60)c[0]=-60;if(c[0]<-60)c[0]=S.w+60}S.cam+=(S.x-px)*2.4+(S.state==='play'&&!S.paused?0:0);}
 const GSKY=[['#bfe3ff','#fef6ff'],['#9fd3ff','#e9f6ff'],['#ffd3a8','#fff0e0'],['#ffb08a','#ffd6e8'],['#7c6fd6','#f3a6c8'],['#2d2a6e','#6b4fa8'],['#141236','#3a2a6e']];
 function gDraw(){const S=G,g=S.g,w=S.w,h=S.h;g.save();if(S.shake>0)g.translate((Math.random()-.5)*10*S.shake/.35,(Math.random()-.5)*10*S.shake/.35);
  const c=GSKY[Math.min(S.level-1,GSKY.length-1)],bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,c[0]);bg.addColorStop(1,c[1]);g.fillStyle=bg;g.fillRect(-10,-10,w+20,h+20);
  const night=S.level>=5;if(night){g.fillStyle='#fff';for(let i=0;i<24;i++){g.globalAlpha=.4+.4*Math.sin(S.clock*2+i);g.fillRect((i*97)%w,(i*53)%(h*.45),2,2)}g.globalAlpha=1}
  g.fillStyle=night?'rgba(255,255,255,.15)':'rgba(255,255,255,.85)';for(const [x,y,s2] of S.clouds){g.beginPath();g.ellipse(x,y,34*s2,13*s2,0,0,7);g.ellipse(x+20*s2,y-8*s2,22*s2,14*s2,0,0,7);g.ellipse(x-18*s2,y-4*s2,18*s2,11*s2,0,0,7);g.fill()}
- for(const [x,bw,bh] of S.sky){g.fillStyle=night?'#241f4d':'rgba(120,110,180,.35)';g.fillRect(x,S.gy-bh,bw,bh);g.fillStyle=night?'#ffe08a':'rgba(255,255,255,.55)';for(let yy=S.gy-bh+10;yy<S.gy-10;yy+=16)for(let xx=x+6;xx<x+bw-8;xx+=12)if(((xx*7+yy*3)|0)%5!==0)g.fillRect(xx,yy,5,7)}
- g.fillStyle=night?'#3b3470':'#c9b8f5';g.fillRect(0,S.gy,w,h-S.gy);g.fillStyle=night?'#4d4590':'#b5a1ef';for(let x=-((S.clock*40)%40);x<w;x+=40)g.fillRect(x,S.gy+14,22,4);
+ gScene(g,S,night);
+ g.fillStyle=night?'#3b3470':'#c9b8f5';g.fillRect(0,S.gy,w,h-S.gy);g.fillStyle=night?'#4d4590':'#b5a1ef';for(let x=-(((S.cam%40)+40)%40);x<w;x+=40)g.fillRect(x,S.gy+14,22,4);g.fillStyle=night?'#2f295e':'#b9a6f0';g.fillRect(0,S.gy,w,3);
  g.textAlign='center';g.textBaseline='middle';
  for(const it of S.items){g.save();g.translate(it.x,it.y);g.rotate(it.rot);const d=GITEM[it.k];if(d[2]==='bad'){g.fillStyle='rgba(255,80,100,.18)';g.beginPath();g.arc(0,0,22,0,7);g.fill()}else if(d[2]==='pow'){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.arc(0,0,22+Math.sin(S.clock*8)*2,0,7);g.stroke()}g.font='30px sans-serif';g.fillStyle='#000';g.globalAlpha=1;g.fillText(d[0],0,2);g.restore()}
  for(const o of S.ground){if(o.warn>0){if(Math.floor(o.warn*8)%2){g.font='26px sans-serif';g.fillStyle='#000';g.fillText('⚠️',o.x<0?22:S.w-22,S.gy-24)}continue}g.fillStyle='rgba(40,20,90,.18)';g.beginPath();g.ellipse(o.x,S.gy+2,20,5,0,0,7);g.fill();g.save();g.translate(o.x,S.gy-18);g.rotate(o.rot);g.font='34px sans-serif';g.fillStyle='#000';g.fillText('📦',0,2);g.restore()}
@@ -1975,6 +1977,20 @@ Object.assign(GSVG,{f_normal:gFace(gEye+GM),
  f_hurt:gFace('<path d="M40 43.5l7 4l-7 4M80 43.5l-7 4l7 4" stroke="#231816" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 62q2-2.5 4 0q2 2.5 4 0" stroke="'+GL+'" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M95 30q5 7 0 10q-5-3 0-10Z" fill="#9ed8ff" stroke="#6bb8e8" stroke-width="1.2"/>')});
 let GPART=null;
 function gParts(){if(GPART)return GPART;GPART={};for(const [k,[svg,w,h]] of Object.entries(GSVG)){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w*5;c.height=h*5;c.getContext('2d').drawImage(im,0,0,c.width,c.height);GPART[k]=c};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}return GPART}
+function gScene(g,S,night){const w=S.w,gy=S.gy,K=S.sky,wrap=(v,P)=>((v%P)+P)%P;
+ // 먼 빌딩
+ let o=wrap(S.cam*.18,K.PF);for(const [bx,bw,bh] of K.far)for(const sh of [-K.PF,0,K.PF]){const x=bx-o+sh;if(x>w||x+bw<0)continue;g.fillStyle=night?'#241f4d':'rgba(140,130,200,.30)';g.fillRect(x,gy-bh,bw,bh);g.fillStyle=night?'rgba(255,224,138,.75)':'rgba(255,255,255,.45)';for(let yy=gy-bh+10;yy<gy-12;yy+=15)for(let xx=x+6;xx<x+bw-8;xx+=11)if((((bx+xx-x)*7+yy*3)|0)%5!==0)g.fillRect(xx,yy,4,6)}
+ // 가까운 빌딩
+ o=wrap(S.cam*.5,K.PM);for(const [bx,bw,bh,ty] of K.mid)for(const sh of [-K.PM,0,K.PM]){const x=bx-o+sh;if(x>w||x+bw<0)continue;const col=night?['#342c6b','#3b2f72','#2e2a66'][ty]:['#b7a6ec','#c3b3f2','#a998e2'][ty];g.fillStyle=col;g.fillRect(x,gy-bh,bw,bh);g.fillStyle=night?'#4a3f8a':'#d6cbf7';g.fillRect(x-3,gy-bh-4,bw+6,5);g.fillStyle=night?'#ffd76a':'#eef0ff';for(let yy=gy-bh+9;yy<gy-14;yy+=14)for(let xx=x+7;xx<x+bw-10;xx+=14)g.fillRect(xx,yy,7,8)}
+ // 거리 소품
+ o=wrap(S.cam,K.PN);for(const [bx,k] of K.props)for(const sh of [-K.PN,0,K.PN]){const x=bx-o+sh;if(x<-60||x>w+60)continue;gProp(g,k,x,gy,night)}}
+function gProp(g,k,x,gy,night){g.save();
+ if(k==='tree'){g.fillStyle='#9c6b4a';g.fillRect(x-3,gy-26,6,26);g.fillStyle=night?'#2f6b4f':'#7fd39a';for(const [dx,dy,r] of [[0,-40,16],[-11,-31,11],[11,-31,11]]){g.beginPath();g.arc(x+dx,gy+dy,r,0,7);g.fill()}g.fillStyle=night?'#3d7f5f':'#a3e4b5';g.beginPath();g.arc(x-5,gy-46,6,0,7);g.fill()}
+ else if(k==='lamp'){g.fillStyle=night?'#5b5390':'#8f86b8';g.fillRect(x-2,gy-62,4,62);g.fillRect(x-2,gy-62,14,3);g.fillStyle=night?'#ffe08a':'#fff6d8';g.beginPath();g.arc(x+12,gy-57,5,0,7);g.fill();if(night){const lg=g.createRadialGradient(x+12,gy-57,2,x+12,gy-57,40);lg.addColorStop(0,'rgba(255,224,138,.45)');lg.addColorStop(1,'rgba(255,224,138,0)');g.fillStyle=lg;g.beginPath();g.arc(x+12,gy-57,40,0,7);g.fill()}}
+ else if(k==='cafe'||k==='shop'){const bw=58,bh=44,c=k==='cafe'?['#ffb3c7','#fff']:['#8fd3ff','#fff'];g.fillStyle=night?'#4b3f7d':'#fff4f7';g.fillRect(x-bw/2,gy-bh,bw,bh);for(let i=0;i<6;i++){g.fillStyle=c[i%2];g.fillRect(x-bw/2-3+i*(bw+6)/6,gy-bh-8,(bw+6)/6,10)}g.fillStyle=night?'#ffd76a':'#d8ecff';g.fillRect(x-bw/2+6,gy-bh+12,22,18);g.fillStyle=night?'#2e2858':'#c9a98e';g.fillRect(x+6,gy-26,14,26);g.font='14px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText(k==='cafe'?'☕':'🏪',x+13,gy-bh-16)}
+ else if(k==='bench'){g.fillStyle='#c98a55';g.fillRect(x-18,gy-14,36,4);g.fillRect(x-18,gy-22,36,4);g.fillStyle='#7a6a9a';g.fillRect(x-15,gy-10,3,10);g.fillRect(x+12,gy-10,3,10)}
+ else if(k==='bus'){g.fillStyle=night?'#5b5390':'#8f86b8';g.fillRect(x-2,gy-50,4,50);g.fillStyle='#3fa9f5';g.beginPath();g.arc(x,gy-52,10,0,7);g.fill();g.fillStyle='#fff';g.font='800 9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BUS',x,gy-52)}
+ g.restore()}
 function gChar(g,S){const P=gParts(),x=S.x,jy=S.jy||0,y=S.gy-jy,t=S.clock,mv=Math.min(1,Math.abs(S.vx||0)/300),air=jy>0,run=mv>.1&&!air,hop=run?Math.abs(Math.sin(t*13))*5:0,breath=run||air?0:Math.sin(t*2.6)*.025,hurt=S.hurt>0,dead=S.state==='over';
  gShadow(g,x,S.gy,1/(1+jy/120));if(hurt&&Math.floor(t*14)%2===0&&!dead)return;
  if(!P.body||!P.ear){g.fillStyle='#fff';g.beginPath();g.arc(x,y-34,28,0,7);g.fill();return}
@@ -2054,7 +2070,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v48';$('ver').textContent=APPV;
+const APPV='v49';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
