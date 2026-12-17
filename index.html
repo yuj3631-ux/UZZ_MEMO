@@ -504,14 +504,17 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 .tcn{flex:1;text-align:start;display:flex;flex-direction:column;gap:2px}.tcn b{font-size:15px}.tcn small{font-size:12.5px;color:var(--sub)}
 .tgo{font-style:normal;font-size:22px;color:var(--faint)}.tdone{font-style:normal;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#9c7cf4;color:#fff;font-size:13px;font-weight:900}
 .tback{display:block;margin:0 0 6px;border:0;background:none;color:var(--sub);font-size:13px;font-weight:650;padding:4px 0}
-.tfan{--st:1.8deg;position:relative;height:200px;margin:6px auto 0;max-width:460px}
-.tfc{position:absolute;left:calc(50% - 32px);bottom:40px;width:64px;height:104px;padding:0;border-radius:10px;border:2px solid #e8d9ff;background:radial-gradient(circle at 50% 50%,#ffffff22 0 16%,transparent 17%),repeating-linear-gradient(45deg,#ffffff14 0 5px,transparent 5px 10px),linear-gradient(160deg,#5b3fd1,#2a1b6e);color:#f6e9ff;font-size:16px;box-shadow:0 4px 10px rgba(40,20,100,.25);transform-origin:50% 600%;transform:rotate(calc(var(--k)*var(--st)));transition:transform .25s ease,opacity .3s;z-index:var(--i)}
-.tfc:hover:not(:disabled),.tfc:focus-visible{transform:rotate(calc(var(--k)*var(--st))) translateY(-18px)}
-.tfan.pick .tfc:not(.on){opacity:.15}
-.tfan.pick .tfc.on{transform:rotate(0deg) translateY(-40px) scale(1.25);z-index:99}
+.tgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 6px}
+.tfc{position:relative;aspect-ratio:5/8;width:calc((100% - 70px)/8);flex:none;padding:0;border-radius:10px;border:2px solid #e8d9ff;background:radial-gradient(circle at 50% 50%,#ffffff22 0 16%,transparent 17%),repeating-linear-gradient(45deg,#ffffff14 0 5px,transparent 5px 10px),linear-gradient(160deg,#5b3fd1,#2a1b6e);color:#f6e9ff;font-size:15px;box-shadow:0 4px 10px rgba(40,20,100,.22);opacity:0;animation:tdeal .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*40ms);transition:transform .2s,box-shadow .2s,opacity .3s;touch-action:manipulation}
+.tfc:hover:not(:disabled),.tfc:focus-visible{transform:translateY(-4px);box-shadow:0 10px 20px rgba(91,63,209,.35)}
+.tfc:active:not(:disabled){transform:scale(.96)}
+.tgrid.pick .tfc:not(.on){opacity:.18!important}
+.tgrid.pick .tfc.on{background:linear-gradient(170deg,#fffaf0,#fbecd2);border-color:#d9b56c;transform:scale(1.12);box-shadow:0 0 0 4px #9c7cf455,0 12px 24px rgba(91,63,209,.35);z-index:2}
+.tfi{font-size:26px}
+@keyframes tdeal{from{opacity:0;transform:translateY(14px) rotate(-6deg) scale(.9)}to{opacity:1;transform:none}}
+@media(max-width:640px){.tgrid{gap:8px}.tfc{width:calc((100% - 40px)/6)}}
 .tbig{display:flex;justify-content:center;perspective:900px;margin:6px 0 16px}
 .tbig .tcard{width:120px;height:194px}
-@media(max-width:640px){.tfan{height:170px;--st:1.5deg}.tfc{width:52px;height:86px;bottom:34px;left:calc(50% - 26px);font-size:13px}}
 .thd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}.ten{font-size:12px;color:var(--faint);font-weight:700}
 .tscore{text-align:end;flex:none}.tscore small{display:block;font-size:11px;color:var(--sub);font-weight:650}.tscore strong{font-size:26px;font-weight:900;background:linear-gradient(120deg,#ff6fa5,#9c7cf4);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}.tscore strong i{font-style:normal;font-size:13px}
 .tscore span{display:block;color:#f5a700;font-size:13px;letter-spacing:1px}.tscore u{text-decoration:none;color:#e3e3ea}
@@ -1459,7 +1462,7 @@ function jamTarot(){const st=tarotState();
    <div class="tsec"><h5>🍀 행운 포인트</h5><div class="tluck"><span><small>행운의 색</small>${esc(lc)}</span><span><small>행운의 숫자</small>${ln}</span><span><small>좋은 시간</small>${lt}</span><span><small>행운 아이템</small>${esc(li)}</span></div></div>
    <div class="tadv">💌 <b>카드가 전하는 말</b><br>${esc(rv?L[4]:L[3])}</div></div></div>`}
  const R=jamRng('tarot|'+st.d+'|'+jamCat),deck=TAROT.map((t,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),n=deck.length;
- return `<div class="jtar">${back}<h4>${cat[2]} ${cat[1]}</h4><p>마음속으로 ${cat[3]}에 대해 떠올리고<br>끌리는 카드 한 장을 골라 주세요.</p><div class="tfan">${deck.map((ci,k)=>`<button class="tfc" style="--k:${(k-(n-1)/2).toFixed(1)};--i:${k}" data-ci="${ci}" data-rv="${R()<.3?1:0}" aria-label="${k+1}번째 카드"><span>✦</span></button>`).join('')}</div></div>`}
+ return `<div class="jtar">${back}<h4>${cat[2]} ${cat[1]}</h4><p>마음속으로 ${cat[3]}에 대해 떠올리고<br>22장 중 끌리는 카드 한 장을 톡 눌러 주세요.</p><div class="tgrid">${deck.map((ci,k)=>`<button class="tfc" style="--i:${k}" data-ci="${ci}" data-rv="${R()<.3?1:0}" aria-label="${k+1}번째 카드"><span>✦</span></button>`).join('')}</div></div>`}
 function papagoURL(order){const t=ohaData.ranks.map(x=>`${x.rank}위 ${ZOD[x.sign][0]}: ${x.msg.join(' ')} (ラッキーアイテム: ${x.item})`).join('\n');return 'https://papago.naver.com/?sk=ja&tk=ko&st='+encodeURIComponent(t)}
 function renderJam(){loadOha();const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
  for(const b of document.querySelectorAll('[data-jt]'))b.setAttribute('aria-selected',b.dataset.jt===jamTab);
@@ -1471,7 +1474,7 @@ $('jamov').addEventListener('click',e=>{if(e.target===$('jamov')){$('jamov').hid
  const tc=e.target.closest('[data-tcat]');if(tc){jamCat=tc.dataset.tcat;renderJam();$('jbody').scrollTop=0;return}
  if(e.target.closest('[data-tback]')){jamCat=null;renderJam();return}
  const c=e.target.closest('.tfc');if(c&&!c.disabled&&jamCat){const st=tarotState();st.r[jamCat]={ci:+c.dataset.ci,rv:c.dataset.rv==='1'};lsSet('memo.jam.tarot2',st);
-  for(const b of $('jbody').querySelectorAll('.tfc'))b.disabled=true;c.classList.add('on');c.parentElement.classList.add('pick');
+  for(const b of $('jbody').querySelectorAll('.tfc'))b.disabled=true;c.classList.add('on');c.parentElement.classList.add('pick');c.innerHTML=`<span class="tfi">${TAROT[+c.dataset.ci][2]}</span>`;
   setTimeout(()=>{renderJam();const tc2=$('jbody').querySelector('.tbig .tcard');if(tc2){tc2.classList.remove('flip');requestAnimationFrame(()=>requestAnimationFrame(()=>tc2.classList.add('flip')))}},650)}});
 $('jamov').addEventListener('change',e=>{if(e.target.id==='jsign'){lsSet('memo.jam.sign',+e.target.value);renderJam()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('jamov').hidden)$('jamov').hidden=true});
@@ -1508,7 +1511,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v33';$('ver').textContent=APPV;
+const APPV='v34';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
