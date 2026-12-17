@@ -424,6 +424,30 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 }
 .ver{font-size:11px;color:var(--faint);flex:none}
 .brand{letter-spacing:.04em;font-size:16px}
+
+/* holidays + diary */
+.hn{font-size:11px;font-weight:650;color:#ef4444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bn .hn{flex:0 1 auto;padding-left:5px}.bn .dm{padding-left:4px}.bn{justify-content:flex-start;position:relative}.bn .badd{position:absolute;right:0;top:1px}.bn .hn{letter-spacing:-.2px}
+.bn .dm,.md .dm{font-size:14px;line-height:1}
+.md .hn,.md .dm{display:none}
+.dl{margin:2px 0 0;font-size:12px;color:var(--sub);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.diary{margin:2px 12px 8px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--field);box-shadow:var(--shadow)}
+.dhd{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.dhd b{font-size:14px;font-weight:750}.dhd span{font-size:12px;color:var(--sub)}
+.moods{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:8px}
+.moods button{width:30px;height:30px;border:0;border-radius:9px;background:none;font-size:18px;line-height:1;padding:0;filter:grayscale(.6);opacity:.7;transition:all .15s}
+.moods button:hover{opacity:1;filter:none;background:var(--hover)}
+.moods button[aria-pressed=true]{opacity:1;filter:none;background:var(--sel);transform:scale(1.08)}
+.drow{display:flex;gap:6px}
+.drow input{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:15px}
+.drow input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.dsave{height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--grad);color:#fff;font-weight:700;font-size:14px}
+.dsave:disabled{background:var(--hover);color:var(--faint)}
+@media(max-width:640px){
+ .md .hn{display:block;font-size:9.5px;text-align:center;line-height:12px;margin-top:-1px}
+ .md .dm{display:block;position:absolute;top:3px;right:3px;font-size:11px}
+ .md{position:relative}
+ .calmode .diary{flex:none;margin:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -446,6 +470,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
   <div class="chips" id="chips"></div>
   <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="q" type="search" placeholder="검색" aria-label="메모 검색"><span class="kbd">Ctrl K</span></div>
   <div class="mcal" id="mcal" hidden></div>
+  <div class="diary" id="diary" hidden><div class="dhd"><b>한 줄 일기</b><span id="ddate"></span></div><div class="moods" id="moods"></div><div class="drow"><input id="dline" maxlength="120" placeholder="오늘 하루를 한 줄로 남겨 보세요" autocomplete="off"><button class="dsave" id="dsave">저장</button></div></div>
   <ul class="list" id="list"></ul>
   <div class="foot" id="footw"><span class="dot" id="dot"></span><span id="foot">불러오는 중…</span><span class="ver" id="ver"></span><button class="inst" id="inst" hidden>앱 설치</button><button class="acct" id="acct">로그인</button><button class="ib mbk" id="mbk" title="백업" aria-label="백업"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
   <div class="selbar" id="selbar" hidden><label><input type="checkbox" id="selall">전체 선택</label><span id="selc">0개 선택됨</span><button class="b2 dng" id="seldel" disabled>삭제</button></div>
@@ -559,7 +584,7 @@ const fmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateStr
 const grp=t=>{const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),d=new Date(t),D=864e5;
  if(t>=s)return'오늘';if(t>=s-D)return'어제';if(t>=s-6*D)return'지난 7일';return d.getFullYear()===n.getFullYear()?(d.getMonth()+1)+'월':d.getFullYear()+'년'};
 const normF=(id,v)=>({id:String(id),name:String(v.name||'폴더'),created:+v.created||Date.now()});
-const norm=(id,v)=>({id:String(id),title:String(v.title??''),html:String(v.html??''),text:String(v.text??''),folder:String(v.folder??''),parent:String(v.parent??''),date:/^\d{4}-\d\d-\d\d$/.test(v.date||'')?v.date:'',color:COLS.some(c=>c[0]===v.color)?v.color:'',
+const norm=(id,v)=>({id:String(id),title:String(v.title??''),html:String(v.html??''),text:String(v.text??''),folder:String(v.folder??''),parent:String(v.parent??''),date:/^\d{4}-\d\d-\d\d$/.test(v.date||'')?v.date:'',color:COLS.some(c=>c[0]===v.color)?v.color:'',kind:v.kind==='diary'?'diary':'',mood:String(v.mood||'').slice(0,8),
  files:Array.isArray(v.files)?v.files.filter(f=>f&&f.id).map(f=>({id:String(f.id),name:String(f.name||'파일'),type:String(f.type||''),size:+f.size||0})):[],
  created:+v.created||Date.now(),updated:+v.updated||Date.now()});
 const fromV1=o=>{const L=String(o.text||'').split('\n'),i=L.findIndex(l=>l.trim()),rest=i<0?[]:L.slice(i+1);
@@ -577,7 +602,7 @@ function frag(h){
  return t.content;
 }
 function syncLinks(){for(const a of ed.querySelectorAll('a.pg')){const p=byId(a.dataset.page);const want=p?nm(p):'삭제된 페이지';if(a.textContent!==want)a.textContent=want;a.classList.toggle('gone',!p)}}
-const pick=n=>({title:n.title,html:n.html,text:n.text,folder:n.folder,parent:n.parent,date:n.date||'',color:n.color||'',files:n.files.filter(f=>!f.up).map(({id,name,type,size})=>({id,name,type,size})),created:n.created,updated:n.updated});
+const pick=n=>({title:n.title,html:n.html,text:n.text,folder:n.folder,parent:n.parent,date:n.date||'',color:n.color||'',kind:n.kind||'',mood:n.mood||'',files:n.files.filter(f=>!f.up).map(({id,name,type,size})=>({id,name,type,size})),created:n.created,updated:n.updated});
 const saveLocal=()=>{lsSet(K.n2,notes.map(n=>({id:n.id,...pick(n)})));lsSet(K.f2,folders)};
 
 function save(kind,o){
@@ -627,10 +652,10 @@ function render(){
  renderFolders();if(tab==='cal')board=false;renderTabs();
  const term=tab==='cal'?'':q.value.trim().toLowerCase();let h='';
  if(term){
-  const hits=notes.filter(n=>(curF==='all'||folderOf(n)===curF)&&(n.title+' '+n.text+' '+n.files.map(f=>f.name).join(' ')).toLowerCase().includes(term)).sort((a,b)=>b.updated-a.updated);shownIds=hits.map(n=>n.id);
+  const hits=notes.filter(n=>n.kind!=='diary'&&(curF==='all'||folderOf(n)===curF)&&(n.title+' '+n.text+' '+n.files.map(f=>f.name).join(' ')).toLowerCase().includes(term)).sort((a,b)=>b.updated-a.updated);shownIds=hits.map(n=>n.id);
   h=hits.map(n=>{const c=chain(n);return`<li class="tr">${ck(n)}<span class="tw"></span><button class="nb" data-id="${esc(n.id)}" aria-current="${n.id===cur}"${pr(n)}><span class="t">${esc(nm(n))}</span><span class="s"><b>${esc(fmt(n.updated))}</b><i>${esc(c.length>1?c.slice(0,-1).map(nm).join(' / '):n.text.replace(/\s+/g,' ').trim()||'내용 없음')}</i></span></button></li>`}).join('');
  }else{
-  let last='';if(tab==='cal'){const rs=notes.filter(n=>isRoot(n)&&n.date===calDay).sort((a,b)=>a.created-b.created);shownIds=rs.map(n=>n.id);
+  let last='';if(tab==='cal'){const rs=notes.filter(n=>isRoot(n)&&n.date===calDay&&n.kind!=='diary').sort((a,b)=>a.created-b.created);shownIds=rs.map(n=>n.id);
    h=`<li class="grp dayh">${esc(dayLabel(calDay))}</li>`+rs.map(n=>row(n,0)).join('')+`<li><button class="dadd" data-act="dadd">${IC.add}<span>이 날 일정 추가</span></button></li><li><button class="dadd imp" data-act="ics">${IC.cal}<span>다른 캘린더에서 가져오기 (.ics / .csv)</span></button></li>`}
   else{const rs=notes.filter(n=>isRoot(n)&&!n.date&&(curF==='all'||n.folder===curF)).sort((a,b)=>b.updated-a.updated);shownIds=rs.map(n=>n.id);
   for(const n of rs){
@@ -874,24 +899,26 @@ $('board').addEventListener('click',e=>{const c=e.target.closest('[data-id],[dat
 let keepBig=false;
 const WD=['일','월','화','수','목','금','토'];
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const dayLabel=s=>{const d=pd(s);return `${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`+(s===ds(new Date())?' · 오늘':'')};
+const HOL={"2020-01-01":"신정","2020-01-24":"설날 전날","2020-01-25":"설날","2020-01-26":"설날 다음날","2020-01-27":"설날 대체공휴일","2020-03-01":"삼일절","2020-04-15":"국회의원 선거일","2020-04-30":"부처님오신날","2020-05-05":"어린이날","2020-06-06":"현충일","2020-08-15":"광복절","2020-08-17":"임시공휴일","2020-09-30":"추석 전날","2020-10-01":"추석","2020-10-02":"추석 다음날","2020-10-03":"개천절","2020-10-09":"한글날","2020-12-25":"크리스마스","2021-01-01":"신정","2021-02-11":"설날 전날","2021-02-12":"설날","2021-02-13":"설날 다음날","2021-03-01":"삼일절","2021-05-05":"어린이날","2021-05-19":"부처님오신날","2021-06-06":"현충일","2021-08-15":"광복절","2021-08-16":"광복절 대체공휴일","2021-09-20":"추석 전날","2021-09-21":"추석","2021-09-22":"추석 다음날","2021-10-03":"개천절","2021-10-04":"개천절 대체공휴일","2021-10-09":"한글날","2021-10-11":"한글날 대체공휴일","2021-12-25":"크리스마스","2022-01-01":"신정","2022-01-31":"설날 전날","2022-02-01":"설날","2022-02-02":"설날 다음날","2022-03-01":"삼일절","2022-03-09":"대통령 선거일","2022-05-05":"어린이날","2022-05-08":"부처님오신날","2022-06-01":"지방선거일","2022-06-06":"현충일","2022-08-15":"광복절","2022-09-09":"추석 전날","2022-09-10":"추석","2022-09-11":"추석 다음날","2022-09-12":"추석 대체공휴일","2022-10-03":"개천절","2022-10-09":"한글날","2022-10-10":"한글날 대체공휴일","2022-12-25":"크리스마스","2023-01-01":"신정","2023-01-21":"설날 전날","2023-01-22":"설날","2023-01-23":"설날 다음날","2023-01-24":"설날 대체공휴일","2023-03-01":"삼일절","2023-05-05":"어린이날","2023-05-27":"부처님오신날","2023-05-29":"부처님오신날 대체공휴일","2023-06-06":"현충일","2023-08-15":"광복절","2023-09-28":"추석 전날","2023-09-29":"추석","2023-09-30":"추석 다음날","2023-10-02":"임시공휴일","2023-10-03":"개천절","2023-10-09":"한글날","2023-12-25":"크리스마스","2024-01-01":"신정","2024-02-09":"설날 전날","2024-02-10":"설날","2024-02-11":"설날 다음날","2024-02-12":"설날 대체공휴일","2024-03-01":"삼일절","2024-04-10":"국회의원 선거일","2024-05-05":"어린이날","2024-05-06":"어린이날 대체공휴일","2024-05-15":"부처님오신날","2024-06-06":"현충일","2024-08-15":"광복절","2024-09-16":"추석 전날","2024-09-17":"추석","2024-09-18":"추석 다음날","2024-10-01":"국군의 날","2024-10-03":"개천절","2024-10-09":"한글날","2024-12-25":"크리스마스","2025-01-01":"신정","2025-01-27":"임시공휴일","2025-01-28":"설날 전날","2025-01-29":"설날","2025-01-30":"설날 다음날","2025-03-01":"삼일절","2025-03-03":"삼일절 대체공휴일","2025-05-05":"부처님오신날; 어린이날","2025-05-06":"부처님오신날 대체공휴일; 어린이날 대체공휴일","2025-06-03":"대통령 선거일","2025-06-06":"현충일","2025-08-15":"광복절","2025-10-03":"개천절","2025-10-05":"추석 전날","2025-10-06":"추석","2025-10-07":"추석 다음날","2025-10-08":"추석 대체공휴일","2025-10-09":"한글날","2025-12-25":"크리스마스","2026-01-01":"신정","2026-02-16":"설날 전날","2026-02-17":"설날","2026-02-18":"설날 다음날","2026-03-01":"삼일절","2026-03-02":"삼일절 대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"부처님오신날 대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"광복절 대체공휴일","2026-09-24":"추석 전날","2026-09-25":"추석","2026-09-26":"추석 다음날","2026-10-03":"개천절","2026-10-05":"개천절 대체공휴일","2026-10-09":"한글날","2026-12-25":"크리스마스","2027-01-01":"신정","2027-02-06":"설날 전날","2027-02-07":"설날","2027-02-08":"설날 다음날","2027-02-09":"설날 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 전날","2027-09-15":"추석","2027-09-16":"추석 다음날","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"크리스마스","2027-12-27":"기독탄신일 대체공휴일","2028-01-01":"신정","2028-01-26":"설날 전날","2028-01-27":"설날","2028-01-28":"설날 다음날","2028-03-01":"삼일절","2028-04-12":"국회의원 선거일","2028-05-01":"노동절","2028-05-02":"부처님오신날","2028-05-05":"어린이날","2028-06-06":"현충일","2028-07-17":"제헌절","2028-08-15":"광복절","2028-10-02":"추석 전날","2028-10-03":"개천절; 추석","2028-10-04":"추석 다음날","2028-10-05":"추석 대체공휴일","2028-10-09":"한글날","2028-12-25":"크리스마스","2029-01-01":"신정","2029-02-12":"설날 전날","2029-02-13":"설날","2029-02-14":"설날 다음날","2029-03-01":"삼일절","2029-05-01":"노동절","2029-05-05":"어린이날","2029-05-07":"어린이날 대체공휴일","2029-05-20":"부처님오신날","2029-05-21":"부처님오신날 대체공휴일","2029-06-06":"현충일","2029-07-17":"제헌절","2029-08-15":"광복절","2029-09-21":"추석 전날","2029-09-22":"추석","2029-09-23":"추석 다음날","2029-09-24":"추석 대체공휴일","2029-10-03":"개천절","2029-10-09":"한글날","2029-12-25":"크리스마스","2030-01-01":"신정","2030-02-02":"설날 전날","2030-02-03":"설날","2030-02-04":"설날 다음날","2030-02-05":"설날 대체공휴일","2030-03-01":"삼일절","2030-03-27":"대통령 선거일","2030-05-01":"노동절","2030-05-05":"어린이날","2030-05-06":"어린이날 대체공휴일","2030-05-09":"부처님오신날","2030-06-06":"현충일","2030-06-12":"지방선거일","2030-07-17":"제헌절","2030-08-15":"광복절","2030-09-11":"추석 전날","2030-09-12":"추석","2030-09-13":"추석 다음날","2030-10-03":"개천절","2030-10-09":"한글날","2030-12-25":"크리스마스","2031-01-01":"신정","2031-01-22":"설날 전날","2031-01-23":"설날","2031-01-24":"설날 다음날","2031-03-01":"삼일절","2031-03-03":"삼일절 대체공휴일","2031-05-01":"노동절","2031-05-05":"어린이날","2031-05-28":"부처님오신날","2031-06-06":"현충일","2031-07-17":"제헌절","2031-08-15":"광복절","2031-09-30":"추석 전날","2031-10-01":"추석","2031-10-02":"추석 다음날","2031-10-03":"개천절","2031-10-09":"한글날","2031-12-25":"크리스마스","2032-01-01":"신정","2032-02-10":"설날 전날","2032-02-11":"설날","2032-02-12":"설날 다음날","2032-03-01":"삼일절","2032-04-14":"국회의원 선거일","2032-05-01":"노동절","2032-05-03":"노동절 대체공휴일","2032-05-05":"어린이날","2032-05-16":"부처님오신날","2032-05-17":"부처님오신날 대체공휴일","2032-06-06":"현충일","2032-07-17":"제헌절","2032-07-19":"제헌절 대체공휴일","2032-08-15":"광복절","2032-08-16":"광복절 대체공휴일","2032-09-18":"추석 전날","2032-09-19":"추석","2032-09-20":"추석 다음날","2032-09-21":"추석 대체공휴일","2032-10-03":"개천절","2032-10-04":"개천절 대체공휴일","2032-10-09":"한글날","2032-10-11":"한글날 대체공휴일","2032-12-25":"크리스마스","2032-12-27":"기독탄신일 대체공휴일","2033-01-01":"신정","2033-01-30":"설날 전날","2033-01-31":"설날","2033-02-01":"설날 다음날","2033-02-02":"설날 대체공휴일","2033-03-01":"삼일절","2033-05-01":"노동절","2033-05-02":"노동절 대체공휴일","2033-05-05":"어린이날","2033-05-06":"부처님오신날","2033-06-06":"현충일","2033-07-17":"제헌절","2033-07-18":"제헌절 대체공휴일","2033-08-15":"광복절","2033-09-07":"추석 전날","2033-09-08":"추석","2033-09-09":"추석 다음날","2033-10-03":"개천절","2033-10-09":"한글날","2033-10-10":"한글날 대체공휴일","2033-12-25":"크리스마스","2033-12-26":"기독탄신일 대체공휴일","2034-01-01":"신정","2034-02-18":"설날 전날","2034-02-19":"설날","2034-02-20":"설날 다음날","2034-02-21":"설날 대체공휴일","2034-03-01":"삼일절","2034-05-01":"노동절","2034-05-05":"어린이날","2034-05-25":"부처님오신날","2034-05-31":"지방선거일","2034-06-06":"현충일","2034-07-17":"제헌절","2034-08-15":"광복절","2034-09-26":"추석 전날","2034-09-27":"추석","2034-09-28":"추석 다음날","2034-10-03":"개천절","2034-10-09":"한글날","2034-12-25":"크리스마스","2035-01-01":"신정","2035-02-07":"설날 전날","2035-02-08":"설날","2035-02-09":"설날 다음날","2035-03-01":"삼일절","2035-03-28":"대통령 선거일","2035-05-01":"노동절","2035-05-05":"어린이날","2035-05-07":"어린이날 대체공휴일","2035-05-15":"부처님오신날","2035-06-06":"현충일","2035-07-17":"제헌절","2035-08-15":"광복절","2035-09-15":"추석 전날","2035-09-16":"추석","2035-09-17":"추석 다음날","2035-09-18":"추석 대체공휴일","2035-10-03":"개천절","2035-10-09":"한글날","2035-12-25":"크리스마스"};
+const dayLabel=s=>{const d=pd(s);return `${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`+(HOL[s]?' · '+HOL[s]:'')+(s===ds(new Date())?' · 오늘':'')};
+const diaryOf=k=>byId('diary-'+k);
 const shortDay=s=>{const d=pd(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
 function renderTabs(){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',b.dataset.tab===tab);
  const c=tab==='cal';app.classList.toggle('calmode',c);$('mcal').hidden=!c;$('boardb').hidden=c;$('selb').hidden=c||selMode;if(c){$('fren').hidden=$('fdel').hidden=true}
  $('new').title=c?'이 날 일정 추가':'새 메모 (Alt+N)';$('new').setAttribute('aria-label',c?'일정 추가':'새 메모');
- if(c)renderMini()}
+ if(c){renderMini();renderDiary()}$('diary').hidden=!c}
 function monthCells(){const y=calM.getFullYear(),m=calM.getMonth(),start=new Date(y,m,1-new Date(y,m,1).getDay()),out=[];
  const last=new Date(y,m+1,0),rows=Math.ceil((new Date(y,m,1).getDay()+last.getDate())/7);
  for(let i=0;i<rows*7;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);out.push(d)}return out}
-function byDay(){const m={};for(const n of notes)if(n.date&&isRoot(n))(m[n.date]=m[n.date]||[]).push(n);for(const k in m)m[k].sort((a,b)=>a.created-b.created);return m}
+function byDay(){const m={};for(const n of notes)if(n.date&&isRoot(n)&&n.kind!=='diary')(m[n.date]=m[n.date]||[]).push(n);for(const k in m)m[k].sort((a,b)=>a.created-b.created);return m}
 function calHead(){return `<div class="mh"><button class="mnav" data-cm="-1" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><b>${calM.getFullYear()}년 ${calM.getMonth()+1}월</b><button class="mnav" data-cm="1" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="mtoday" data-cm="0">오늘</button></div>`}
 function renderMini(){const M=byDay(),today=ds(new Date()),mo=calM.getMonth();
  $('mcal').innerHTML=calHead()+`<div class="mg">${WD.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}`+
-  monthCells().map(d=>{const k=ds(d),n=(M[k]||[]).length;return `<button data-day="${k}" class="md${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}" aria-label="${esc(dayLabel(k))}${n?`, 일정 ${n}개`:''}"><i>${d.getDate()}</i>${n?`<em>${(M[k]||[]).slice(0,3).map(x=>`<s style="background:${colOf(x)}"></s>`).join('')}</em><span class="mb">${(M[k]||[]).slice(0,3).map(x=>`<b style="background:${colOf(x)};color:${inkOf(x)}">${esc(nm(x))}</b>`).join('')}${n>3?`<u>+${n-3}</u>`:''}</span>`:''}</button>`}).join('')+'</div>'}
+  monthCells().map(d=>{const k=ds(d),n=(M[k]||[]).length;return `<button data-day="${k}" class="md${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0||HOL[k]?' sun':d.getDay()===6?' sat':''}" aria-label="${esc(dayLabel(k))}${n?`, 일정 ${n}개`:''}"><i>${d.getDate()}</i>${diaryOf(k)&&diaryOf(k).mood?`<span class="dm">${esc(diaryOf(k).mood)}</span>`:''}${HOL[k]?`<span class="hn">${esc(HOL[k])}</span>`:''}${n?`<em>${(M[k]||[]).slice(0,3).map(x=>`<s style="background:${colOf(x)}"></s>`).join('')}</em><span class="mb">${(M[k]||[]).slice(0,3).map(x=>`<b style="background:${colOf(x)};color:${inkOf(x)}">${esc(nm(x))}</b>`).join('')}${n>3?`<u>+${n-3}</u>`:''}</span>`:''}</button>`}).join('')+'</div>'}
 function renderBig(){const M=byDay(),today=ds(new Date()),mo=calM.getMonth(),cells=monthCells();
  $('calw').innerHTML=`<div class="bigh">${calHead()}</div><div class="bg" style="grid-template-rows:auto repeat(${cells.length/7},minmax(96px,1fr))">${WD.map((w,i)=>`<span class="wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('')}`+
-  cells.map(d=>{const k=ds(d),L=M[k]||[];return `<div class="bc${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}" data-day="${k}"><div class="bn"><i>${d.getDate()}</i><button class="badd" data-addday="${k}" aria-label="${esc(dayLabel(k))} 일정 추가" title="일정 추가">+</button></div>`+
-   L.slice(0,3).map(n=>`<button class="ce" style="--c:${colOf(n)};--ci:${inkOf(n)}" data-id="${esc(n.id)}">${dirty.has(n.id)?'<i class="unsv"></i>':''}${esc(nm(n))}</button>`).join('')+(L.length>3?`<span class="more">+${L.length-3}개 더</span>`:'')+'</div>'}).join('')+'</div>'}
+  cells.map(d=>{const k=ds(d),L=M[k]||[];return `<div class="bc${d.getMonth()!==mo?' out':''}${k===today?' today':''}${k===calDay?' sel':''}${d.getDay()===0||HOL[k]?' sun':d.getDay()===6?' sat':''}" data-day="${k}"><div class="bn"><i>${d.getDate()}</i>${HOL[k]?`<span class="hn">${esc(HOL[k])}</span>`:''}${diaryOf(k)&&diaryOf(k).mood?`<span class="dm">${esc(diaryOf(k).mood)}</span>`:''}<button class="badd" data-addday="${k}" aria-label="${esc(dayLabel(k))} 일정 추가" title="일정 추가">+</button></div>`+
+   L.slice(0,3).map(n=>`<button class="ce" style="--c:${colOf(n)};--ci:${inkOf(n)}" data-id="${esc(n.id)}">${dirty.has(n.id)?'<i class="unsv"></i>':''}${esc(nm(n))}</button>`).join('')+(L.length>3?`<span class="more">+${L.length-3}개 더</span>`:'')+(diaryOf(k)&&diaryOf(k).title?`<p class="dl">${esc(diaryOf(k).title)}</p>`:'')+'</div>'}).join('')+'</div>'}
 function goCal(day){setTab('cal');if(day){calDay=day;const d=pd(day);calM=new Date(d.getFullYear(),d.getMonth(),1)}cur=null;load(null);closeSlash();if(wide())app.classList.remove('editing');else app.classList.remove('editing');render()}
 function calNav(e){const c=e.target.closest('[data-cm]');if(!c)return false;const v=+c.dataset.cm;
  if(v===0){const t=new Date();calM=new Date(t.getFullYear(),t.getMonth(),1);calDay=ds(t)}else calM=new Date(calM.getFullYear(),calM.getMonth()+v,1);render();return true}
@@ -944,7 +971,7 @@ window.addEventListener('beforeunload',e=>{if(bulkBusy){e.preventDefault();e.ret
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
 const hm=d=>d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
 const RR={DAILY:'매일',WEEKLY:'매주',MONTHLY:'매월',YEARLY:'매년'};
-$('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let add=0,skip=0,bad=0,recol=0,hasCol=0;const made=[];const exist={},used=new Set();for(const n of notes)if(n.date&&isRoot(n)){const k=n.date+'|'+n.title;(exist[k]=exist[k]||[]).push(n)}const changed=[];
+$('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let add=0,skip=0,bad=0,recol=0,hasCol=0;const made=[];const exist={},used=new Set();for(const n of notes)if(n.date&&isRoot(n)&&n.kind!=='diary'){const k=n.date+'|'+n.title;(exist[k]=exist[k]||[]).push(n)}const changed=[];
  try{for(const f of fs){const txt=(await f.text()).replace(/^\uFEFF/,'');const evs=/BEGIN:VCALENDAR/i.test(txt)?parseICS(txt):parseCSV(txt);if(!evs){bad++;continue}for(const ev of evs){const day=ds(ev.start.d),id='ics-'+hashStr((ev.uid||ev.title||'')+'|'+day+'|'+ev.start.d.getTime());
    if(ev.color)hasCol++;let same=byId(id);if(!same||used.has(same.id)){same=(exist[day+'|'+(ev.title||'제목 없는 일정')]||[]).find(x=>!used.has(x.id))||null}
    if(same){used.add(same.id);if(ev.color&&same.color!==ev.color){same.color=ev.color;changed.push(same);recol++}else skip++;continue}
@@ -964,6 +991,23 @@ $('icsf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!
  if(bad&&!add&&!skip){toast('캘린더 파일이 아닙니다. .ics 또는 일정 .csv 파일을 골라 주세요.');return}
  if(!add&&!recol&&skip&&!hasCol){toast('이미 들어 있는 일정입니다. 이 파일에는 색상 정보가 없어서 색은 바뀌지 않았습니다. 보내 주신 CSV 파일을 골라 주세요.');return}
  toast(add?`일정 ${add}개를 가져왔습니다.${fuser?' 계정에도 저장했습니다.':''}${recol?` 색상 ${recol}개 맞춤.`:''}${skip?` (이미 있는 ${skip}개는 건너뜀)`:''}`:skip?`이미 모두 가져온 일정입니다. (${skip}개)`:'가져올 일정이 없습니다.')};
+
+const MOODS=['😀','🥰','🙂','😐','😢','😡','😴','🤒','🥳','🔥'];
+let dMood='',dDay='';
+function renderDiary(){const box=$('diary');if(!box)return;const n=diaryOf(calDay),d=pd(calDay);
+ $('ddate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;
+ if(dDay!==calDay||document.activeElement!==$('dline')){dDay=calDay;dMood=n?n.mood:'';$('dline').value=n?n.title:''}
+ $('moods').innerHTML=MOODS.map(m=>`<button type="button" data-mood="${m}" aria-pressed="${m===dMood}">${m}</button>`).join('');
+ $('dsave').disabled=(n?n.title:'')===$('dline').value.trim()&&(n?n.mood:'')===dMood}
+function saveDiary(){const id='diary-'+calDay,t=$('dline').value.trim();let n=byId(id);
+ if(!t&&!dMood){if(n){notes=notes.filter(x=>x!==n);if(mode==='local')saveLocal();else ncol.doc(id).delete().catch(e=>console.error(e))}toast('한 줄 일기를 지웠습니다.');render();return}
+ if(!n){n=norm(id,{date:calDay,kind:'diary',created:Date.now(),updated:Date.now()});notes.push(n)}
+ n.title=t;n.text=t;n.html=t?`<div>${esc(t)}</div>`:'';n.mood=dMood;n.updated=Date.now();save('n',n);toast('한 줄 일기를 저장했습니다.');render()}
+$('moods').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;dMood=dMood===b.dataset.mood?'':b.dataset.mood;dDay=calDay;
+ for(const x of $('moods').children)x.setAttribute('aria-pressed',x.dataset.mood===dMood);const n=diaryOf(calDay);$('dsave').disabled=(n?n.title:'')===$('dline').value.trim()&&(n?n.mood:'')===dMood});
+$('dline').addEventListener('input',()=>{const n=diaryOf(calDay);$('dsave').disabled=(n?n.title:'')===$('dline').value.trim()&&(n?n.mood:'')===dMood});
+$('dline').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();saveDiary();$('dline').blur()}});
+$('dsave').onclick=saveDiary;
 function renderBoard(term){
  setTimeout(ensureFiles,0);
  const ns=notes.filter(n=>(term?(n.title+' '+n.text).toLowerCase().includes(term):isRoot(n)&&!n.date)&&(curF==='all'||folderOf(n)===curF)).sort((a,b)=>b.updated-a.updated);
@@ -1218,7 +1262,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v17';$('ver').textContent=APPV;
+const APPV='v18';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
