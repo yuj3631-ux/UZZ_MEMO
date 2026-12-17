@@ -517,8 +517,8 @@ const app=$('app'),list=$('list'),ed=$('ed'),ttl=$('title'),q=$('q'),fsel=$('fse
 const K={n1:'memo.notes.v1',n2:'memo.v2.notes',f2:'memo.v2.folders',cur:'memo.v2.current',fold:'memo.v2.folder',imp:'memo.v2.imported',exp:'memo.v2.expanded'};
 const IC={cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',all:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',add:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',clip:'<svg viewBox="0 0 24 24"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  chev:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',page:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'};
-const COLS=[['blue','파랑','#3b82f6'],['pink','분홍','#ec4899'],['yellow','노랑','#eab308'],['purple','보라','#8b5cf6'],['red','빨강','#ef4444'],['orange','주황','#f97316'],['teal','청록','#14b8a6'],['green','연두','#84cc16'],['slate','회파랑','#64748b']];
-const COLINK={yellow:'#3a2c00',green:'#1d2b00'};const inkOf=n=>COLINK[n.color]||'#fff';
+const COLS=[['blue','파랑','#3fa9f5'],['pink','분홍','#ff6fa5'],['yellow','노랑','#ffd235'],['purple','보라','#9c7cf4'],['red','빨강','#f2545b'],['orange','주황','#ff9f40'],['teal','청록','#2ec4b6'],['green','연두','#9bd04a'],['slate','회파랑','#7d93ad']];
+const COLINK={yellow:'#3a2c00',green:'#1d2b00',orange:'#3a1d00'};const inkOf=n=>COLINK[n.color]||'#fff';
 const COLK=Object.fromEntries(COLS.map(c=>[c[0],c]));const colOf=n=>(COLK[n.color]||COLS[0])[2];
 const colFrom=v=>{v=String(v||'').trim().toLowerCase();if(!v)return'';const c=COLS.find(c=>c[0]===v||c[1]===v);if(c)return c[0];const m={pink:'pink',hotpink:'pink',yellow:'yellow',gold:'yellow',blue:'blue',purple:'purple',violet:'purple',red:'red',orange:'orange',teal:'teal',turquoise:'teal',green:'green',lime:'green',gray:'slate',grey:'slate',slategray:'slate',slateblue:'slate','하늘':'blue','초록':'green','회색':'slate','회':'slate','남색':'purple'};return m[v]||''};
 let selMode=false,board=false,tab=(()=>{try{return localStorage.getItem('memo.tab')==='cal'?'cal':'memo'}catch(e){return'memo'}})();
@@ -1217,7 +1217,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 메모장 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v15';$('ver').textContent=APPV;
+const APPV='v16';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
