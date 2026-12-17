@@ -439,6 +439,61 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 
 
 .rsaf{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;background:var(--grad);color:#fff!important;font-weight:700;text-decoration:none}
+
+/* TODAY JAMCON */
+.jamb{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:4px;padding:10px 12px;border:0;border-radius:14px;background:linear-gradient(120deg,#ff6fa5,#9c7cf4 55%,#3fa9f5);color:#fff;text-align:start;box-shadow:0 6px 18px rgba(156,124,244,.35);transition:transform .15s,box-shadow .15s}
+.jamb:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(156,124,244,.45)}
+.jamb .jsp{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#ffffff33;font-size:15px}
+.jamb span:last-child{display:flex;flex-direction:column;font-weight:850;font-size:15px;letter-spacing:.5px;line-height:1.1}
+.jamb small{font-size:9.5px;font-weight:700;letter-spacing:2px;opacity:.85}
+.msheet .jamb{margin-bottom:8px}
+.jamov{z-index:40}
+.jam{width:min(560px,100%);max-height:min(860px,calc(100dvh - 32px));display:flex;flex-direction:column;border-radius:24px;background:var(--bg);box-shadow:0 30px 80px rgba(15,23,42,.35);overflow:hidden}
+.jhd{display:flex;align-items:center;gap:10px;padding:18px 14px 14px 22px;background:linear-gradient(120deg,#ff6fa5,#9c7cf4 55%,#3fa9f5);color:#fff}
+.jlogo{display:flex;flex-direction:column;line-height:1}.jlogo small{font-size:10px;font-weight:700;letter-spacing:3px;opacity:.85}.jlogo b{font-size:24px;font-weight:900;letter-spacing:1px}
+.jdate{margin-left:auto;font-size:13px;font-weight:650;opacity:.9}
+.jhd .ib{color:#fff;width:38px;height:38px}.jhd .ib:hover{background:#ffffff26}
+.jtabs{display:flex;gap:4px;margin:12px 14px 0;padding:4px;border-radius:13px;background:var(--hover)}
+.jtabs button{flex:1;height:36px;border:0;border-radius:10px;background:none;font-weight:700;font-size:14px;color:var(--sub)}
+.jtabs button[aria-selected=true]{background:var(--field);color:var(--ink);box-shadow:var(--shadow)}
+.jbody{flex:1;overflow:auto;padding:14px 14px 4px}
+.jnote{margin:0;padding:10px 14px 14px;text-align:center;font-size:11.5px;color:var(--faint)}
+.jsel{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--sub)}
+.jsel select{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;font-size:14px;color:var(--ink)}
+.jhero{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,#fff3f8,#f1ecff 60%,#eaf6ff);border:1px solid #ece4ff}
+.jhero .jbig{font-size:44px;line-height:1}
+.jhero b{display:block;font-size:17px;font-weight:800;margin-bottom:3px}
+.jhero b em{font-style:normal;background:linear-gradient(120deg,#ff6fa5,#9c7cf4);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
+.jhero p{margin:0;font-size:13.5px;line-height:1.5;color:var(--sub)}
+.jrank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.jrank li{display:grid;grid-template-columns:34px 30px 1fr;gap:8px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--field);border:1px solid var(--line)}
+.jrank li.me{border-color:#9c7cf4;box-shadow:0 0 0 2px #9c7cf433}
+.jrank .rk{font-weight:900;font-size:17px;color:var(--faint);text-align:center}
+.jrank li:nth-child(1) .rk{color:#f5a700}.jrank li:nth-child(2) .rk{color:#8a9bb0}.jrank li:nth-child(3) .rk{color:#c07a43}
+.jrank .zs{font-size:22px;text-align:center}
+.jrank .zt b{font-size:14.5px;font-weight:750}.jrank .zt i{font-style:normal;font-size:11.5px;color:var(--faint);margin-left:6px}
+.jrank .zt p{margin:2px 0 0;font-size:12.5px;color:var(--sub);line-height:1.45}
+.jrank .zt u{text-decoration:none;display:inline-block;margin-top:4px;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--hover);color:var(--sub)}
+.jtar{text-align:center;padding:6px 0 10px}
+.jtar h4{margin:4px 0 4px;font-size:16px}.jtar>p{margin:0 0 16px;color:var(--sub);font-size:13.5px}
+.tcards{display:flex;justify-content:center;gap:12px;perspective:900px;margin:8px 0 14px}
+.tcard{width:104px;height:168px;border:0;padding:0;background:none;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tcards.pick .tcard:not(.on){opacity:.25;transform:scale(.92);transition:all .4s}
+.tcard:hover:not(.flip){transform:translateY(-6px)}
+.tcard>div{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(60,40,120,.25)}
+.tcard .tb{background:radial-gradient(circle at 50% 50%,#ffffff22 0 18%,transparent 19%),repeating-linear-gradient(45deg,#ffffff14 0 6px,transparent 6px 12px),linear-gradient(160deg,#5b3fd1,#2a1b6e);border:3px solid #e8d9ff;color:#f6e9ff;font-size:28px}
+.tcard .tf{transform:rotateY(180deg);background:linear-gradient(170deg,#fffaf0,#fbecd2);border:3px solid #d9b56c;color:#3a2a10;padding:8px}
+.tcard .tf .tn{font-size:11px;font-weight:800;letter-spacing:1px;color:#a07a2c}.tcard .tf .ti{font-size:46px;margin:8px 0}.tcard .tf .tk{font-size:13px;font-weight:800}
+.tcard.flip{transform:rotateY(180deg)}.tcard.flip.rev .tf .ti{transform:rotate(180deg)}
+.tres{text-align:start;padding:16px;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#f6efff);border:1px solid #efe3c8;animation:jin .5s ease}
+.tres b{display:block;font-size:18px;font-weight:850;margin-bottom:2px}.tres .tpos{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#9c7cf422;color:#6b4fd8;margin-bottom:10px}
+.tres .tpos.rv{background:#f2545b1f;color:#d23d44}
+.tres .tkw{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.tres .tkw span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--field);border:1px solid var(--line)}
+.tres p{margin:0;line-height:1.6;font-size:14px}
+.tres .tadv{margin-top:10px;padding-top:10px;border-top:1px dashed #e3d6b5;font-size:13.5px;color:var(--sub)}
+@keyframes jin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:root[data-theme=dark] .jhero,:root[data-theme=dark] .tres{background:var(--field);border-color:var(--line)}
+@media(max-width:640px){.jamov{padding:0}.jam{width:100%;max-height:100dvh;height:100dvh;border-radius:0}.jhd{padding-top:calc(14px + env(safe-area-inset-top))}.tcard{width:92px;height:150px}}
 /* calendar bulk select */
 .ce.pk{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);position:relative;padding-left:20px}
 .ce.pk::before{content:"✓";position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:900}
@@ -487,7 +542,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  <nav class="fold" aria-label="폴더">
   <div class="brand"><span class="logo"><img src="logo-96.png" alt=""></span>UMLOG</div>
   <ul class="flist" id="flist"></ul>
-  <div class="tools"><div class="menu" id="morem" role="menu" hidden><button class="fb" role="menuitem" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div><button class="fb" id="morb" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>더보기</span></button></div>
+  <div class="tools"><div class="menu" id="morem" role="menu" hidden><button class="fb" role="menuitem" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div><button class="jamb" id="jamb"><span class="jsp">✦</span><span><small>TODAY</small>JAMCON</span></button><button class="fb" id="morb" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>더보기</span></button></div>
  </nav>
  <aside class="rail">
   <div class="top">
@@ -557,7 +612,13 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 </div>
 <div class="slash" id="slash" role="listbox" aria-label="블록 추가" hidden></div>
 <div class="ov recov" id="recov" hidden><div class="rec" role="dialog" aria-label="녹음"><div class="rhead"><div class="rtop" id="rtop"><i></i><span id="rstate">녹음 중</span></div><div class="rtime" id="rtime">0:00</div><div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="rlang" id="rlang" hidden></div><div class="rscroll" id="rscroll"><div class="rsegs" id="rsegs"></div><div class="rlive" id="rlive" aria-live="polite"></div><p class="rhint" id="rhint"></p></div><div class="rfoot"><button class="rbtn" id="rcancel" aria-label="취소" title="취소"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="rbtn stop" id="rstop" aria-label="녹음 끝내고 저장" title="끝내고 저장"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button><button class="rbtn" id="rpause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div></div></div>
-<div class="ov" id="bkov" hidden><div class="dlg msheet" role="menu" aria-label="더보기"><h3>더보기</h3><button class="fb" role="menuitem" id="bke2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bki2"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button><button class="b2" id="bkx">닫기</button></div></div>
+<div class="ov jamov" id="jamov" hidden><div class="jam" role="dialog" aria-label="TODAY JAMCON">
+ <div class="jhd"><div class="jlogo"><small>TODAY</small><b>JAMCON</b></div><span class="jdate" id="jdate"></span><button class="ib" id="jamx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="jtabs" role="tablist"><button role="tab" data-jt="star">⭐ 별자리 순위</button><button role="tab" data-jt="tarot">🔮 오늘의 타로</button></div>
+ <div class="jbody" id="jbody"></div>
+ <p class="jnote">재미로 보는 콘텐츠예요 · 매일 밤 12시에 새로 바뀌어요</p>
+</div></div>
+<div class="ov" id="bkov" hidden><div class="dlg msheet" role="menu" aria-label="더보기"><h3>더보기</h3><button class="jamb" id="jamb2"><span class="jsp">✦</span><span><small>TODAY</small>JAMCON</span></button><button class="fb" role="menuitem" id="bke2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bki2"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button><button class="b2" id="bkx">닫기</button></div></div>
 <div class="ov" id="loginov" hidden><form class="login" id="lform" novalidate><h3>로그인하고 동기화</h3><p>휴대폰과 컴퓨터에서 같은 계정으로 로그인하면 메모, 사진, 녹음이 똑같이 보입니다.</p>
 <button type="button" class="gbtn" id="gbtn"><svg viewBox="0 0 48 48" style="width:20px;height:20px;stroke:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google로 계속하기</button>
 <div class="or">또는 이메일</div>
@@ -1286,6 +1347,65 @@ function syncErr(e){console.error(e);toast(e&&e.code==='permission-denied'?'동�
 
 /* backup */
 const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]||'');fr.readAsDataURL(b)});
+
+/* TODAY JAMCON — fun daily content (deterministic per day) */
+const ZOD=[['양자리','♈','3.21–4.19'],['황소자리','♉','4.20–5.20'],['쌍둥이자리','♊','5.21–6.21'],['게자리','♋','6.22–7.22'],['사자자리','♌','7.23–8.22'],['처녀자리','♍','8.23–9.22'],['천칭자리','♎','9.23–10.22'],['전갈자리','♏','10.23–11.22'],['사수자리','♐','11.23–12.21'],['염소자리','♑','12.22–1.19'],['물병자리','♒','1.20–2.18'],['물고기자리','♓','2.19–3.20']];
+const ZMSG=[
+ ['모든 일이 술술 풀리는 최고의 날! 미뤄 둔 일을 시작해 보세요.','주변의 칭찬이 쏟아지는 날. 자신감을 가지고 앞으로!','기다리던 연락이 올지도? 휴대폰을 자주 확인해 보세요.','직감이 빛나는 날. 처음 떠오른 생각을 믿어 보세요.'],
+ ['작은 행운이 연달아 찾아와요. 웃는 얼굴이 행운을 불러요.','새로운 만남에서 좋은 자극을 받을 수 있어요.','계획대로 착착 진행되는 하루. 정리 정돈에 좋은 날이에요.','맛있는 걸 먹으면 운이 더 올라가요!'],
+ ['무난하고 평온한 하루. 좋아하는 음악과 함께 여유를 즐겨요.','너무 서두르지 않으면 좋은 결과가 따라와요.','오랜 친구에게 먼저 연락해 보면 기분 좋은 일이 생겨요.','오후부터 운이 상승! 중요한 일은 오후로 미뤄 보세요.'],
+ ['조금 지칠 수 있는 날. 따뜻한 차 한 잔으로 쉬어 가요.','말실수에 주의! 한 번 더 생각하고 말하면 괜찮아요.','물건을 잃어버리기 쉬워요. 소지품을 꼭 확인하세요.','무리한 약속은 피하고 일찍 잠자리에 들어요.']];
+const ZITEM=['줄무늬 양말','딸기 우유','노란 우산','손거울','새 볼펜','따뜻한 라떼','민트 사탕','동전 지갑','하늘색 손수건','초콜릿','머리끈','이어폰','작은 화분','포스트잇','향기 좋은 핸드크림','단팥빵','스티커','캔 커피','체크무늬 옷','빨간 립밤'];
+const ZCOL=['코랄 핑크','라벤더','하늘색','레몬 옐로','민트','네이비','오렌지','화이트','골드','버건디','올리브','실버'];
+const TAROT=[
+ ['THE FOOL','바보','🃏',['새 출발','자유','모험'],'두려움 없이 새로운 일을 시작하기 좋은 날이에요. 계획보다 설렘을 따라가 보세요.',['무모함','준비 부족'],'충동적으로 결정하기 쉬운 날. 한 번만 더 확인하고 움직이세요.'],
+ ['THE MAGICIAN','마법사','🪄',['재능','실행력','기회'],'필요한 건 이미 다 가지고 있어요. 생각만 하던 것을 오늘 행동으로 옮겨 보세요.',['허세','미루기'],'말보다 결과가 중요한 날. 작은 것 하나라도 끝내 보세요.'],
+ ['THE HIGH PRIESTESS','여사제','🌙',['직감','지혜','비밀'],'조용히 마음의 소리를 들어 보세요. 답은 이미 내 안에 있어요.',['혼란','감추기'],'혼자 끙끙 앓지 말고 믿는 사람에게 털어놓아 보세요.'],
+ ['THE EMPRESS','여황제','🌸',['풍요','사랑','돌봄'],'따뜻함과 여유가 가득한 날. 나를 아끼는 시간을 가져 보세요.',['과잉','게으름'],'나를 위한 휴식은 좋지만 해야 할 일도 조금은 챙겨요.'],
+ ['THE EMPEROR','황제','👑',['리더십','안정','책임'],'주도권을 잡기 좋은 날이에요. 원칙대로 밀고 나가면 인정받아요.',['고집','통제'],'내 방식만 고집하면 부딪혀요. 다른 의견도 들어 보세요.'],
+ ['THE HIEROPHANT','교황','📜',['조언','전통','배움'],'믿을 만한 사람의 조언이 큰 도움이 돼요. 배움에 좋은 날!',['틀에 갇힘','반항'],'익숙한 방식이 답이 아닐 수도 있어요. 새 방법을 시도해 보세요.'],
+ ['THE LOVERS','연인','💞',['사랑','선택','조화'],'마음이 통하는 사람과 좋은 시간을 보내요. 중요한 선택은 마음을 따라가세요.',['갈등','망설임'],'결정을 미루면 더 어려워져요. 솔직한 대화가 필요해요.'],
+ ['THE CHARIOT','전차','🏇',['승리','전진','의지'],'목표를 향해 힘차게 달려가는 날! 밀어붙이면 이겨요.',['방향 상실','조급함'],'속도보다 방향을 먼저 점검해 보세요.'],
+ ['STRENGTH','힘','🦁',['용기','인내','부드러운 힘'],'부드럽지만 단단한 마음이 상황을 이끌어요. 끝까지 버티면 돼요.',['자신감 부족','짜증'],'나를 너무 몰아붙이지 마세요. 잠깐 쉬어도 괜찮아요.'],
+ ['THE HERMIT','은둔자','🏮',['성찰','혼자만의 시간','탐구'],'혼자 생각을 정리하기 좋은 날. 조용한 곳에서 답을 찾아요.',['고립','외로움'],'너무 혼자 있지 말고 가까운 사람과 이야기해 보세요.'],
+ ['WHEEL OF FORTUNE','운명의 수레바퀴','🎡',['전환점','행운','타이밍'],'흐름이 바뀌는 날! 예상치 못한 행운이 찾아올 수 있어요.',['불운','정체'],'잘 안 풀려도 곧 지나가요. 흐름이 바뀔 때를 기다려요.'],
+ ['JUSTICE','정의','⚖️',['균형','공정','결단'],'공정하게 판단하면 좋은 결과가 나와요. 정리와 계약에 좋은 날.',['불공평','편견'],'한쪽 말만 듣고 판단하지 않도록 조심하세요.'],
+ ['THE HANGED MAN','매달린 사람','🙃',['관점 전환','기다림','내려놓기'],'잠시 멈추고 다른 각도에서 보면 해답이 보여요.',['헛수고','고집'],'안 되는 일에 매달리기보다 과감히 놓아 보세요.'],
+ ['DEATH','변화','🦋',['끝과 시작','변화','정리'],'하나가 끝나야 새것이 와요. 낡은 습관을 정리하기 좋은 날.',['변화 거부','미련'],'붙잡고 있는 것을 내려놓으면 마음이 가벼워져요.'],
+ ['TEMPERANCE','절제','🍵',['균형','조화','회복'],'무리하지 않고 적당히! 균형을 지키면 모든 게 순조로워요.',['과함','불균형'],'과식·과소비 주의! 오늘은 조금 덜어 내 보세요.'],
+ ['THE DEVIL','악마','😈',['유혹','집착','욕망'],'달콤한 유혹이 많은 날. 즐기되 선은 지켜요.',['해방','끊어내기'],'나쁜 습관을 끊어 내기 딱 좋은 날이에요.'],
+ ['THE TOWER','탑','⚡',['급변','깨달음','충격'],'예상 밖의 일이 생겨도 오히려 기회가 될 수 있어요.',['위기 회피','불안'],'걱정하는 일은 생각보다 작아요. 차분하게 대응해요.'],
+ ['THE STAR','별','⭐',['희망','영감','치유'],'반짝이는 희망이 보이는 날. 꿈꾸던 일을 그려 보세요.',['실망','의욕 저하'],'기대를 조금 낮추면 작은 기쁨이 크게 느껴져요.'],
+ ['THE MOON','달','🌕',['불안','상상력','무의식'],'상상력이 풍부한 날. 창작이나 기획에 좋아요.',['오해 풀림','진실'],'헷갈리던 일이 점점 분명해져요.'],
+ ['THE SUN','태양','☀️',['성공','기쁨','활력'],'에너지가 넘치는 최고의 날! 무엇을 해도 잘 풀려요.',['일시적 침체','과신'],'좋은 날이지만 너무 자만하지 않도록 해요.'],
+ ['JUDGEMENT','심판','📯',['부활','결과','소식'],'노력한 만큼 결과가 돌아와요. 반가운 소식이 있을지도!',['후회','망설임'],'지난 일은 털어 버리고 다시 시작해도 괜찮아요.'],
+ ['THE WORLD','세계','🌍',['완성','성취','여행'],'하나를 멋지게 마무리하는 날. 스스로를 칭찬해 주세요.',['미완성','지연'],'거의 다 왔어요. 마지막 한 걸음만 더!']];
+const jamRng=seed=>{let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
+let jamTab='star';
+function jamStar(){const today=ds(new Date()),R=jamRng('zodiac|'+today),order=ZOD.map((z,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const my=lsGet('memo.jam.sign',-1);
+ const info=(zi,rank)=>{const r2=jamRng('zd|'+today+'|'+zi),tier=rank<=3?0:rank<=6?1:rank<=9?2:3,R3=jamRng('zm|'+today+'|'+tier),pool=ZMSG[tier].map(m=>[R3(),m]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return{msg:pool[(rank-1)%3],item:ZITEM[Math.floor(r2()*ZITEM.length)],col:ZCOL[Math.floor(r2()*ZCOL.length)]}};
+ let h=`<label class="jsel">내 별자리<select id="jsign"><option value="-1">선택하세요</option>${ZOD.map((z,i)=>`<option value="${i}"${i===my?' selected':''}>${z[1]} ${z[0]} (${z[2]})</option>`).join('')}</select></label>`;
+ if(my>=0){const rk=order.indexOf(my)+1,f=info(my,rk);h+=`<div class="jhero"><span class="jbig">${ZOD[my][1]}</span><div><b>${ZOD[my][0]}는 오늘 <em>${rk}위</em>${rk===1?' 🎉':rk===12?' 🥲':''}</b><p>${esc(f.msg)}<br>${rk===12?'구원 아이템':'행운 아이템'}: <b style="display:inline;font-size:13.5px">${esc(f.item)}</b> · 행운 색: ${esc(f.col)}</p></div></div>`}
+ h+='<ol class="jrank">'+order.map((zi,k)=>{const f=info(zi,k+1),z=ZOD[zi];return `<li${zi===my?' class="me"':''}><span class="rk">${k+1}</span><span class="zs">${z[1]}</span><div class="zt"><b>${z[0]}</b><i>${z[2]}</i><p>${esc(f.msg)}</p><u>${k===11?'🆘 구원':'🍀 행운'} 아이템 · ${esc(f.item)}</u></div></li>`}).join('')+'</ol>';
+ return h}
+function jamTarot(){const today=ds(new Date()),st=lsGet('memo.jam.tarot',null),done=st&&st.d===today;
+ const R=jamRng('tarot|'+today+'|'+(lsGet('memo.jam.sign',-1))),deck=TAROT.map((t,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3),revs=deck.map(()=>R()<.3);
+ const pick=done?st.k:-1;if(done&&st.ci!=null){deck[pick]=st.ci;revs[pick]=!!st.rv}
+ const card=(ci,k)=>{const t=TAROT[ci];return `<button class="tcard${pick===k?' on flip':''}${revs[k]?' rev':''}" data-tk="${k}" data-ci="${ci}" data-rv="${revs[k]?1:0}" aria-label="${k+1}번째 카드"${done?' disabled':''}><div class="tb">✦</div><div class="tf"><span class="tn">${t[0]}</span><span class="ti">${t[2]}</span><span class="tk">${t[1]}</span></div></button>`};
+ let h=`<div class="jtar"><h4>${done?'오늘의 카드':'마음속으로 질문을 하나 떠올려 보세요'}</h4><p>${done?'내일 다시 새로운 카드를 뽑을 수 있어요.':'그리고 끌리는 카드 한 장을 골라 뒤집어 보세요.'}</p><div class="tcards${done?' pick':''}">${deck.map(card).join('')}</div>`;
+ if(done){const t=TAROT[deck[pick]],rv=revs[pick];h+=`<div class="tres"><b>${t[2]} ${t[1]} <span style="font-size:12px;color:var(--faint);font-weight:700">${t[0]}</span></b><span class="tpos${rv?' rv':''}">${rv?'역방향':'정방향'}</span><div class="tkw">${(rv?t[5]:t[3]).map(k=>`<span>#${esc(k)}</span>`).join('')}</div><p>${esc(rv?t[6]:t[4])}</p><div class="tadv">💡 오늘의 한마디 · ${esc(rv?'조급해하지 말고 천천히, 내 속도대로 가도 괜찮아요.':'좋은 기운을 믿고 한 걸음 내디뎌 보세요.')}</div></div>`}
+ return h+'</div>'}
+function renderJam(){const d=new Date();$('jdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} (${WD[d.getDay()]})`;
+ for(const b of document.querySelectorAll('[data-jt]'))b.setAttribute('aria-selected',b.dataset.jt===jamTab);
+ $('jbody').innerHTML=jamTab==='star'?jamStar():jamTarot()}
+function openJam(){$('bkov').hidden=true;if(!$('morem').hidden){$('morem').hidden=true;$('morb').setAttribute('aria-expanded',false)}renderJam();$('jamov').hidden=false;$('jamx').focus()}
+$('jamb').onclick=openJam;$('jamb2').onclick=openJam;$('jamx').onclick=()=>{$('jamov').hidden=true};
+$('jamov').addEventListener('click',e=>{if(e.target===$('jamov')){$('jamov').hidden=true;return}
+ const t=e.target.closest('[data-jt]');if(t){jamTab=t.dataset.jt;renderJam();$('jbody').scrollTop=0;return}
+ const c=e.target.closest('[data-tk]');if(c&&!c.disabled){const k=+c.dataset.tk;for(const b of $('jbody').querySelectorAll('.tcard'))b.disabled=true;c.classList.add('on','flip');c.parentElement.classList.add('pick');lsSet('memo.jam.tarot',{d:ds(new Date()),k,ci:+c.dataset.ci,rv:c.dataset.rv==='1'});setTimeout(()=>{renderJam()},900)}});
+$('jamov').addEventListener('change',e=>{if(e.target.id==='jsign'){lsSet('memo.jam.sign',+e.target.value);renderJam()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('jamov').hidden)$('jamov').hidden=true});
 const moreOpen=v=>{$('morem').hidden=!v;$('morb').setAttribute('aria-expanded',v)};
 $('morb').onclick=e=>{e.stopPropagation();moreOpen($('morem').hidden)};
 $('morem').addEventListener('click',()=>moreOpen(false));
@@ -1319,7 +1439,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v25';$('ver').textContent=APPV;
+const APPV='v26';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
