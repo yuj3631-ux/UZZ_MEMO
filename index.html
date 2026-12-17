@@ -1906,7 +1906,7 @@ function gSetup(){const cv=$('gcv');if(!cv)return;gParts();const dpr=Math.min(2,
  gOverlay('ready');G.raf=requestAnimationFrame(gLoop)}
 function gStart(){if(!G)return;Object.assign(G,{state:'play',items:[],parts:[],texts:[],score:0,lives:3,combo:0,maxCombo:0,t:0,level:1,spawnT:.6,shield:0,magnet:0,hurt:0,shake:0,banner:2,x:G.w/2,tx:G.w/2,paused:false,jy:0,jv:0,jumps:0,ground:[],gT:5});$('gov').hidden=true;$('jbody').querySelector('[data-gpause]').hidden=false;$('jbody').querySelector('.gjump').hidden=false}
 function gStop(){if(G&&G.state==='play'&&!G.paused){G.paused=true;gOverlay('pause')}}
-function gJump(){if(!G||G.state!=='play'||G.paused)return;if(G.jumps<2){const sc=G.h/560;G.jv=(G.jumps?470:560)*sc;G.jumps++;G.squash=.18;gBurst(G.x,G.gy-G.jy,'#ffffff',G.jumps>1?10:6)}}
+function gJump(){if(!G||G.state!=='play'||G.paused)return;if(G.jumps<2){const sc=G.h/560;G.jv=(G.jumps?340:420)*sc;G.jumps++;G.squash=.18;gBurst(G.x,G.gy-G.jy,'#ffffff',G.jumps>1?10:6)}}
 function gOver(){G.state='over';const best=lsGet('memo.jam.g1best',0);gOverlay('over');if(G.score>best)lsSet('memo.jam.g1best',G.score);$('jbody').querySelector('[data-gpause]').hidden=true;$('jbody').querySelector('.gjump').hidden=true;if(navigator.vibrate)navigator.vibrate([60,40,120])}
 function gSpawn(){const L=G.level,r=Math.random(),badP=Math.min(.5,.26+L*.035);let k;
  if(r<.045)k=['shield','magnet','heart'][Math.floor(Math.random()*3)];else if(r<.045+badP)k=['mail','bug','fire'][Math.floor(Math.random()*3)];else{const q=Math.random();k=q<.5?'coffee':q<.8?'donut':q<.94?'star':'money'}
@@ -1917,7 +1917,7 @@ function gUpdate(dt){const S=G;S.clock+=dt;
  if(S.state==='play'&&!S.paused){S.t+=dt;const lv=1+Math.floor(S.t/18);if(lv>S.level){S.level=lv;S.banner=2.2}
   if(S.keys.ArrowLeft)S.tx=Math.max(26,S.tx-560*dt);if(S.keys.ArrowRight)S.tx=Math.min(S.w-26,S.tx+560*dt);
   S.spawnT-=dt;if(S.spawnT<=0){gSpawn();if(S.level>=3&&Math.random()<.25)gSpawn();S.spawnT=Math.max(.26,.95-S.level*.09)*(.6+Math.random()*.7)}
-  const sc=S.h/560;if(S.jumps||S.jy>0){S.jv-=1500*sc*dt;S.jy+=S.jv*dt;if(S.jy<=0){S.jy=0;S.jv=0;if(S.jumps){S.jumps=0;S.squash=.15}}}S.squash=Math.max(0,(S.squash||0)-dt);
+  const sc=S.h/560;if(S.jumps||S.jy>0){S.jv-=820*sc*dt;S.jy+=S.jv*dt;if(S.jy<=0){S.jy=0;S.jv=0;if(S.jumps){S.jumps=0;S.squash=.15}}}S.squash=Math.max(0,(S.squash||0)-dt);
   S.gT-=dt;if(S.gT<=0){const L2=Math.random()<.5;S.ground.push({x:L2?-70:S.w+70,vx:(L2?1:-1)*(150+S.level*22)*sc*(.85+Math.random()*.3),rot:0,warn:.9});S.gT=Math.max(2.2,6.5-S.level*.5)*(.7+Math.random()*.6)}
   for(const o of S.ground){if(o.warn>0){o.warn-=dt;continue}o.x+=o.vx*dt;o.rot+=o.vx*dt/22;if(!o.dead&&Math.abs(o.x-S.x)<30&&S.jy<34){o.dead=true;if(S.shield>0){S.shield=0;gBurst(o.x,S.gy-20,'#7cc4fa',18);gText(o.x,S.gy-60,'막았다!','#1c7ed6')}else{S.lives--;S.combo=0;S.hurt=1.1;S.shake=.35;gBurst(o.x,S.gy-20,'#c99700',16);gText(o.x,S.gy-60,'서류 폭탄!','#e03131');if(navigator.vibrate)navigator.vibrate(80);if(S.lives<=0){gOver()}}}else if(!o.passed&&!o.dead&&Math.abs(o.x-S.x)<30&&S.jy>=34){o.passed=true;S.score+=20;gText(S.x,S.gy-S.jy-80,'점프! +20','#0f9f6e')}}
   S.ground=S.ground.filter(o=>!o.dead&&o.x>-90&&o.x<S.w+90);if(S.state!=='play')return;
@@ -1933,7 +1933,7 @@ function gUpdate(dt){const S=G;S.clock+=dt;
  const px=S.x;S.x+=(S.tx-S.x)*Math.min(1,dt*13);const vx=(S.x-px)/Math.max(dt,1e-3);if(Math.abs(vx)>20)S.face=vx>0?1:-1;S.vx=vx;
  for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.life-=dt}S.parts=S.parts.filter(p=>p.life>0);
  for(const t of S.texts){t.y-=50*dt;t.life-=dt*1.2}S.texts=S.texts.filter(t=>t.life>0);
- for(const c of S.clouds){c[0]+=dt*12*c[2]-(S.x-px)*.12;if(c[0]>S.w+60)c[0]=-60;if(c[0]<-60)c[0]=S.w+60}S.cam+=(S.x-px)*2.4+(S.state==='play'&&!S.paused?0:0);}
+ for(const c of S.clouds){c[0]-=dt*(8+S.level)*c[2];if(c[0]<-60)c[0]=S.w+60}S.cam+=dt*(38+Math.min(S.level-1,6)*6);}
 const GSKY=[['#bfe3ff','#fef6ff'],['#9fd3ff','#e9f6ff'],['#ffd3a8','#fff0e0'],['#ffb08a','#ffd6e8'],['#7c6fd6','#f3a6c8'],['#2d2a6e','#6b4fa8'],['#141236','#3a2a6e']];
 function gDraw(){const S=G,g=S.g,w=S.w,h=S.h;g.save();if(S.shake>0)g.translate((Math.random()-.5)*10*S.shake/.35,(Math.random()-.5)*10*S.shake/.35);
  const c=GSKY[Math.min(S.level-1,GSKY.length-1)],bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,c[0]);bg.addColorStop(1,c[1]);g.fillStyle=bg;g.fillRect(-10,-10,w+20,h+20);
@@ -2070,7 +2070,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v49';$('ver').textContent=APPV;
+const APPV='v50';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
