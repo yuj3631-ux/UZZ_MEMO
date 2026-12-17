@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>메모장</title>
+<title>UMLOG</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="메모장">
+<meta name="apple-mobile-web-app-title" content="UMLOG">
 <link rel="apple-touch-icon" href="logo-apple-180.png">
 <link rel="icon" href="logo-192.png"><link rel="shortcut icon" href="favicon.ico">
-<meta name="description" content="깔끔한 최신 스타일의 개인 메모장입니다. 폴더별로 메모를 정리하고, 메모마다 제목을 따로 쓰고, 굵게·기울임·목록 같은 서식으로 본문을 꾸미며, 이미지와 PDF 파일을 첨부할 수 있습니다. 쓰는 내용은 자동 저장되고 라이트와 다크 모드를 지원하며 Apple 메모, Bear, Notion 같은 노트 앱과 비슷합니다.">
+<meta name="description" content="UMLOG: 메모, 캘린더, 녹음을 한곳에 담는 나만의 기록 앱입니다. 폴더별로 메모를 정리하고, 메모마다 제목을 따로 쓰고, 굵게·기울임·목록 같은 서식으로 본문을 꾸미며, 이미지와 PDF 파일을 첨부할 수 있습니다. 쓰는 내용은 자동 저장되고 라이트와 다크 모드를 지원하며 Apple 메모, Bear, Notion 같은 노트 앱과 비슷합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE: calm, quiet, modern — a native notes app, not a web page.
@@ -423,12 +423,13 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  .calmode .rail{overflow-y:auto}.calmode .mcal{flex:none}.calmode .list{flex:none;overflow:visible;padding-bottom:20px}.calmode .foot{position:sticky;bottom:0;background:var(--rail);z-index:2}
 }
 .ver{font-size:11px;color:var(--faint);flex:none}
+.brand{letter-spacing:.04em;font-size:16px}
 </style>
 </head>
 <body>
 <div class="app" id="app">
  <nav class="fold" aria-label="폴더">
-  <div class="brand"><span class="logo"><img src="logo-96.png" alt=""></span>메모장</div>
+  <div class="brand"><span class="logo"><img src="logo-96.png" alt=""></span>UMLOG</div>
   <ul class="flist" id="flist"></ul>
   <div class="tools"><button class="fb" id="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" id="bkimp"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" id="bkup2" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button></div>
  </nav>
@@ -1196,7 +1197,7 @@ async function exportAll(){
  try{const files=await idb.all('files');const out={app:'memo',v:1,at:Date.now(),notes:notes.map(n=>({id:n.id,...pick(n)})),folders,files:[]};
   for(const f of files)if(f.blob)out.files.push({id:f.id,name:f.name,type:f.blob.type||f.type,data:await b64(f.blob)});
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));
-  const d=new Date();a.download=`메모장-백업-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  const d=new Date();a.download=`UMLOG-백업-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('백업 파일을 내려받았습니다.')}
  catch(e){console.error(e);toast('백업을 만들지 못했습니다.')}
 }
@@ -1207,7 +1208,7 @@ $('bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   for(const x of j.folders||[]){if(fById(x.id))continue;const fo=normF(x.id,x);folders.push(fo);save('f',fo)}
   for(const x of j.notes||[]){if(byId(x.id))continue;const n=norm(x.id,x);notes.push(n);save('n',n);k++}
   render();toast(`메모 ${k}개를 가져왔습니다.`+(fuser?' 계정에도 저장했습니다.':''))}
- catch(err){console.error(err);toast('이 파일은 메모장 백업 파일이 아닙니다.')}};
+ catch(err){console.error(err);toast('이 파일은 UMLOG 백업 파일이 아닙니다.')}};
 /* install */
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -1216,8 +1217,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으로 설치했습니다.')});
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
- else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 메모장 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v16';$('ver').textContent=APPV;
+ else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
+const APPV='v17';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}

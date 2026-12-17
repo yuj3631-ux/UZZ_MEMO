@@ -1,7 +1,7 @@
 {
-  "name": "메모장",
-  "short_name": "메모장",
-  "description": "폴더, 하위 페이지, 녹음, 첨부가 되는 개인 메모장",
+  "name": "UMLOG",
+  "short_name": "UMLOG",
+  "description": "메모, 캘린더, 녹음을 한곳에 담는 나만의 기록 앱",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
