@@ -1,0 +1,19 @@
+name: Daily horoscope ranking
+on:
+  schedule:
+    - cron: "17 22 * * *"   # 07:17 KST/JST
+    - cron: "47 23 * * *"   # 08:47 KST/JST (retry)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/ohaasa.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ohaasa.json ohaasa-raw.json
+          git diff --cached --quiet || (git commit -m "Update horoscope ranking" && git push)
