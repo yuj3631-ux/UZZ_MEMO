@@ -2393,14 +2393,14 @@ function cDiff(a,o){const out=[];if(a.cup!==o.cup)out.push(o.cup==='ice'?'아이
 function cServe(){const S=G;if(!S.cup)return cMsg('먼저 음료를 만들어요 ☕','#e08a00');let c=S.sel&&S.sel.st==='wait'?S.sel:null;if(!c)c=S.cus.filter(c=>c.st==='wait').sort((a,b)=>a.pat/a.patMax-b.pat/b.patMax)[0];if(!c)return cMsg('주문한 손님이 없어요','#e08a00');
  const d=cDiff(S.cup,c.o);S.cup=null;
  if(!d.length){const fr=c.pat/c.patMax;S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);const base=c.boss?500:c.bff?800:300,tip=Math.round(fr*200),mult=Math.min(1.5,1+S.combo*.05),pts=Math.round((base+tip)*mult);S.score+=pts;S.served++;if(fr>.5)S.perfect++;
-  c.st='happy';c.t=0;c.say=c.boss?'음… 괜찮군. 👍':c.bff?'역시 내 베프! 💛':['맛있다~!','최고예요 ☕','오늘도 힘내요!','완벽해요 ✨'][Math.floor(Math.random()*4)];S.texts.push({x:c.x,y:S.ct-150*S.K,t:`+${pts}${fr>.5?' ✨퍼펙트':''}${S.combo>1?` 콤보${S.combo}`:''}`,col:'#ff4f8b',life:1.3});S.yFace='f_happy';S.yFaceT=1;
+  c.st='happy';c.t=0;c.say=c.boss?'음… 괜찮군. 👍':c.bff?'역시 내 베프! 💛':['맛있다~!','최고예요 ☕','오늘도 힘내요!','완벽해요 ✨'][Math.floor(Math.random()*4)];S.texts.push({x:c.x,y:S.ct-192*S.K,t:`+${pts}${fr>.5?' ✨퍼펙트':''}${S.combo>1?` 콤보${S.combo}`:''}`,col:'#ff4f8b',life:1.3});S.yFace='f_happy';S.yFaceT=1;
   for(let i=0;i<10;i++)S.parts.push({x:c.x,y:S.ct-80*S.K,vx:sRand(-100,100),vy:sRand(-160,-40),life:1,txt:c.bff?'💛':'♥'});if(navigator.vibrate)navigator.vibrate(20)}
- else{S.combo=0;c.pat=Math.max(.01,c.pat-c.patMax*.35);c.say='이거 아닌데…\n'+d[0];c.sayT=2.2;S.yFace='f_hurt';S.yFaceT=1;S.texts.push({x:c.x,y:S.ct-150*S.K,t:'❌ 주문이 달라요',col:'#e03131',life:1.2});if(navigator.vibrate)navigator.vibrate(80)}}
+ else{S.combo=0;c.pat=Math.max(.01,c.pat-c.patMax*.35);c.say='이거 아닌데…\n'+d[0];c.sayT=2.2;S.yFace='f_hurt';S.yFaceT=1;S.texts.push({x:c.x,y:S.ct-192*S.K,t:'❌ 주문이 달라요',col:'#e03131',life:1.2});if(navigator.vibrate)navigator.vibrate(80)}}
 function cUpdate(dt){const S=G;S.clock+=dt;for(const t of S.texts){t.y-=34*dt;t.life-=dt}S.texts=S.texts.filter(t=>t.life>0);for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=120*dt;p.life-=dt}S.parts=S.parts.filter(p=>p.life>0);
  for(const c of S.cus){c.t+=dt;if(c.sayT)c.sayT=Math.max(0,c.sayT-dt);if(c.st==='in'){c.x+=(c.tx-c.x)*Math.min(1,dt*5);if(Math.abs(c.x-c.tx)<2){c.x=c.tx;c.st='wait'}}else if(c.st==='happy'||c.st==='angry'){if(c.t>1.1){c.x+=dt*260;if(c.x>S.w+70)c.st='out'}}}
  S.cus=S.cus.filter(c=>c.st!=='out');if(S.state!=='play')return;
  S.time-=dt;if(S.time<=0){S.time=0;cOver();return}S.yFaceT=Math.max(0,S.yFaceT-dt);if(S.yFaceT<=0)S.yFace='f_normal';if(S.pour){S.pour.t-=dt;if(S.pour.t<=0)S.pour=null}
- for(const c of S.cus){if(c.st!=='wait')continue;c.pat-=dt*(S.book?.5:1);if(c.pat<=0){c.st='angry';c.t=0;c.say=c.boss?'됐다! 내가 탈게! 💢':'흥, 늦어요! 💢';S.hearts--;S.combo=0;S.texts.push({x:c.x,y:S.ct-150*S.K,t:'💔 손님이 화났어요',col:'#e03131',life:1.3});if(navigator.vibrate)navigator.vibrate(120);if(S.hearts<=0){cOver();return}}}
+ for(const c of S.cus){if(c.st!=='wait')continue;c.pat-=dt*(S.book?.5:1);if(c.pat<=0){c.st='angry';c.t=0;c.say=c.boss?'됐다! 내가 탈게! 💢':'흥, 늦어요! 💢';S.hearts--;S.combo=0;S.texts.push({x:c.x,y:S.ct-192*S.K,t:'💔 손님이 화났어요',col:'#e03131',life:1.3});if(navigator.vibrate)navigator.vibrate(120);if(S.hearts<=0){cOver();return}}}
  if(S.sel&&S.sel.st!=='wait')S.sel=null;
  S.bossT-=dt;S.bffT-=dt;S.spawnT-=dt;const el=150-S.time;
  if(S.bossT<=0){if(cSpawn('boss'))S.bossT=sRand(30,45);else S.bossT=2}
@@ -2496,7 +2496,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v59';$('ver').textContent=APPV;
+const APPV='v60';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
