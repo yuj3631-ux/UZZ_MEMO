@@ -89,9 +89,13 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .pill.busy{color:var(--selInk);background:var(--sel)}
 .savebtn{height:34px;padding:0 16px;border-radius:10px;border:0;font-weight:700;font-size:14px;margin-right:6px;white-space:nowrap;background:var(--acc);color:var(--accInk);cursor:pointer;flex:none}.savebtn:hover{filter:brightness(1.06)}.savebtn:disabled{background:var(--hover);color:var(--sub);cursor:default;filter:none}
 .remdlg input[type=datetime-local]{width:100%;box-sizing:border-box;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
-.remsub{margin:-4px 0 12px;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.remq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.remq button{border:0;border-radius:99px;padding:6px 11px;background:var(--hover);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.remsub{margin:-4px 0 12px;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.remq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.remq button.sel{background:var(--acc);color:var(--accInk)}.remq button{border:0;border-radius:99px;padding:6px 11px;background:var(--hover);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 .remdef{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.remdef select{height:34px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:0 8px;font:inherit;font-size:13px}
 #remb .rl{display:none}@media (min-width:641px){#remb.lbl{width:auto;padding:0 10px;gap:5px;display:inline-flex;align-items:center}#remb.lbl .rl{display:inline;font-size:12.5px;font-weight:650;white-space:nowrap}}
+.tgrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:15px;font-weight:650;color:var(--ink);cursor:pointer}.tgrow small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px}
+.tgrow>span{flex:1;min-width:0}.dlg input.sw,input.sw{width:48px;min-width:48px;height:28px;padding:0;margin:0;border:0;box-shadow:none;outline-offset:2px;background:light-dark(#d5d9e2,#3a4150)}.dlg input.sw:checked{background:var(--acc)}
+.sw{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:48px;height:28px;margin:0;border-radius:99px;background:light-dark(#d5d9e2,#3a4150);cursor:pointer;transition:background .2s}.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px)}.sw:disabled{opacity:.45;cursor:default}.sw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#rembody{transition:opacity .2s}#rembody.off{opacity:.5}
 .remdlg .row{margin-top:16px}.remst{margin:10px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5;word-break:keep-all}.remst.warn{color:#e5484d}.remx{color:#e5484d}
 #remb.on{color:var(--acc)}#remb.on svg{fill:currentColor;fill-opacity:.18}.remi{display:inline-flex;vertical-align:-2px;margin-right:4px;color:var(--acc)}.remi svg{width:13px;height:13px}
 .pini{display:inline-flex;vertical-align:-2px;margin-right:5px;color:var(--acc)}.pini svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:1.6}
@@ -743,7 +747,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
  <div class="jbody" id="jbody"></div>
  <p class="jnote">재미로 보는 콘텐츠예요 · 별자리 순위는 매일 아침 방송 후, 타로는 밤 12시에 바뀌어요</p>
 </div></div>
-<div class="ov" id="remov" hidden><form class="dlg remdlg" id="remform"><h3>🔔 알림</h3><p class="remsub" id="remsub"></p><input type="datetime-local" id="remdt" aria-label="알림 시간"><div class="remq" id="remq"></div><p class="remst" id="remst"></p><label class="remdef" id="remdefw">새 일정 기본 알림 <select id="remdef"></select></label><div class="row"><button type="button" class="b2 remx" id="remdel">알림 끄기</button><span style="flex:1"></span><button type="button" class="b2" id="remc">취소</button><button type="submit" class="b2 pri">저장</button></div></form></div>
+<div class="ov" id="remov" hidden><form class="dlg remdlg" id="remform"><h3>🔔 알림</h3><p class="remsub" id="remsub"></p><label class="tgrow"><span>이 메모 알림</span><input type="checkbox" class="sw" id="remon" role="switch"></label><div id="rembody"><input type="datetime-local" id="remdt" aria-label="알림 시간"><div class="remq" id="remq"></div></div><p class="remst" id="remst"></p><div class="row"><span style="flex:1"></span><button type="button" class="b2" id="remc">닫기</button><button type="submit" class="b2 pri" id="remsave">시간 저장</button></div></form></div>
+<div class="ov" id="pushov" hidden><div class="dlg remdlg"><h3>🔔 알림 설정</h3><label class="tgrow"><span>이 기기에서 알림 받기<small id="pushdev"></small></span><input type="checkbox" class="sw" id="pushon" role="switch"></label><p class="remst" id="pushst"></p><label class="remdef">새 일정 기본 알림 <select id="remdef"></select></label><div class="row"><button type="button" class="b2" id="pushtest">테스트 알림</button><span style="flex:1"></span><button type="button" class="b2 pri" id="pushc">닫기</button></div></div></div>
 <div class="ov onbov" id="onbov" hidden><div class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"><button class="onbx" id="onbx" aria-label="안내 닫기">건너뛰기</button><div class="onbtrack" id="onbtrack"></div><div class="onbdots" id="onbdots"></div><div class="onbnav"><button class="b2" id="onbp">이전</button><button class="b2 pri" id="onbn">다음</button></div></div></div>
 <div class="ov" id="bkov" hidden><div class="dlg msheet" role="menu" aria-label="더보기"><h3>더보기</h3><button class="jamb" id="jamb2"><span class="jsp">✦</span><span><small>TODAY</small>JAMCON</span></button><button class="fb" role="menuitem" id="bke2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>백업 내려받기</span></button><button class="fb" role="menuitem" id="bki2"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg><span>백업 가져오기</span></button><button class="fb" role="menuitem" id="bkup" hidden><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"/></svg><span>이 기기 메모 올리기</span></button><button class="fb" role="menuitem" id="pushm2"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>알림 설정</span></button><button class="fb" role="menuitem" id="onbm2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2v.1"/></svg><span>사용 안내</span></button><a class="fb privl" role="menuitem" href="privacy.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg><span>개인정보처리방침</span></a><button class="fb dela" role="menuitem" id="dela2" hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6.5 7-6.5 1.4 0 2.7.3 3.8.9"/><path d="M16 16l5 5M21 16l-5 5"/></svg><span>회원 탈퇴</span></button><button class="b2" id="bkx">닫기</button></div></div>
 <div class="ov" id="loginov" hidden><form class="login" id="lform" novalidate><h3>로그인하고 동기화</h3><p>휴대폰과 컴퓨터에서 같은 계정으로 로그인하면 메모, 사진, 녹음이 똑같이 보입니다.</p>
@@ -1390,7 +1395,7 @@ main.addEventListener('dragleave',()=>{if(--dc<=0){dc=0;$('drop').hidden=true}})
 main.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
 main.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();dc=0;$('drop').hidden=true;addFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(!$('dlg').hidden)closeDlg(null);else if(!$('lb').hidden)$('lb').hidden=true;else if(selMode)setSel(false)}
+ if(e.key==='Escape'){if(!$('dlg').hidden)closeDlg(null);else if(!$('pushov').hidden)$('pushov').hidden=true;else if(!$('remov').hidden)$('remov').hidden=true;else if(!$('lb').hidden)$('lb').hidden=true;else if(selMode)setSel(false)}
  if(e.altKey&&e.code==='KeyN'){e.preventDefault();create()}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveAll()}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!wide())app.classList.remove('editing');q.focus();q.select()}});
@@ -2565,9 +2570,9 @@ const b64u=s=>{const b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').r
 const devName=()=>{const u=navigator.userAgent;return/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'기기'};
 async function getPushKey(){if(pushKey)return pushKey;try{const r=await fetch('push-key.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.publicKey)pushKey=j.publicKey}}catch(e){}return pushKey}
 async function shaId(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(h)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}
-function pushState(){if(!pushOK())return'unsupported';if(!fuser)return'login';return Notification.permission==='granted'?(lsGet('memo.push.on',0)?'on':'grant'):Notification.permission==='denied'?'denied':'ask'}
-async function ensurePush(interactive){
- if(!pushOK())return'unsupported';if(!F||!fuser)return'login';
+function pushState(){if(!pushOK())return'unsupported';if(!fuser)return'login';if(lsGet('memo.push.off',0)&&Notification.permission!=='denied')return'off';return Notification.permission==='granted'?(lsGet('memo.push.on',0)?'on':'grant'):Notification.permission==='denied'?'denied':'ask'}
+async function ensurePush(interactive,force){
+ if(!pushOK())return'unsupported';if(!F||!fuser)return'login';if(lsGet('memo.push.off',0)&&!force)return'off';
  if(Notification.permission==='denied')return'denied';
  if(Notification.permission!=='granted'){if(!interactive)return'ask';const r=await Notification.requestPermission();if(r!=='granted')return r==='denied'?'denied':'ask'}
  const key=await getPushKey();if(!key)return'nokey';
@@ -2577,7 +2582,7 @@ async function ensurePush(interactive){
  const j=sub.toJSON(),id=await shaId(j.endpoint);
  await F.setDoc(F.doc(fdb,`users/${fuser.uid}/subs/${id}`),{endpoint:j.endpoint,keys:j.keys,key,dev:devName(),updated:Date.now()});
  lsSet('memo.push.on',1);lsSet('memo.push.id',id);return'on'}
-const PUSHMSG={on:'',login:'알림은 로그인해야 받을 수 있어요. 시간은 저장해 뒀어요.',denied:'알림이 꺼져 있어요. 휴대폰 설정 → 알림 → UMLOG에서 알림을 허용해 주세요.',unsupported:'이 브라우저는 푸시 알림을 지원하지 않아요. 아이폰은 홈 화면에 추가한 앱에서만 받을 수 있어요.',nokey:'알림 서버를 준비하는 중이에요. 시간은 저장해 뒀고, 준비되면 자동으로 받을 수 있어요.',ask:'알림 허용을 눌러야 알림이 와요.',err:'알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.'};
+const PUSHMSG={on:'',login:'알림은 로그인해야 받을 수 있어요. 시간은 저장해 뒀어요.',denied:'알림이 꺼져 있어요. 휴대폰 설정 → 알림 → UMLOG에서 알림을 허용해 주세요.',unsupported:'이 브라우저는 푸시 알림을 지원하지 않아요. 아이폰은 홈 화면에 추가한 앱에서만 받을 수 있어요.',nokey:'알림 서버를 준비하는 중이에요. 시간은 저장해 뒀고, 준비되면 자동으로 받을 수 있어요.',ask:'알림 허용을 눌러야 알림이 와요.',off:'이 기기 알림이 꺼져 있어요. 더보기 → 알림 설정에서 켤 수 있어요.',err:'알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.'};
 const REMDEF=[['d9','일정 당일 오전 9시'],['d8','일정 당일 오전 8시'],['d7','일정 당일 오전 7시'],['p20','전날 저녁 8시'],['p21','전날 밤 9시'],['off','알림 없음']];
 const remDefKey=()=>{const k=lsGet('memo.rem.def','d9');return REMDEF.some(x=>x[0]===k)?k:'d9'};
 const remDefLabel=()=>REMDEF.find(x=>x[0]===remDefKey())[1];
@@ -2593,27 +2598,45 @@ function remQuick(n){const now=new Date(),at=(d,h,m=0)=>{const x=new Date(d);x.s
 function remOpen(){const n=byId(cur);if(!n)return;const rd=rootOf(n).date;
  $('remsub').textContent=nm(n)+(rd?' · '+shortDay(rd):'');
  const def=n.remind>Date.now()?n.remind:(()=>{const q=remQuick(n);return(q.find(x=>/당일|내일/.test(x[0]))||q[0])[1]})();
- $('remdt').value=toLocalDT(def);$('remdel').hidden=!n.remind;
+ $('remdt').value=toLocalDT(def);remSet(n.remind>Date.now());
  $('remq').innerHTML=remQuick(n).map(([l,t])=>`<button type="button" data-rq="${t}">${l}</button>`).join('');
- const st=pushState(),el=$('remst');el.className='remst'+(/denied|unsupported|login/.test(st)?' warn':'');
- el.textContent=st==='on'?'이 기기로 알림을 보내 드려요. 서버 사정에 따라 몇 분 늦을 수 있어요.':st==='grant'||st==='ask'?'저장하면 알림 허용을 물어봐요. 허용해야 알림이 와요.':PUSHMSG[st];
- $('remdef').innerHTML=REMDEF.map(([k,l])=>`<option value="${k}"${k===remDefKey()?' selected':''}>${l}</option>`).join('');$('remdefw').hidden=!rd;
- $('remov').hidden=false;setTimeout(()=>$('remdt').focus(),30)}
+ remStatus();
+ $('remov').hidden=false}
+function remStatus(){const st=pushState(),el=$('remst');el.className='remst'+(/denied|unsupported|login/.test(st)?' warn':'');
+ el.textContent=st==='off'?PUSHMSG.off:st==='on'?'이 기기로 알림을 보내 드려요. 서버 사정에 따라 몇 분 늦을 수 있어요.':st==='grant'||st==='ask'?'저장하면 알림 허용을 물어봐요. 허용해야 알림이 와요.':PUSHMSG[st];}
+function remSet(on){$('remon').checked=on;$('rembody').classList.toggle('off',!on);$('remsave').hidden=!on}
+$('remon').onchange=()=>{const n=byId(cur);if(!n)return;const on=$('remon').checked;remSet(on);
+ if(!on){n.remind=0;save('n',n);render();toast('🔕 이 메모 알림을 껐어요');return}
+ remSave(n)};
 $('remdef').onchange=()=>{lsSet('memo.rem.def',$('remdef').value);toast($('remdef').value==='off'?'새 일정에는 알림을 넣지 않아요':`새 일정은 ${remDefLabel()}에 알려 드려요`)};
 $('remb').onclick=remOpen;$('remc').onclick=()=>{$('remov').hidden=true};
-$('remq').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(b)$('remdt').value=toLocalDT(+b.dataset.rq)});
-$('remdel').onclick=()=>{const n=byId(cur);$('remov').hidden=true;if(!n)return;n.remind=0;save('n',n);render();toast('알림을 껐어요')};
-$('remform').addEventListener('submit',e=>{e.preventDefault();const n=byId(cur);if(!n)return;const v=$('remdt').value,t=v?new Date(v).getTime():NaN;
- if(!t){toast('알림 시간을 골라 주세요');return}if(t<Date.now()-6e4){toast('이미 지난 시간이에요');return}
+$('remq').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;$('remdt').value=toLocalDT(+b.dataset.rq);$('remq').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));if(!$('remon').checked){const n=byId(cur);if(n&&remSave(n))remSet(true)}});
+$('remdt').addEventListener('input',()=>{if(!$('remon').checked){$('remon').checked=true;$('rembody').classList.remove('off');$('remsave').hidden=false}});
+$('remform').addEventListener('submit',e=>{e.preventDefault();const n=byId(cur);if(n&&$('remon').checked&&remSave(n))$('remov').hidden=true});
+function remSave(n){const v=$('remdt').value,t=v?new Date(v).getTime():NaN;
+ if(!t){toast('알림 시간을 골라 주세요');remSet(n.remind>Date.now());return false}if(t<Date.now()-6e4){toast('이미 지난 시간이에요. 시간을 다시 골라 주세요');remSet(n.remind>Date.now());return false}
  const pr=ensurePush(true).catch(err=>{console.error(err);return'err'});
- n.remind=t;save('n',n);$('remov').hidden=true;render();
- pr.then(st=>toast(st==='on'?`🔔 ${fmtRem(t)}에 알려 드릴게요`:PUSHMSG[st]))});
-async function pushMenu(){const st=pushState();
- if(st==='on'||st==='grant'){const ok=await ask({title:'🔔 알림 설정',ok:'테스트 알림',msg:`이 기기(${devName()})로 메모·일정 알림을 받아요.\n\n• 새 일정에는 기본 알림(${remDefLabel()})이 자동으로 들어가요. 일정을 열고 위쪽 🔔에서 끄거나 바꿀 수 있어요.\n• 메모는 🔔 버튼으로 알림 시간을 정해요.\n• 서버가 5분마다 확인해서 보내므로 몇 분 늦을 수 있어요.\n• 알림을 끄려면 휴대폰 설정 → 알림 → UMLOG에서 꺼 주세요.`});
-  if(!ok)return;const r=await ensurePush(true).catch(()=>'err');if(r!=='on'){toast(PUSHMSG[r]);return}
-  const reg=await navigator.serviceWorker.ready;await reg.showNotification('🔔 UMLOG 알림 테스트',{body:'이렇게 알림이 와요!',icon:'logo-192.png',badge:'logo-96.png',tag:'test'});return}
- if(st==='login'){toast(PUSHMSG.login);return}if(st==='unsupported'||st==='denied'){await ask({title:'🔔 알림 설정',ok:'확인',msg:PUSHMSG[st]});return}
- if(await ask({title:'🔔 알림 켜기',ok:'알림 켜기',msg:'메모나 일정에 정한 시간에 이 기기로 알림을 보내 드려요.\n\n다음 화면에서 ‘허용’을 눌러 주세요.'})){const r=await ensurePush(true).catch(()=>'err');toast(r==='on'?'🔔 알림을 켰어요':PUSHMSG[r])}}
+ n.remind=t;save('n',n);render();
+ pr.then(st=>{remStatus();toast(st==='on'?`🔔 ${fmtRem(t)}에 알려 드릴게요`:PUSHMSG[st])});return true}
+async function pushOff(){lsSet('memo.push.off',1);lsSet('memo.push.on',0);
+ try{const r=await navigator.serviceWorker.ready;const sb=await r.pushManager.getSubscription();
+  if(sb){const id=await shaId(sb.endpoint);await sb.unsubscribe().catch(()=>{});if(F&&fuser)await F.deleteDoc(F.doc(fdb,`users/${fuser.uid}/subs/${id}`)).catch(()=>{})}}catch(e){console.error(e)}}
+function pushPaint(){const st=pushState(),sw=$('pushon'),el=$('pushst');
+ sw.checked=st==='on';sw.disabled=/unsupported|login|denied/.test(st);$('pushdev').textContent=devName();
+ el.className='remst'+(/denied|unsupported|login/.test(st)?' warn':'');
+ el.textContent=st==='on'?'새 일정에는 기본 알림이 자동으로 들어가요. 메모·일정마다 🔔에서 따로 켜고 끌 수 있어요. 서버가 5분마다 확인해서 보내므로 몇 분 늦을 수 있어요.'
+  :st==='off'||st==='grant'?'꺼 두면 이 기기로는 알림이 오지 않아요. 메모에 정한 알림 시간은 그대로 남아요.'
+  :st==='ask'?'켜면 알림 허용을 물어봐요. ‘허용’을 눌러 주세요.':PUSHMSG[st];
+ $('pushtest').hidden=st!=='on';
+ $('remdef').innerHTML=REMDEF.map(([k,l])=>`<option value="${k}"${k===remDefKey()?' selected':''}>${l}</option>`).join('')}
+function pushMenu(){pushPaint();$('pushov').hidden=false}
+$('pushc').onclick=()=>{$('pushov').hidden=true};
+for(const id of ['pushov','remov'])$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).hidden=true});
+$('pushon').onchange=async()=>{const sw=$('pushon');sw.disabled=true;
+ if(sw.checked){lsSet('memo.push.off',0);const r=await ensurePush(true,true).catch(()=>'err');if(r!=='on')toast(PUSHMSG[r]||PUSHMSG.err);else toast('🔔 이 기기 알림을 켰어요')}
+ else{await pushOff();toast('🔕 이 기기 알림을 껐어요')}
+ pushPaint()};
+$('pushtest').onclick=async()=>{const reg=await navigator.serviceWorker.ready;await reg.showNotification('🔔 UMLOG 알림 테스트',{body:'이렇게 알림이 와요!',icon:'logo-192.png',badge:'logo-96.png',tag:'test'})};
 $('pushm').onclick=()=>pushMenu();$('pushm2').onclick=()=>{$('bkov').hidden=true;pushMenu()};
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const id=e.data&&e.data.open;if(!id)return;if(byId(id))open(id);else pendOpen=id});
 $('onbm').onclick=()=>showOnb();$('onbm2').onclick=()=>{$('bkov').hidden=true;showOnb()};
@@ -2673,7 +2696,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v68';$('ver').textContent=APPV;
+const APPV='v69';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
