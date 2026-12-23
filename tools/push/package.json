@@ -1,0 +1,10 @@
+{
+  "name": "umlog-push",
+  "private": true,
+  "type": "module",
+  "description": "Sends UMLOG reminder notifications (run by .github/workflows/push.yml)",
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "web-push": "^3.6.7"
+  }
+}
