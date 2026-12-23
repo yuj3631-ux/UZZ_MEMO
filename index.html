@@ -21,7 +21,7 @@
    LAYOUT: folders 220 + list 300 + editor (max 760); folders become chips under 1000px; list/note swap under 640px. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c0e13);--rail:light-dark(#f7f9fc,#10131a);--rail2:light-dark(#f1f4f9,#0e1117);--line:light-dark(#e5e9f0,#222833);
---ink:light-dark(#0f172a,#e8ecf4);--sub:light-dark(#5b6476,#97a0b3);--faint:light-dark(#9aa3b5,#5a6375);
+--ink:light-dark(#0f172a,#e8ecf4);--sub:light-dark(#5b6476,#97a0b3);--faint:light-dark(#9aa3b5,#737d94);
 --hover:light-dark(#eaf0f8,#1a202b);--sel:light-dark(#e6eeff,#17233f);--selInk:light-dark(#1d4ed8,#a9c3ff);
 --acc:light-dark(#2f6bff,#4d82ff);--accInk:#ffffff;--acc2:light-dark(#6a5cff,#7d70ff);--grad:linear-gradient(135deg,var(--acc),var(--acc2));--field:light-dark(#ffffff,#151922);--card:light-dark(#ffffff,#131720);
 --shadow:0 1px 3px light-dark(#0f172a14,#00000066);--pop:light-dark(0 20px 50px #00000026,0 20px 50px #000000a0);--toast:light-dark(#18181bf2,#2c2c31f2)}
@@ -168,8 +168,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .lb .lt a,.lb .lt button{height:40px;padding:0 14px;border-radius:10px;border:0;background:#ffffff1f;color:#fff;text-decoration:none;display:grid;place-items:center;font-size:14px}
 .lb .im{flex:1;display:grid;place-items:center;min-height:0;padding-top:12px}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px) scale(.98);opacity:0;background:var(--toast);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:8px 8px 8px 16px;min-height:52px;display:flex;gap:12px;align-items:center;transition:.22s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:30;font-size:14px;box-shadow:0 10px 30px #0000004d;max-width:calc(100vw - 32px)}
-.toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px) scale(.98);opacity:0;background:var(--toast);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:8px 8px 8px 16px;min-height:52px;display:flex;gap:12px;align-items:center;transition:.22s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:30;font-size:14px;box-shadow:0 10px 30px #0000004d;width:max-content;max-width:calc(100vw - 32px)}
+.toast span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.4;word-break:keep-all;padding-right:8px}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{height:36px;border:0;border-radius:10px;background:#ffffff1f;color:var(--acc);font-weight:650;padding:0 12px;flex:none}
 /* tree, crumbs, pages, slash menu */
@@ -2603,7 +2603,7 @@ window.addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('앱으�
 if(isIOS&&!standalone())$('inst').hidden=false;
 $('inst').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
  else ask({title:'아이폰에 설치하기',msg:'Safari 아래쪽의 공유 버튼(네모에 위쪽 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 홈 화면에 UMLOG 아이콘이 생깁니다.',ok:'알겠어요'})};
-const APPV='v65';$('ver').textContent=APPV;
+const APPV='v66';$('ver').textContent=APPV;
 if('serviceWorker' in navigator&&location.protocol!=='file:'){const had=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});setInterval(up,30*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()})}).catch(e=>console.error(e));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;if([...dirty].some(id=>byId(id))||bulkBusy||recSt){toast('새 버전이 있습니다. 저장 후 새로고침해 주세요.');return}reloaded=true;location.reload()})}
