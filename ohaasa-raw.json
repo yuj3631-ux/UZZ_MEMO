@@ -1,92 +1,92 @@
 [
  {
-  "horoscope_id": "3070",
-  "onair_date": "20261224",
+  "horoscope_id": "3071",
+  "onair_date": "20261225",
   "open_st": "2",
   "detail": [
    {
-    "horoscope_detail_id": "36636",
-    "horoscope_id": "3070",
+    "horoscope_detail_id": "36648",
+    "horoscope_id": "3071",
     "ranking_no": "1",
-    "horoscope_st": "09",
-    "horoscope_text": "交友関係を広げるチャンス\tステキな出会いに恵まれそう\tお誘いがあれば参加してね\t\tキーホルダー"
-   },
-   {
-    "horoscope_detail_id": "36637",
-    "horoscope_id": "3070",
-    "ranking_no": "2",
-    "horoscope_st": "05",
-    "horoscope_text": "恋愛運が高まり絶好調♥\t告白するならきょう！\t\t\t郷土料理"
-   },
-   {
-    "horoscope_detail_id": "36638",
-    "horoscope_id": "3070",
-    "ranking_no": "3",
     "horoscope_st": "11",
-    "horoscope_text": "良いアイデアがひらめく予感\tすぐ実行に移すとＧＯＯＤ\t\t\tカレーうどん"
+    "horoscope_text": "物事が思いどおりに進みハッピー！\t目標達成にも近づけるかも\tアクティブな姿勢が幸運のカギ\t\t水色"
    },
    {
-    "horoscope_detail_id": "36639",
-    "horoscope_id": "3070",
-    "ranking_no": "4",
-    "horoscope_st": "07",
-    "horoscope_text": "役に立つ情報をＧＥＴ\t仲間の話に耳を傾けてみて\t\t\tオレンジ色"
-   },
-   {
-    "horoscope_detail_id": "36640",
-    "horoscope_id": "3070",
-    "ranking_no": "5",
-    "horoscope_st": "02",
-    "horoscope_text": "今までの努力が報われるよ\t前向きな姿勢にツキあり\t\t\t点心"
-   },
-   {
-    "horoscope_detail_id": "36641",
-    "horoscope_id": "3070",
-    "ranking_no": "6",
-    "horoscope_st": "01",
-    "horoscope_text": "皆の人気者になれるかも♪\t社交性を発揮すると◎\t\t\tペンケース"
-   },
-   {
-    "horoscope_detail_id": "36642",
-    "horoscope_id": "3070",
-    "ranking_no": "7",
-    "horoscope_st": "03",
-    "horoscope_text": "あなたらしさが輝く日\t肩の力を抜いて自然体で過ごそう\t\t\tいちご"
-   },
-   {
-    "horoscope_detail_id": "36643",
-    "horoscope_id": "3070",
-    "ranking_no": "8",
-    "horoscope_st": "06",
-    "horoscope_text": "物事がスムーズに進む時\t計画的に動くと良いかも\t\t\tダンベル"
-   },
-   {
-    "horoscope_detail_id": "36644",
-    "horoscope_id": "3070",
-    "ranking_no": "9",
-    "horoscope_st": "08",
-    "horoscope_text": "慌ただしい１日になりそう\t気合を入れて乗り切って\t\t\t雑誌"
-   },
-   {
-    "horoscope_detail_id": "36645",
-    "horoscope_id": "3070",
-    "ranking_no": "10",
+    "horoscope_detail_id": "36649",
+    "horoscope_id": "3071",
+    "ranking_no": "2",
     "horoscope_st": "04",
-    "horoscope_text": "一人で解決できない問題が発生\t友達に相談してみてね\t\t\t電動歯ブラシ"
+    "horoscope_text": "あなたの願いがかなう予感\t周囲にアピールすると◎\t\t\tグレー"
    },
    {
-    "horoscope_detail_id": "36646",
-    "horoscope_id": "3070",
-    "ranking_no": "11",
+    "horoscope_detail_id": "36650",
+    "horoscope_id": "3071",
+    "ranking_no": "3",
+    "horoscope_st": "02",
+    "horoscope_text": "ラッキーな事が起こりそう\t予定がなくても外出してね\t\t\t化粧ポーチ"
+   },
+   {
+    "horoscope_detail_id": "36651",
+    "horoscope_id": "3071",
+    "ranking_no": "4",
+    "horoscope_st": "09",
+    "horoscope_text": "うれしい出会いに期待大\tにぎやかな場所にツキあり\t\t\tレタス"
+   },
+   {
+    "horoscope_detail_id": "36652",
+    "horoscope_id": "3071",
+    "ranking_no": "5",
+    "horoscope_st": "05",
+    "horoscope_text": "エネルギッシュに過ごせる日\t思うままに動いてＯＫ\t\t\tこげ茶色"
+   },
+   {
+    "horoscope_detail_id": "36653",
+    "horoscope_id": "3071",
+    "ranking_no": "6",
+    "horoscope_st": "03",
+    "horoscope_text": "有益な情報をＧＥＴ♪\t仲間とのおしゃべりに注目を\t\t\tクリームコロッケ"
+   },
+   {
+    "horoscope_detail_id": "36654",
+    "horoscope_id": "3071",
+    "ranking_no": "7",
     "horoscope_st": "12",
-    "horoscope_text": "欲張りになり運気ダウン\t相手に求めすぎるのはやめて\t\t\t財布"
+    "horoscope_text": "ピンチを切り抜けられるかも\t友達に助けを求めるとＧＯＯＤ\t\t\tとんこつラーメン"
    },
    {
-    "horoscope_detail_id": "36647",
-    "horoscope_id": "3070",
-    "ranking_no": "12",
+    "horoscope_detail_id": "36655",
+    "horoscope_id": "3071",
+    "ranking_no": "8",
+    "horoscope_st": "08",
+    "horoscope_text": "恋にドキドキの展開が…♥\t流れに身を任せてみてね\t\t\tスマートフォン"
+   },
+   {
+    "horoscope_detail_id": "36656",
+    "horoscope_id": "3071",
+    "ranking_no": "9",
     "horoscope_st": "10",
-    "horoscope_text": "トラブルに巻き込まれるかも\t焦って行動するのはＮＧ\t冷静に対応すれば大丈夫\t\tチゲ鍋"
+    "horoscope_text": "決断を迫られる場面がありそう\t理想を追わず現実的な選択を\t\t\tうなぎ"
+   },
+   {
+    "horoscope_detail_id": "36657",
+    "horoscope_id": "3071",
+    "ranking_no": "10",
+    "horoscope_st": "06",
+    "horoscope_text": "金銭感覚がルーズになっていない？\t無計画な出費はやめておこう\t\t\tリュックサック"
+   },
+   {
+    "horoscope_detail_id": "36658",
+    "horoscope_id": "3071",
+    "ranking_no": "11",
+    "horoscope_st": "01",
+    "horoscope_text": "相手をうらやましく感じる時\t周りと自分を比べるのはＮＧ\t\t\t紺色"
+   },
+   {
+    "horoscope_detail_id": "36659",
+    "horoscope_id": "3071",
+    "ranking_no": "12",
+    "horoscope_st": "07",
+    "horoscope_text": "予期せぬ問題が発生しアタフタ\t逃げずにしっかり向き合って\t早めに対処してね\t\t蛍光ペン"
    }
   ]
  }
